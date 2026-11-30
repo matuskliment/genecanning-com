@@ -4,6 +4,13 @@
       <a class="sig-text" href="/">Gene Canning</a>
       <div class="loc">{{ site.location }}</div>
       <div class="loc">© {{ site.year }} Gene Canning</div>
+      {% if site.social and site.social.length %}
+      <p class="gc-social">
+        {% for item in site.social %}
+        {% include "social-link.njk" %}
+        {% endfor %}
+      </p>
+      {% endif %}
     </div>
     <a class="gc-btn gc-btn--light" href="/contact-gene.html">Send Gene a message</a>
   </div>

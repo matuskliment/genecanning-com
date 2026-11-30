@@ -64,6 +64,10 @@ export default async function (eleventyConfig) {
     tagline: "Painter of the natural world",
     email: "genecanning@hotmail.com",
     location: "Peterborough, Ontario",
+    social: [
+      { id: "instagram", label: "Instagram", href: "https://www.instagram.com/genecanning/" },
+      { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=100076122735508" },
+    ],
     year: new Date().getFullYear(),
     assetVersion: assetVersion(),
   });
