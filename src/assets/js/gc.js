@@ -20,6 +20,7 @@ const features = [
   ['[data-gc-audio]', () => import('./audio.js'), 'initAudio'],
   ['[data-gc-zoom]', () => import('./zoom.js'), 'initZoom'],
   ['[data-gc-fullscreen]', () => import('./fullscreen.js'), 'initFullscreen'],
+  ['[data-gc-frame]', () => import('./frame.js'), 'initFrame'],
   ['[data-gc-trail]', () => import('./trail-map.js'), 'initTrailMap'],
 ];
 

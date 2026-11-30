@@ -415,13 +415,11 @@ content:
               - name: photoSlug
                 type: string
           - name: craft
+            label: Frame photo on seasonal paintings
             type: object
             fields:
               - name: title
                 type: string
-              - name: facts
-                type: string
-                list: true
               - name: images
                 type: object
                 list: true

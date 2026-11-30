@@ -73,19 +73,10 @@
   ],
   "craft": {
     "title": "How each seasonal painting is framed",
-    "facts": [
-      "Field paintings measure 8″ × 10″ unframed.",
-      "Each is framed in the frame shown here.",
-      "The verso is signed, titled, dated, and carries Thomson project information."
-    ],
     "images": [
       {
         "file": "/img-source/tt-frame-_med_hr.jpeg",
         "alt": "Framed Tom Thomson project painting"
-      },
-      {
-        "file": "/img-source/tt-frame-close-up_med_hr.jpeg",
-        "alt": "Close-up of the painting frame"
       }
     ]
   }

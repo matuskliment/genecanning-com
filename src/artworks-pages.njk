@@ -61,7 +61,8 @@ eleventyComputed:
       {% if art.medium %}<dt>Medium</dt><dd>{{ art.medium }}</dd>{% endif %}
       {% if sizeText %}<dt>Size</dt><dd>{{ sizeText }}{% if isThomsonField %} unframed{% endif %}</dd>{% endif %}
       {% if isThomsonField %}
-      <dt>Frame</dt><dd>As shown on the Tom Thomson Project page.</dd>
+      <dt>Frame</dt>
+      <dd><a href="#frame-dialog" data-gc-frame="frame-dialog">See the frame</a></dd>
       <dt>Verso</dt><dd>Signed, titled, dated, with Thomson project information</dd>
       {% endif %}
       {% if art.edition %}<dt>Edition</dt><dd>{{ art.edition }}</dd>{% endif %}
@@ -102,6 +103,19 @@ eleventyComputed:
     <p class="gc-print-only">Gene Canning · genecanning.com · Ask about this painting at genecanning.com/contact-gene.html</p>
   </div>
 </div>
+
+{% if isThomsonField and thomsonHub.craft and thomsonHub.craft.images[0] %}
+{% set framePhoto = thomsonHub.craft.images[0] %}
+<dialog class="gc-frame-dialog gc-noprint" id="frame-dialog" aria-labelledby="frame-dialog-title">
+  <div class="gc-frame-panel">
+    <button type="button" class="gc-frame-close" data-gc-frame-close>Close</button>
+    <h2 id="frame-dialog-title">{{ thomsonHub.craft.title }}</h2>
+    <figure class="gc-mat gc-frame-photo">
+      {{ framePhoto.file | displayImg(framePhoto.alt) | safe }}
+    </figure>
+  </div>
+</dialog>
+{% endif %}
 
 <script type="application/ld+json">
 {

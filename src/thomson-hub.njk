@@ -62,24 +62,6 @@ eleventyComputed:
       </a>
     {% endfor %}
   </div>
-
-  <section class="trailhead-craft" aria-labelledby="trail-craft-h">
-    <h3 id="trail-craft-h">{{ hub.craft.title }}</h3>
-    <div class="trailhead-craft-row">
-    <div class="trailhead-craft-photos">
-      {% for img in hub.craft.images %}
-        <figure class="gc-photo trailhead-craft-fig">
-          {{ img.file | displayImg(img.alt) | safe }}
-        </figure>
-      {% endfor %}
-    </div>
-    <ul class="trailhead-craft-facts">
-      {% for fact in hub.craft.facts %}
-        <li>{{ fact }}</li>
-      {% endfor %}
-    </ul>
-    </div>
-  </section>
 </section>
 
 <section class="wrap trailhead-continue" aria-labelledby="trail-continue-h">
