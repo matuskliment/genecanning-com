@@ -25,8 +25,8 @@ eleventyComputed:
     {% set enquirePrefill = null %}
     {% include "enquiry-form.njk" %}
   </div>
-  <p class="prose">If you prefer email, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  <p class="prose">If you prefer email, write directly to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
   {% if site.social and site.social.length %}
-  <p class="prose">Also on {% for item in site.social %}{% if not loop.first %} and {% endif %}{% include "social-link.njk" %}{% endfor %}.</p>
+  <p class="prose">The journey also continues on {% for item in site.social %}{% if not loop.first %} and {% endif %}{% include "social-link.njk" %}{% endfor %}.</p>
   {% endif %}
 </div>
