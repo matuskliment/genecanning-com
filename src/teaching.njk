@@ -2,17 +2,63 @@
 permalink: /teaching.html
 layout: base.njk
 section: teaching
-title: "Teaching · Gene Canning"
+title: "Gene Canning School of Art · Gene Canning"
 eleventyComputed:
-  description: "Art teaching with Gene Canning — classes, courses, and updates."
+  description: "Gene Canning teaches oil, acrylic, and graphite in weekly classes and workshops, including a week in Algonquin Park."
 ---
 {% set pageData = pages['/teaching.html'] %}
 <div class="wrap page-intro">
   <h1>{{ pageData.title or "Teaching" }}</h1>
   <span class="gc-knife" aria-hidden="true"></span>
-  <div class="prose gc-prose">
+  {% set photos = pageData.images %}
+  {% set spread = photos.length == 5 %}
+  <div class="teaching-body prose gc-prose">
     {% for p in pageData.paragraphs %}
-      <p>{{ p }}</p>
+      {% if p == "History" or p == "Classes" %}
+        <h2 class="bio-accomplishments">{{ p }}</h2>
+        {% if spread and p == "History" %}
+        <figure class="gc-mat teaching-pic teaching-pic--lake">
+          {{ photos[0].file | displayImg(photos[0].alt or "Gene Canning teaching") | safe }}
+        </figure>
+        {% endif %}
+      {% elif "https://tanamakoon.com/fallart/" in p %}
+        {% if spread %}
+        <figure class="gc-mat teaching-pic teaching-pic--class">
+          {{ photos[4].file | displayImg(photos[4].alt or "Gene Canning teaching") | safe }}
+        </figure>
+        {% endif %}
+        {% set parts = p.split("https://tanamakoon.com/fallart/") %}
+        <p>{{ parts[0] }}<a href="https://tanamakoon.com/fallart/" rel="noopener noreferrer">https://tanamakoon.com/fallart/</a>{{ parts[1] }}</p>
+      {% elif "contact form" in p %}
+        {% set parts = p.split("contact form") %}
+        <p>{{ parts[0] }}<a href="/contact-gene.html">contact form</a>{{ parts[1] }}</p>
+      {% else %}
+        {% if spread and "The main mediums" in p %}
+        <figure class="gc-mat teaching-pic teaching-pic--cabin">
+          {{ photos[3].file | displayImg(photos[3].alt or "Gene Canning teaching") | safe }}
+        </figure>
+        {% endif %}
+        <p>{{ p }}</p>
+        {% if spread and "I teach several classes" in p %}
+        <div class="teaching-band">
+          <figure class="gc-mat">
+            {{ photos[1].file | displayImg(photos[1].alt or "Gene Canning teaching") | safe }}
+          </figure>
+          <figure class="gc-mat">
+            {{ photos[2].file | displayImg(photos[2].alt or "Gene Canning teaching") | safe }}
+          </figure>
+        </div>
+        {% endif %}
+      {% endif %}
     {% endfor %}
   </div>
+  {% if photos.length and not spread %}
+  <div class="teaching-photos teaching-photos--stack">
+    {% for img in photos %}
+      <figure class="gc-mat">
+        {{ img.file | displayImg(img.alt or "Gene Canning teaching") | safe }}
+      </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
 </div>

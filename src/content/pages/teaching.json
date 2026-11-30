@@ -1,10 +1,39 @@
 {
   "key": "teaching",
   "path": "/teaching.html",
-  "title": "Teaching",
+  "title": "Gene Canning School of Art",
   "paragraphs": [
-    "More coming soon."
+    "History",
+    "I’ve been teaching art since the fall 2006. It all started at Camp Tanamakoon in Algonquin Park. Camp director Patti Thom, asked if I would be willing to come and teach at their seniors camp called Algonquin Seasons. I thought it might be a fun experience, I’m always up for new adventures, so I said yes. I enjoyed the seniors so much that it lit a spark inside me; much like painting had previously come to me unexpectedly. 3 months later I had rented a space in the building behind my gallery and set up two teaching rooms and a studio. I started my first classes with about 8 or 9 students in total. I now have over 30 students.",
+    "Classes",
+    "My students vary from beginners who always wanted to paint but never thought they could to advanced students that are selling their artwork and are just advancing their skills. The ones that have never picked up a brush are my favourites. The thrill they get to create something they would hang on their wall is pretty special.",
+    "I teach several classes a week. Each class is 3 hours in length. Students work on whatever subject they chose. I will guide them through the process.",
+    "The main mediums I teach are oil, acrylic and graphite. Although I am not a watercolourist; I have had some watercolour students who have attended in order to learn more about colour theory and design rather than actual watercolour techniques.",
+    "In addition to my weekly classes, I am asked quite often to create workshops from one day to a weekend in length. Those could be just about anywhere. Always love to venture further from home.",
+    "Each year I co-teach a weeklong workshop in Algonquin Park with a fellow artist friend of mine Dwayne Harty. He is a lead instructor. My role is to support him and the students throughout the week. For more information on this wonderful week check out the Images of Algonquin program at Camp Tanamakoon. The link is: https://tanamakoon.com/fallart/.",
+    "To speak to Gene about attending his classes, to be on his mailing list for workshops, or to organize a workshop contact him through his contact form on this website."
   ],
-  "images": [],
+  "images": [
+    {
+      "file": "/img-source/teaching-by-the-lake.png",
+      "alt": "Gene and a student looking at a painting on an easel beside a lake"
+    },
+    {
+      "file": "/img-source/teaching-studio.jpeg",
+      "alt": "The art studio, with students painting at their easels"
+    },
+    {
+      "file": "/img-source/teaching-at-the-easel.jpeg",
+      "alt": "A student beside her easel in the studio"
+    },
+    {
+      "file": "/img-source/teaching-in-the-cabin.png",
+      "alt": "Gene guiding a student at the easel"
+    },
+    {
+      "file": "/img-source/teaching-colour-class.jpeg",
+      "alt": "Gene teaching a class from the board"
+    }
+  ],
   "videos": []
 }
