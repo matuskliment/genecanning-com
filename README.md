@@ -40,6 +40,8 @@ Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com
 
 New works: leave `oldPath` / `galleryPath` blank — the build fills them from the section path + slug. Put the JPEG in Media (committed under `img-source/`).
 
+Image fields are stored as `/img-source/filename.jpeg` so Pages CMS can preview them. If previews break after a bulk import, run `npm run normalize:images`.
+
 ## Connect to Netlify
 
 1. Create a new Netlify site from this GitHub repo.

@@ -14,15 +14,15 @@
   ],
   "images": [
     {
-      "file": "me-canoeing-2_med_hr.jpeg",
+      "file": "/img-source/me-canoeing-2.jpeg",
       "alt": "Me Canoeing 2"
     },
     {
-      "file": "tt-frame-_med_hr.jpeg",
+      "file": "/img-source/tt-frame-_med_hr.jpeg",
       "alt": "TT Frame "
     },
     {
-      "file": "tt-frame-close-up_med_hr.jpeg",
+      "file": "/img-source/tt-frame-close-up_med_hr.jpeg",
       "alt": "TT Frame Close Up"
     }
   ],

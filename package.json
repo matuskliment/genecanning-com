@@ -10,6 +10,7 @@
     "start": "eleventy --serve",
     "extract": "node scripts/extract-content.mjs",
     "migrate:cms": "node scripts/migrate-to-cms-content.mjs",
+    "normalize:images": "node scripts/normalize-cms-images.mjs",
     "qa": "node scripts/qa-urls.mjs"
   },
   "devDependencies": {

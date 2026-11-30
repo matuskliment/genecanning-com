@@ -2,7 +2,7 @@
   "label": "The Centenary Project · 1912–1917",
   "title": "On the Trail of Tom Thomson, 100 years later.",
   "titleHtml": "On the Trail of<br> Tom Thomson,<br> 100 years later.",
-  "heroImage": "img_2982.jpeg",
+  "heroImage": "/img-source/img_2982.jpeg",
   "heroAlt": "Canoe as a painting table on the trail in Algonquin Park",
   "heroTitleX": "4%",
   "heroTitleY": "8%",
@@ -59,7 +59,7 @@
       "href": "/on-the-trail-of-tom-thomson/photos-from-the-trail/",
       "blurb": "Places, camps, and history along the canoe routes.",
       "kind": "photo",
-      "image": "my-canoe-loaded-on-big.jpeg",
+      "image": "/img-source/my-canoe-loaded-on-big.jpeg",
       "imageAlt": "Canoe loaded for a trip on the trail"
     },
     {
@@ -80,11 +80,11 @@
     ],
     "images": [
       {
-        "file": "tt-frame-_med_hr.jpeg",
+        "file": "/img-source/tt-frame-_med_hr.jpeg",
         "alt": "Framed Tom Thomson project painting"
       },
       {
-        "file": "tt-frame-close-up_med_hr.jpeg",
+        "file": "/img-source/tt-frame-close-up_med_hr.jpeg",
         "alt": "Close-up of the painting frame"
       }
     ]

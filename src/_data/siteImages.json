@@ -1,10 +1,10 @@
 {
-  "homeHero": "gene-painting-in-winter.jpeg",
+  "homeHero": "/img-source/gene-painting-in-winter.jpeg",
   "homeHeroCaption": "Painting on location in Algonquin Park.",
   "homeHeroAlt": "Gene painting at his easel in the snow",
   "heroTitleX": "30%",
   "heroTitleY": "4%",
   "heroTitleSize": "4.4cqw",
-  "thomsonTeaser": "img_2982.jpeg",
+  "thomsonTeaser": "/img-source/img_2982.jpeg",
   "thomsonTeaserAlt": "Canoe as a painting table on the trail"
 }
