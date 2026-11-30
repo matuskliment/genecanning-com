@@ -1,0 +1,15 @@
+{
+  "slug": "test-image",
+  "title": "Test Image",
+  "series": "prints",
+  "kind": "print",
+  "status": "available",
+  "price": 999,
+  "mediumKey": "oil",
+  "widthIn": 15.25,
+  "heightIn": 12,
+  "image": "/img-source/geralt-traffic-signs-361514-1920.png",
+  "sortOrder": 15,
+  "captionOriginal": "Test Image. Edition of 470. 12” x 15 1/4” $65",
+  "parseOk": true
+}
