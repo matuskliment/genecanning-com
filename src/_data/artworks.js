@@ -6,6 +6,25 @@ import loadGalleries from "./galleries.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(__dirname, "../content/artworks");
 
+function slugify(input) {
+  return String(input || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+function mediumKeyFrom(medium) {
+  if (!medium) return "";
+  const m = String(medium).toLowerCase();
+  if (/\boil\b/.test(m)) return "oil";
+  if (/\bacrylic\b/.test(m)) return "acrylic";
+  if (/\bgraphite\b/.test(m)) return "graphite";
+  return "";
+}
+
 function readAllJson(dir, list = []) {
   if (!fs.existsSync(dir)) return list;
   for (const name of fs.readdirSync(dir).sort()) {
@@ -13,14 +32,28 @@ function readAllJson(dir, list = []) {
     const st = fs.statSync(full);
     if (st.isDirectory()) readAllJson(full, list);
     else if (name.endsWith(".json")) {
-      list.push(JSON.parse(fs.readFileSync(full, "utf8")));
+      const data = JSON.parse(fs.readFileSync(full, "utf8"));
+      const fileSlug = name.replace(/\.json$/i, "");
+      const folderSeries = path.basename(path.dirname(full));
+      if (!data.slug) data.slug = fileSlug;
+      if (!data.series) data.series = folderSeries;
+      // If CMS saved series as a path somehow, keep the folder as source of truth
+      if (data.series && data.series.includes("/")) {
+        data.series = folderSeries;
+      }
+      list.push(data);
     }
   }
   return list;
 }
 
-function enrichPaths(art, galleryBySeries) {
+function enrich(art, galleryBySeries) {
   const gal = galleryBySeries.get(art.series);
+  if (!art.kind) {
+    art.kind = gal?.kindDefault || (art.series === "prints" ? "print" : "painting");
+  }
+  if (!art.mediumKey) art.mediumKey = mediumKeyFrom(art.medium);
+  if (!art.slug && art.title) art.slug = slugify(art.title);
   if (gal) {
     if (!art.galleryPath) art.galleryPath = gal.path;
     if (!art.oldPath && art.slug) {
@@ -28,7 +61,7 @@ function enrichPaths(art, galleryBySeries) {
       art.oldPath = `${base}${art.slug}.html`;
     }
   }
-  if (!art.kind && gal?.kindDefault) art.kind = gal.kindDefault;
+  if (art.status == null || art.status === "") art.status = "available";
   return art;
 }
 
@@ -39,7 +72,7 @@ export default function () {
       g,
     ])
   );
-  const all = readAllJson(DIR).map((a) => enrichPaths(a, galleryBySeries));
+  const all = readAllJson(DIR).map((a) => enrich(a, galleryBySeries));
   all.sort((a, b) => {
     const sa = a.series || "";
     const sb = b.series || "";
@@ -49,7 +82,6 @@ export default function () {
       (a.slug || "").localeCompare(b.slug || "")
     );
   });
-  // Public catalog: hide archived. CMS still edits the files on disk.
   return all.filter(
     (a) => String(a.status || "").toLowerCase() !== "archived"
   );

@@ -30,15 +30,14 @@ Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com
 
 | Task | Where in CMS |
 | --- | --- |
-| Homepage recognition / teasers | Site → Homepage |
-| About, Teaching, Contact, PBS, Thomson story | Pages → Narrative pages |
-| Add a Paintings section (e.g. new gallery) | Catalog → Sections (`navGroup: paintings`, set `path`) |
-| Add a painting or print | Catalog → Paintings and prints → upload image → set `series` to the section id |
-| Hide a work without deleting | Set status to **Archived** |
-| Trail photos | Catalog → Trail photos |
-| Upload files | Media library (`img-source/` in the repo) |
+| Add a painting or print | **Works → Paintings & prints** → Photo, Title, Section, Status, Price, Medium, Size |
+| Trail photos | Works → Trail photos |
+| Edit About / Teaching / Contact / etc. | Pages → Text pages |
+| Homepage / Thomson layout | Site (advanced) |
+| New gallery section | Works → Sections (ask Mat if unsure — needs section id + URL) |
+| Hide a work | Status → **Archived** |
 
-New works: leave `oldPath` / `galleryPath` blank — the build fills them from the section path + slug. Put the JPEG in Media (committed under `img-source/`).
+For a new painting you only need: **Photo + Title + Section + Status** (price/medium/size optional). URLs and technical ids are filled by the build.
 
 Image fields are stored as `/img-source/filename.jpeg` so Pages CMS can preview them. If previews break after a bulk import, run `npm run normalize:images`.
 

@@ -9,10 +9,286 @@ settings:
     merge: true
 
 content:
-  - name: site
-    label: Site
+  - name: works
+    label: Works
     type: group
-    icon: Home01
+    icon: Image01
+    items:
+      - name: artworks
+        label: Paintings & prints
+        type: collection
+        path: src/content/artworks
+        format: json
+        filename: "{series}/{primary}.json"
+        large: true
+        description: Add or update a painting or print. Pick the gallery section, upload a photo, and fill in the basics.
+        view:
+          primary: title
+          fields: [title, series, status, price]
+        create:
+          label: Add painting or print
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            description: Upload the painting or print photo
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: series
+            label: Section
+            type: reference
+            required: true
+            description: Which gallery this belongs in (African Wildlife, Prints, Spring Season, …)
+            options:
+              collection: galleries
+              value: "{fields.series}"
+              label: "{fields.title}"
+              search: title,series
+          - name: status
+            label: Status
+            type: select
+            default: available
+            options:
+              values:
+                - value: available
+                  label: Available
+                - value: sold
+                  label: Sold
+                - value: private
+                  label: Private collection
+                - value: artist
+                  label: Artist collection
+                - value: museum
+                  label: Museum
+                - value: archived
+                  label: Archived (hidden on site)
+          - name: price
+            label: Price (CAD)
+            type: number
+            description: Leave blank if not for sale or price on request
+          - name: medium
+            label: Medium
+            type: string
+            description: e.g. Oil on canvas
+          - name: heightIn
+            label: Height (inches)
+            type: number
+          - name: widthIn
+            label: Width (inches)
+            type: number
+          - name: edition
+            label: Edition (prints)
+            type: string
+            description: e.g. Edition of 199 — only needed for prints
+          # Kept in files for the site build; hidden from editors
+          - name: slug
+            type: string
+            hidden: true
+          - name: kind
+            type: string
+            hidden: true
+          - name: mediumKey
+            type: string
+            hidden: true
+          - name: sortOrder
+            type: number
+            hidden: true
+          - name: oldPath
+            type: string
+            hidden: true
+          - name: galleryPath
+            type: string
+            hidden: true
+          - name: thumb
+            type: image
+            hidden: true
+          - name: captionOriginal
+            type: text
+            hidden: true
+          - name: parseOk
+            type: boolean
+            hidden: true
+            default: true
+
+      - name: photos
+        label: Trail photos
+        type: collection
+        path: src/content/photos
+        format: json
+        filename: "{series}/{primary}.json"
+        view:
+          primary: title
+          fields: [title]
+        create:
+          label: Add trail photo
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - value: ""
+                  label: Visible
+                - value: archived
+                  label: Archived (hidden)
+          - name: series
+            type: string
+            hidden: true
+            default: photos-from-the-trail
+          - name: slug
+            type: string
+            hidden: true
+          - name: kind
+            type: string
+            hidden: true
+            default: photo
+          - name: sortOrder
+            type: number
+            hidden: true
+          - name: oldPath
+            type: string
+            hidden: true
+          - name: galleryPath
+            type: string
+            hidden: true
+          - name: thumb
+            type: image
+            hidden: true
+          - name: captionOriginal
+            type: text
+            hidden: true
+
+      - name: galleries
+        label: Sections
+        type: collection
+        path: src/content/galleries
+        format: json
+        filename: "{primary}.json"
+        description: Gallery sections (African Wildlife, Prints, Thomson seasons…). Usually leave these alone unless adding a whole new gallery.
+        view:
+          primary: title
+          fields: [title, navGroup]
+        fields:
+          - name: title
+            label: Name
+            type: string
+            required: true
+            description: Shown on the site and in the Section dropdown
+          - name: navGroup
+            label: Menu group
+            type: select
+            options:
+              values:
+                - value: paintings
+                  label: Paintings
+                - value: thomson
+                  label: Tom Thomson
+                - value: prints
+                  label: Prints
+                - value: hidden
+                  label: Hidden (not in menus)
+          - name: intro
+            label: Intro text
+            type: text
+            list: true
+          - name: teaserMeta
+            label: Short line on Paintings hub
+            type: string
+            description: e.g. Oil, acrylic and graphite
+          - name: coverSlug
+            label: Cover work slug
+            type: string
+            description: Optional — slug of the painting used as the card image
+          - name: navOrder
+            label: Order in menu
+            type: number
+          - name: series
+            label: Section id
+            type: string
+            required: true
+            description: Technical id (african-wildlife). Must match the folder works are saved into.
+          - name: path
+            label: Gallery page URL
+            type: string
+            required: true
+            description: e.g. /original-paintings/african-wildlife/index.html
+          - name: kindDefault
+            label: Default work type
+            type: select
+            options:
+              values:
+                - value: painting
+                  label: Painting
+                - value: print
+                  label: Print
+                - value: photo
+                  label: Photo
+
+  - name: pages_group
+    label: Pages
+    type: group
+    icon: File01
+    items:
+      - name: pages
+        label: Text pages
+        type: collection
+        path: src/content/pages
+        format: json
+        filename: "{primary}.json"
+        operations:
+          create: false
+          delete: false
+          rename: false
+        view:
+          primary: title
+          fields: [title]
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            required: true
+          - name: paragraphs
+            label: Text
+            type: text
+            list: true
+            description: One box per paragraph
+          - name: images
+            label: Photos on this page
+            type: object
+            list: true
+            fields:
+              - name: file
+                label: Photo
+                type: image
+              - name: alt
+                label: Description
+                type: string
+          - name: videos
+            label: YouTube embed links
+            type: string
+            list: true
+          - name: key
+            type: string
+            hidden: true
+          - name: path
+            type: string
+            hidden: true
+
+  - name: site
+    label: Site (advanced)
+    type: group
+    icon: Settings01
     items:
       - name: homepage
         label: Homepage
@@ -34,9 +310,10 @@ content:
               - name: body
                 type: text
               - name: cta
+                label: Button text
                 type: string
               - name: ctaHref
-                label: CTA link
+                label: Button link
                 type: string
               - name: photoCaption
                 type: string
@@ -44,7 +321,7 @@ content:
             label: Homepage painting teasers
             type: object
             list: true
-            description: Optional curated homepage cards. Paintings hub lists all Paintings sections automatically.
+            description: Optional curated homepage cards. The Paintings hub lists all Paintings sections automatically.
             fields:
               - name: href
                 type: string
@@ -82,25 +359,17 @@ content:
             label: Title HTML
             type: text
           - name: heroImage
+            label: Hero photo
             type: image
           - name: heroAlt
             type: string
-          - name: heroTitleX
-            type: string
-          - name: heroTitleY
-            type: string
-          - name: heroTitleSize
-            type: string
-          - name: heroObjectPosition
-            type: string
           - name: fieldNote
+            label: Intro notes
             type: text
             list: true
           - name: cta
             type: string
           - name: ctaHref
-            type: string
-          - name: ledgerTitle
             type: string
           - name: seasonsTitle
             type: string
@@ -161,7 +430,21 @@ content:
                     type: image
                   - name: alt
                     type: string
-
+          - name: heroTitleX
+            type: string
+            hidden: true
+          - name: heroTitleY
+            type: string
+            hidden: true
+          - name: heroTitleSize
+            type: string
+            hidden: true
+          - name: heroObjectPosition
+            type: string
+            hidden: true
+          - name: ledgerTitle
+            type: string
+            hidden: true
 
       - name: site_images
         label: Site images
@@ -169,243 +452,23 @@ content:
         path: src/_data/siteImages.json
         fields:
           - name: homeHero
+            label: Homepage hero photo
             type: image
           - name: homeHeroCaption
             type: string
           - name: homeHeroAlt
             type: string
-          - name: heroTitleX
-            type: string
-          - name: heroTitleY
-            type: string
-          - name: heroTitleSize
-            type: string
           - name: thomsonTeaser
+            label: Homepage Thomson photo
             type: image
           - name: thomsonTeaserAlt
             type: string
-
-  - name: pages_group
-    label: Pages
-    type: group
-    icon: File01
-    items:
-      - name: pages
-        label: Narrative pages
-        type: collection
-        path: src/content/pages
-        format: json
-        filename: "{primary}.json"
-        view:
-          primary: key
-          fields: [key, title, path]
-        fields:
-          - name: key
-            label: File key
+          - name: heroTitleX
             type: string
-            required: true
-            description: Filename without .json (e.g. biography, teaching)
-          - name: path
-            label: Site URL path
-            type: string
-            required: true
-            description: e.g. /biography.html or /teaching.html
-          - name: title
-            type: string
-            required: true
-          - name: paragraphs
-            label: Paragraphs
-            type: text
-            list: true
-          - name: images
-            type: object
-            list: true
-            fields:
-              - name: file
-                type: image
-              - name: alt
-                type: string
-          - name: videos
-            label: YouTube embed URLs
-            type: string
-            list: true
-
-  - name: catalog
-    label: Catalog
-    type: group
-    icon: Image01
-    items:
-      - name: galleries
-        label: Sections
-        type: collection
-        path: src/content/galleries
-        format: json
-        filename: "{primary}.json"
-        description: Paintings sections, Prints, Thomson seasons, Photos
-        view:
-          primary: series
-          fields: [title, series, navGroup, path]
-        fields:
-          - name: series
-            label: Series id
-            type: string
-            required: true
-            description: URL-safe id, e.g. african-wildlife. Must match artwork series.
-          - name: title
-            type: string
-            required: true
-          - name: path
-            label: Gallery URL
-            type: string
-            required: true
-            description: e.g. /original-paintings/african-wildlife/index.html
-          - name: intro
-            label: Intro paragraphs
-            type: text
-            list: true
-          - name: navGroup
-            label: Nav group
-            type: select
-            options:
-              values:
-                - value: paintings
-                  label: Paintings
-                - value: thomson
-                  label: Tom Thomson
-                - value: prints
-                  label: Prints
-                - value: hidden
-                  label: Hidden
-          - name: navOrder
-            type: number
-          - name: kindDefault
-            label: Default work kind
-            type: select
-            options:
-              values: [painting, print, photo]
-          - name: coverSlug
-            label: Cover artwork slug
-            type: string
-          - name: teaserMeta
-            label: Hub card meta line
-            type: string
-
-      - name: artworks
-        label: Paintings and prints
-        type: collection
-        path: src/content/artworks
-        format: json
-        filename: "{series}/{primary}.json"
-        large: true
-        view:
-          primary: slug
-          fields: [title, series, kind, status, price]
-        create:
-          label: Add painting or print
-        fields:
-          - name: slug
-            type: string
-            required: true
-            description: URL-safe id; becomes the page filename
-          - name: title
-            type: string
-            required: true
-          - name: series
-            label: Section (series)
-            type: string
-            required: true
-            description: Must match a Section series id (folder name)
-          - name: kind
-            type: select
-            options:
-              values: [painting, print]
-          - name: status
-            type: select
-            options:
-              values:
-                - value: available
-                  label: Available
-                - value: sold
-                  label: Sold
-                - value: private
-                  label: Private collection
-                - value: artist
-                  label: Artist collection
-                - value: museum
-                  label: Museum
-                - value: archived
-                  label: Archived (hidden on site)
-          - name: price
-            type: number
-          - name: medium
-            type: string
-          - name: mediumKey
-            label: Medium filter key
-            type: select
-            options:
-              values: ["", oil, acrylic, graphite]
-          - name: widthIn
-            label: Width (inches)
-            type: number
-          - name: heightIn
-            label: Height (inches)
-            type: number
-          - name: edition
-            type: string
-          - name: image
-            type: image
-            required: true
-          - name: sortOrder
-            type: number
-          - name: oldPath
-            label: Page URL (optional)
-            type: string
-            description: Leave blank for new works — built from section path + slug
-          - name: galleryPath
-            label: Gallery URL (optional)
-            type: string
-          - name: captionOriginal
-            type: text
-          - name: parseOk
-            type: boolean
             hidden: true
-            default: true
-
-      - name: photos
-        label: Trail photos
-        type: collection
-        path: src/content/photos
-        format: json
-        filename: "{series}/{primary}.json"
-        view:
-          primary: slug
-          fields: [title, series]
-        fields:
-          - name: slug
+          - name: heroTitleY
             type: string
-            required: true
-          - name: title
-            type: string
-            required: true
-          - name: series
-            type: string
-            default: photos-from-the-trail
-          - name: kind
-            type: string
-            default: photo
             hidden: true
-          - name: status
-            type: select
-            options:
-              values: ["", archived]
-          - name: image
-            type: image
-            required: true
-          - name: sortOrder
-            type: number
-          - name: oldPath
+          - name: heroTitleSize
             type: string
-          - name: galleryPath
-            type: string
-          - name: captionOriginal
-            type: text
+            hidden: true

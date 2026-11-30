@@ -13,7 +13,12 @@ function readAllJson(dir, list = []) {
     const st = fs.statSync(full);
     if (st.isDirectory()) readAllJson(full, list);
     else if (name.endsWith(".json")) {
-      list.push(JSON.parse(fs.readFileSync(full, "utf8")));
+      const data = JSON.parse(fs.readFileSync(full, "utf8"));
+      const fileSlug = name.replace(/\.json$/i, "");
+      const folderSeries = path.basename(path.dirname(full));
+      if (!data.slug) data.slug = fileSlug;
+      if (!data.series) data.series = folderSeries || "photos-from-the-trail";
+      list.push(data);
     }
   }
   return list;
