@@ -3,6 +3,10 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import Image from "@11ty/eleventy-img";
 import markdownIt from "markdown-it";
+import {
+  resolveImageSource as resolveImageSourceFromDisk,
+  imageBasename,
+} from "./scripts/image-source.mjs";
 
 /** Bust long-lived /assets caches when CSS/JS change (Netlify uses immutable). */
 function assetVersion() {
@@ -24,7 +28,6 @@ function assetVersion() {
 }
 
 const SITE_URL = "https://www.genecanning.com";
-const MIRROR = "/Users/matuskliment/www.genecanning.com";
 
 /** Netlify cold builds time out if we encode AVIF + 2400/4000px for every painting. */
 const ON_NETLIFY = Boolean(process.env.NETLIFY);
@@ -38,20 +41,12 @@ const DEFAULT_WIDTHS = ON_NETLIFY
 const ZOOM_WIDTH = ON_NETLIFY ? 2400 : 4000;
 const THUMB_WIDTHS = ON_NETLIFY ? [400, 800] : [24, 400, 800];
 
-/** Resolve best source image path under mirror _Media or img-source */
+/** Resolve best source image path under img-source (CMS uploads) or Sandvox mirror */
 export function resolveImageSource(filename) {
-  if (!filename) return null;
-  const candidates = [
-    path.join("img-source", filename),
-    path.join(MIRROR, "_Media", filename),
-  ];
-  for (const c of candidates) {
-    if (fs.existsSync(c)) return c;
-  }
-  // Try without path prefixes if already absolute-ish
-  if (fs.existsSync(filename)) return filename;
-  return null;
+  return resolveImageSourceFromDisk(filename, process.cwd());
 }
+
+export { imageBasename };
 
 export default async function (eleventyConfig) {
   eleventyConfig.ignores.add("src/content/**");
@@ -137,6 +132,10 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addFilter("galleryByPath", (gals, p) =>
     (gals || []).find((g) => g.path === p)
+  );
+
+  eleventyConfig.addFilter("galleryBySeries", (gals, series) =>
+    (gals || []).find((g) => g.series === series) || null
   );
 
   function statusLabel(art) {

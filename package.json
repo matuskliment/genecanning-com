@@ -9,6 +9,7 @@
     "build": "npm run palettes && eleventy",
     "start": "eleventy --serve",
     "extract": "node scripts/extract-content.mjs",
+    "migrate:cms": "node scripts/migrate-to-cms-content.mjs",
     "qa": "node scripts/qa-urls.mjs"
   },
   "devDependencies": {

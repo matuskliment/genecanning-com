@@ -1,18 +1,44 @@
 # genecanning.com
 
-Static rebuild of [genecanning.com](https://www.genecanning.com) with the Gallery & Trail design. Built with [Eleventy](https://www.11ty.dev/), hosted on Netlify, contact form via Netlify Forms.
+Static rebuild of [genecanning.com](https://www.genecanning.com) with the Gallery & Trail design. Built with [Eleventy](https://www.11ty.dev/), hosted on Netlify, contact form via Netlify Forms. Content is edited with [Pages CMS](https://pagescms.org/).
 
 ## Quick start
 
 ```bash
 npm install
-npm run extract   # re-parse the Sandvox mirror (optional)
 npm run build
 npm start         # local preview at http://localhost:8080
 npm run qa        # confirm every mirror URL exists in _site
 ```
 
+Optional legacy mirror re-parse:
+
+```bash
+npm run extract   # writes into src/_data (legacy); then npm run migrate:cms
+npm run migrate:cms
+```
+
 Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com`
+
+## Pages CMS
+
+1. Open the GitHub repo in [app.pagescms.org](https://app.pagescms.org) (GitHub App already connected).
+2. Configuration lives in [`.pages.yml`](.pages.yml) at the repo root.
+3. Invite Gene (or anyone else) from Pages CMS — they edit forms; saves commit to GitHub; Netlify rebuilds.
+
+### Editor workflow
+
+| Task | Where in CMS |
+| --- | --- |
+| Homepage recognition / teasers | Site → Homepage |
+| About, Teaching, Contact, PBS, Thomson story | Pages → Narrative pages |
+| Add a Paintings section (e.g. new gallery) | Catalog → Sections (`navGroup: paintings`, set `path`) |
+| Add a painting or print | Catalog → Paintings and prints → upload image → set `series` to the section id |
+| Hide a work without deleting | Set status to **Archived** |
+| Trail photos | Catalog → Trail photos |
+| Upload files | Media library (`img-source/` in the repo) |
+
+New works: leave `oldPath` / `galleryPath` blank — the build fills them from the section path + slug. Put the JPEG in Media (committed under `img-source/`).
 
 ## Connect to Netlify
 
@@ -27,15 +53,18 @@ Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com
 
 `public/_redirects` ships `/GeneCanning/* → /` (301) for the old iWeb URLs.
 
-## Content
+## Content layout
 
-- Artwork and gallery data: `src/_data/artworks.json`, `galleries.json`, `photos.json`
-- Narrative copy extracted to `src/_data/pages.json` (and Markdown snapshots in `src/content/`)
-- Caption parse flags for review: `src/_data/parseWarnings.json`
-- Homepage Recognition strip + teasers: `src/_data/homepage.json`
-- Painting/photo originals for the build: `img-source/` (required on Netlify; Eleventy reads these before the local Sandvox mirror)
+- Works: `src/content/artworks/{series}/{slug}.json`
+- Photos: `src/content/photos/{series}/{slug}.json`
+- Sections: `src/content/galleries/{series}.json`
+- Narrative pages: `src/content/pages/{key}.json`
+- Homepage / Thomson hub / site images: `src/_data/homepage.json`, `thomsonHub.json`, `siteImages.json`
+- Source images (CMS uploads): `img-source/` (required on Netlify)
+- Loaders: `src/_data/artworks.js`, `galleries.js`, `photos.js`, `pages.js`, `navSections.js`
+- Auto-generated: `src/_data/palettes.json` (do not edit in CMS)
 
-Re-run `npm run extract` after updating the mirror, then spot-check warnings. When new artworks are added, copy their source JPEGs into `img-source/` and commit them so Netlify builds keep working.
+Markdown under `src/content/*.md` are legacy snapshots and are ignored by Eleventy.
 
 ## Motion kit
 

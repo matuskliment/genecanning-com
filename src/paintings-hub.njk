@@ -12,19 +12,23 @@ title: "Original Paintings · Gene Canning"
     {% for p in pageData.paragraphs %}<p>{{ p }}</p>{% endfor %}
   </div>
   <div class="teaser-grid" style="margin: 40px 0 64px;">
-    {% for t in homepage.paintingTeasers %}
-      {% set cover = artworks | findBySlug(t.coverSlug) %}
+    {% for t in navSections.paintings %}
+      {% set gal = galleries | galleryBySeries(t.series) %}
+      {% set coverSlug = gal.coverSlug if gal else "" %}
+      {% set cover = artworks | findBySlug(coverSlug) if coverSlug else null %}
       {% if not cover %}
-        {% set cover = (artworks | bySeries(t.href.split('/')[2]))[0] %}
+        {% set cover = (artworks | bySeries(t.series))[0] %}
       {% endif %}
       <a class="teaser-card" href="{{ t.href }}">
         <span class="gc-mat teaser-mat">
           {% if cover %}
-            {{ cover.image | thumbImg(t.title, loop.first) | safe }}
+            {{ cover.image | thumbImg(t.label, loop.first) | safe }}
           {% endif %}
         </span>
-        <span class="gc-title">{{ t.title }}</span>
-        <span class="meta">{{ t.meta }}</span>
+        <span class="gc-title">{{ t.label }}</span>
+        {% if gal and gal.teaserMeta %}
+        <span class="meta">{{ gal.teaserMeta }}</span>
+        {% endif %}
       </a>
     {% endfor %}
   </div>

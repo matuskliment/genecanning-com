@@ -7,27 +7,32 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { palette } from "./palette.mjs";
+import { resolveImageSource } from "./image-source.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const MIRROR = "/Users/matuskliment/www.genecanning.com";
 const ALGO = 2;
 const OUT = path.join(ROOT, "src/_data/palettes.json");
 const CACHE = path.join(ROOT, ".cache/palettes-cache.json");
+const ARTWORKS_DIR = path.join(ROOT, "src/content/artworks");
 
-const artworks = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src/_data/artworks.json"), "utf8")
-);
+function readAllJson(dir, list = []) {
+  if (!fs.existsSync(dir)) return list;
+  for (const name of fs.readdirSync(dir).sort()) {
+    const full = path.join(dir, name);
+    const st = fs.statSync(full);
+    if (st.isDirectory()) readAllJson(full, list);
+    else if (name.endsWith(".json")) {
+      list.push(JSON.parse(fs.readFileSync(full, "utf8")));
+    }
+  }
+  return list;
+}
+
+const artworks = readAllJson(ARTWORKS_DIR);
 
 function resolveSource(filename) {
-  if (!filename) return null;
-  for (const c of [
-    path.join(ROOT, "img-source", filename),
-    path.join(MIRROR, "_Media", filename),
-  ]) {
-    if (fs.existsSync(c)) return c;
-  }
-  return null;
+  return resolveImageSource(filename, ROOT);
 }
 
 fs.mkdirSync(path.dirname(CACHE), { recursive: true });

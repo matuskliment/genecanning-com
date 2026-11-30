@@ -1,0 +1,411 @@
+media:
+  input: img-source
+  output: /img-source
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Site
+    type: group
+    icon: Home01
+    items:
+      - name: homepage
+        label: Homepage
+        type: file
+        path: src/_data/homepage.json
+        fields:
+          - name: recognition
+            label: Recognition list
+            type: string
+            list: true
+          - name: thomsonTeaser
+            label: Thomson teaser
+            type: object
+            fields:
+              - name: label
+                type: string
+              - name: title
+                type: string
+              - name: body
+                type: text
+              - name: cta
+                type: string
+              - name: ctaHref
+                label: CTA link
+                type: string
+              - name: photoCaption
+                type: string
+          - name: paintingTeasers
+            label: Homepage painting teasers
+            type: object
+            list: true
+            description: Optional curated homepage cards. Paintings hub lists all Paintings sections automatically.
+            fields:
+              - name: href
+                type: string
+              - name: title
+                type: string
+              - name: meta
+                type: string
+              - name: coverSlug
+                type: string
+          - name: pbsTeaser
+            label: PBS teaser
+            type: object
+            fields:
+              - name: label
+                type: string
+              - name: title
+                type: string
+              - name: body
+                type: text
+              - name: cta
+                type: string
+              - name: ctaHref
+                type: string
+
+      - name: thomson_hub
+        label: Thomson hub
+        type: file
+        path: src/_data/thomsonHub.json
+        fields:
+          - name: label
+            type: string
+          - name: title
+            type: string
+          - name: titleHtml
+            label: Title HTML
+            type: text
+          - name: heroImage
+            type: image
+          - name: heroAlt
+            type: string
+          - name: heroTitleX
+            type: string
+          - name: heroTitleY
+            type: string
+          - name: heroTitleSize
+            type: string
+          - name: heroObjectPosition
+            type: string
+          - name: fieldNote
+            type: text
+            list: true
+          - name: cta
+            type: string
+          - name: ctaHref
+            type: string
+          - name: ledgerTitle
+            type: string
+          - name: seasonsTitle
+            type: string
+          - name: seasons
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: href
+                type: string
+              - name: series
+                type: string
+              - name: coverSlug
+                type: string
+          - name: continueTitle
+            type: string
+          - name: continue
+            label: Continue cards
+            type: object
+            list: true
+            fields:
+              - name: id
+                type: string
+              - name: title
+                type: string
+              - name: href
+                type: string
+              - name: blurb
+                type: text
+              - name: kind
+                type: select
+                options:
+                  values: [painting, photo, page]
+              - name: coverSlug
+                type: string
+              - name: series
+                type: string
+              - name: image
+                type: image
+              - name: imageAlt
+                type: string
+              - name: photoSlug
+                type: string
+          - name: craft
+            type: object
+            fields:
+              - name: title
+                type: string
+              - name: facts
+                type: string
+                list: true
+              - name: images
+                type: object
+                list: true
+                fields:
+                  - name: file
+                    type: image
+                  - name: alt
+                    type: string
+
+
+      - name: site_images
+        label: Site images
+        type: file
+        path: src/_data/siteImages.json
+        fields:
+          - name: homeHero
+            type: image
+          - name: homeHeroCaption
+            type: string
+          - name: homeHeroAlt
+            type: string
+          - name: heroTitleX
+            type: string
+          - name: heroTitleY
+            type: string
+          - name: heroTitleSize
+            type: string
+          - name: thomsonTeaser
+            type: image
+          - name: thomsonTeaserAlt
+            type: string
+
+  - name: pages_group
+    label: Pages
+    type: group
+    icon: File01
+    items:
+      - name: pages
+        label: Narrative pages
+        type: collection
+        path: src/content/pages
+        format: json
+        filename: "{primary}.json"
+        view:
+          primary: key
+          fields: [key, title, path]
+        fields:
+          - name: key
+            label: File key
+            type: string
+            required: true
+            description: Filename without .json (e.g. biography, teaching)
+          - name: path
+            label: Site URL path
+            type: string
+            required: true
+            description: e.g. /biography.html or /teaching.html
+          - name: title
+            type: string
+            required: true
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+          - name: images
+            type: object
+            list: true
+            fields:
+              - name: file
+                type: image
+              - name: alt
+                type: string
+          - name: videos
+            label: YouTube embed URLs
+            type: string
+            list: true
+
+  - name: catalog
+    label: Catalog
+    type: group
+    icon: Image01
+    items:
+      - name: galleries
+        label: Sections
+        type: collection
+        path: src/content/galleries
+        format: json
+        filename: "{primary}.json"
+        description: Paintings sections, Prints, Thomson seasons, Photos
+        view:
+          primary: series
+          fields: [title, series, navGroup, path]
+        fields:
+          - name: series
+            label: Series id
+            type: string
+            required: true
+            description: URL-safe id, e.g. african-wildlife. Must match artwork series.
+          - name: title
+            type: string
+            required: true
+          - name: path
+            label: Gallery URL
+            type: string
+            required: true
+            description: e.g. /original-paintings/african-wildlife/index.html
+          - name: intro
+            label: Intro paragraphs
+            type: text
+            list: true
+          - name: navGroup
+            label: Nav group
+            type: select
+            options:
+              values:
+                - value: paintings
+                  label: Paintings
+                - value: thomson
+                  label: Tom Thomson
+                - value: prints
+                  label: Prints
+                - value: hidden
+                  label: Hidden
+          - name: navOrder
+            type: number
+          - name: kindDefault
+            label: Default work kind
+            type: select
+            options:
+              values: [painting, print, photo]
+          - name: coverSlug
+            label: Cover artwork slug
+            type: string
+          - name: teaserMeta
+            label: Hub card meta line
+            type: string
+
+      - name: artworks
+        label: Paintings and prints
+        type: collection
+        path: src/content/artworks
+        format: json
+        filename: "{series}/{primary}.json"
+        large: true
+        view:
+          primary: slug
+          fields: [title, series, kind, status, price]
+        create:
+          label: Add painting or print
+        fields:
+          - name: slug
+            type: string
+            required: true
+            description: URL-safe id; becomes the page filename
+          - name: title
+            type: string
+            required: true
+          - name: series
+            label: Section (series)
+            type: string
+            required: true
+            description: Must match a Section series id (folder name)
+          - name: kind
+            type: select
+            options:
+              values: [painting, print]
+          - name: status
+            type: select
+            options:
+              values:
+                - value: available
+                  label: Available
+                - value: sold
+                  label: Sold
+                - value: private
+                  label: Private collection
+                - value: artist
+                  label: Artist collection
+                - value: museum
+                  label: Museum
+                - value: archived
+                  label: Archived (hidden on site)
+          - name: price
+            type: number
+          - name: medium
+            type: string
+          - name: mediumKey
+            label: Medium filter key
+            type: select
+            options:
+              values: ["", oil, acrylic, graphite]
+          - name: widthIn
+            label: Width (inches)
+            type: number
+          - name: heightIn
+            label: Height (inches)
+            type: number
+          - name: edition
+            type: string
+          - name: image
+            type: image
+            required: true
+          - name: sortOrder
+            type: number
+          - name: oldPath
+            label: Page URL (optional)
+            type: string
+            description: Leave blank for new works — built from section path + slug
+          - name: galleryPath
+            label: Gallery URL (optional)
+            type: string
+          - name: captionOriginal
+            type: text
+          - name: parseOk
+            type: boolean
+            hidden: true
+            default: true
+
+      - name: photos
+        label: Trail photos
+        type: collection
+        path: src/content/photos
+        format: json
+        filename: "{series}/{primary}.json"
+        view:
+          primary: slug
+          fields: [title, series]
+        fields:
+          - name: slug
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: series
+            type: string
+            default: photos-from-the-trail
+          - name: kind
+            type: string
+            default: photo
+            hidden: true
+          - name: status
+            type: select
+            options:
+              values: ["", archived]
+          - name: image
+            type: image
+            required: true
+          - name: sortOrder
+            type: number
+          - name: oldPath
+            type: string
+          - name: galleryPath
+            type: string
+          - name: captionOriginal
+            type: text

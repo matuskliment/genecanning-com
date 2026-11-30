@@ -1,0 +1,11 @@
+{
+  "series": "prints",
+  "title": "Prints",
+  "path": "/prints/index.html",
+  "intro": [],
+  "navGroup": "prints",
+  "navOrder": 1,
+  "kindDefault": "print",
+  "coverSlug": "",
+  "teaserMeta": ""
+}

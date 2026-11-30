@@ -21,12 +21,9 @@
         <a class="gc-pencil" href="/on-the-trail-of-tom-thomson/" {% if navThomson %}aria-current="page"{% endif %}>Tom Thomson Project</a>
         <div class="gc-nav-menu" aria-label="Tom Thomson sections">
           <a href="/on-the-trail-of-tom-thomson/project-overview.html">Project Overview</a>
-          <a href="/on-the-trail-of-tom-thomson/spring-season-paintings/">Spring Season Paintings</a>
-          <a href="/on-the-trail-of-tom-thomson/summer-season-paintings/">Summer Season Paintings</a>
-          <a href="/on-the-trail-of-tom-thomson/fall-season-paintings/">Fall Season Paintings</a>
-          <a href="/on-the-trail-of-tom-thomson/winter-season-paintings/">Winter Season Paintings</a>
-          <a href="/on-the-trail-of-tom-thomson/studio-paintings/">Studio Paintings</a>
-          <a href="/on-the-trail-of-tom-thomson/photos-from-the-trail/">Photos from the Trail</a>
+          {% for item in navSections.thomson %}
+          <a href="{{ item.href }}">{{ item.label }}</a>
+          {% endfor %}
           <a href="/on-the-trail-of-tom-thomson/videos-from-the-trail/">Videos from the Trail</a>
         </div>
       </div>

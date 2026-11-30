@@ -6,9 +6,19 @@ title: "Contact Gene · Gene Canning"
 eleventyComputed:
   description: "Send Gene Canning a message about paintings, prints, or his Tom Thomson project."
 ---
+{% set pageData = pages['/contact-gene.html'] %}
 <div class="wrap page-intro">
-  <h1>Contact Gene</h1>
+  <h1>{{ pageData.title or "Contact Gene" }}</h1>
   <span class="gc-knife" aria-hidden="true"></span>
+  {% if pageData.paragraphs and pageData.paragraphs.length %}
+  <div class="prose gc-prose" style="max-width: 520px; margin: 24px 0 8px;">
+    {% for p in pageData.paragraphs %}
+      {% if p and p.indexOf('Name:') != 0 and p.indexOf('If an error') != 0 %}
+      <p>{{ p }}</p>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
   <div style="max-width: 520px; margin: 32px 0 28px;">
     {% set paintingUrl = null %}
     {% set paintingTitle = null %}

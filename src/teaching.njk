@@ -3,11 +3,16 @@ permalink: /teaching.html
 layout: base.njk
 section: teaching
 title: "Teaching · Gene Canning"
+eleventyComputed:
+  description: "Art teaching with Gene Canning — classes, courses, and updates."
 ---
+{% set pageData = pages['/teaching.html'] %}
 <div class="wrap page-intro">
-  <h1>Teaching</h1>
+  <h1>{{ pageData.title or "Teaching" }}</h1>
   <span class="gc-knife" aria-hidden="true"></span>
   <div class="prose gc-prose">
-    <p>More coming soon.</p>
+    {% for p in pageData.paragraphs %}
+      <p>{{ p }}</p>
+    {% endfor %}
   </div>
 </div>
