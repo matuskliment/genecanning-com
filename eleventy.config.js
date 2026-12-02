@@ -50,6 +50,8 @@ export { imageBasename };
 
 export default async function (eleventyConfig) {
   eleventyConfig.ignores.add("src/content/**");
+  eleventyConfig.addWatchTarget("./src/content/blog/");
+  eleventyConfig.addWatchTarget("./src/content/events/");
   eleventyConfig.watchIgnores.add("_site/**");
   eleventyConfig.watchIgnores.add("node_modules/**");
   eleventyConfig.watchIgnores.add(".git/**");

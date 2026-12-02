@@ -1065,6 +1065,37 @@ h3 { font-size: 24px; margin: 0 0 0.4em; }
 }
 .breadcrumb a { color: var(--gc-lichen); }
 
+.entry-date,
+.entry-facts {
+  margin: 0 0 4px;
+  font: 16px/1.45 var(--gc-sans);
+  color: var(--gc-lichen);
+}
+.entry-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: baseline;
+}
+.entry-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 28px 0 64px;
+}
+.entry-groups:not(:has(section:not([hidden]))) { display: none; }
+.entry-groups .teaser-grid { margin-top: 0; }
+.entry-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 64px;
+}
+.entry-page figure { margin: 0; width: fit-content; max-width: min(960px, 100%); }
+.entry-empty { margin: 8px 0 48px; color: var(--gc-lichen); }
+[data-gc-events-group][hidden],
+[data-gc-events-empty][hidden] { display: none; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;

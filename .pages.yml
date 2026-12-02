@@ -285,6 +285,95 @@ content:
             type: string
             hidden: true
 
+      - name: blog
+        label: Blog
+        type: collection
+        path: src/content/blog
+        format: json
+        filename: "{primary}.json"
+        description: A post is a title, a date, an optional photo, and the writing. The web address comes from the title you first save. Changing the title later does not change the address.
+        operations:
+          create: true
+          delete: true
+          rename: false
+        view:
+          primary: title
+          fields: [title, date]
+        create:
+          label: Add post
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            description: Optional
+          - name: imageAlt
+            label: Photo description
+            type: string
+          - name: paragraphs
+            label: Writing
+            type: text
+            list: true
+            description: One box per paragraph
+
+      - name: events
+        label: Events
+        type: collection
+        path: src/content/events
+        format: json
+        filename: "{primary}.json"
+        description: An event is a title, a date, an optional photo, and the writing, plus an optional end date, place, and link. The web address comes from the title you first save. Changing the title later does not change the address. It stays under Upcoming through the end of its last day, then moves to Past on its own.
+        operations:
+          create: true
+          delete: true
+          rename: false
+        view:
+          primary: title
+          fields: [title, date, location]
+        create:
+          label: Add event
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+            description: The day it happens, or the first day if it runs longer
+          - name: endDate
+            label: End date
+            type: date
+            description: Only if the event runs more than one day
+          - name: location
+            label: Location
+            type: string
+            description: Optional
+          - name: link
+            label: Link
+            type: string
+            description: Optional web address
+          - name: image
+            label: Photo
+            type: image
+            description: Optional
+          - name: imageAlt
+            label: Photo description
+            type: string
+          - name: paragraphs
+            label: Writing
+            type: text
+            list: true
+            description: One box per paragraph
+
   - name: site
     label: Site (advanced)
     type: group

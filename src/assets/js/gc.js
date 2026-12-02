@@ -21,6 +21,7 @@ const features = [
   ['[data-gc-zoom]', () => import('./zoom.js'), 'initZoom'],
   ['[data-gc-fullscreen]', () => import('./fullscreen.js'), 'initFullscreen'],
   ['[data-gc-frame]', () => import('./frame.js'), 'initFrame'],
+  ['[data-gc-events]', () => import('./events.js'), 'initEvents'],
   ['[data-gc-trail]', () => import('./trail-map.js'), 'initTrailMap'],
 ];
 

@@ -5,6 +5,8 @@
 {% set navPrints = path.indexOf("/prints") == 0 %}
 {% set navPbs = path.indexOf("pbs-tvs") >= 0 %}
 {% set navTeaching = path.indexOf("teaching") >= 0 %}
+{% set navBlog = path.indexOf("/blog") == 0 %}
+{% set navEvents = path.indexOf("/events") == 0 %}
 {% set navAbout = path.indexOf("biography") >= 0 %}
 {% set navContact = path.indexOf("contact-gene") >= 0 or path.indexOf("thanks") >= 0 %}
 <header class="gc-header">
@@ -30,6 +32,8 @@
       <a class="gc-pencil" href="/prints/" {% if navPrints %}aria-current="page"{% endif %}>Prints</a>
       <a class="gc-pencil" href="/pbs-tvs-journeys-of-an.html" {% if navPbs %}aria-current="page"{% endif %}>PBS Series</a>
       <a class="gc-pencil" href="/teaching.html" {% if navTeaching %}aria-current="page"{% endif %}>Teaching</a>
+      <a class="gc-pencil" href="/blog/" {% if navBlog %}aria-current="page"{% endif %}>Blog</a>
+      <a class="gc-pencil" href="/events/" {% if navEvents %}aria-current="page"{% endif %}>Events</a>
       <a class="gc-pencil" href="/contact-gene.html" {% if navContact %}aria-current="page"{% endif %}>Contact</a>
     </nav>
   </div>

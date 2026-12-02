@@ -1,0 +1,36 @@
+---
+pagination:
+  data: blog
+  size: 1
+  alias: post
+permalink: "/blog/{{ post.slug }}/index.html"
+layout: base.njk
+section: blog
+eleventyComputed:
+  title: "{{ post.title }} · Blog · Gene Canning"
+  description: "{{ post.summary or post.title }}"
+  ogImage: "{{ post.image | ogImageUrl }}"
+---
+<div class="wrap page-intro">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/blog/">Blog</a>
+    · {{ post.title }}
+  </nav>
+  <h1>{{ post.title }}</h1>
+  {% if post.when %}<p class="entry-date">{{ post.when }}</p>{% endif %}
+  <span class="gc-knife" aria-hidden="true"></span>
+</div>
+<div class="wrap entry-page">
+  {% if post.image %}
+  <figure class="gc-photo">
+    {{ post.image | displayImg(post.imageAlt) | safe }}
+  </figure>
+  {% endif %}
+  {% if post.paragraphs.length %}
+  <div class="prose gc-prose">
+    {% for paragraph in post.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,44 @@
+---
+pagination:
+  data: events.all
+  size: 1
+  alias: event
+permalink: "/events/{{ event.slug }}/index.html"
+layout: base.njk
+section: events
+eleventyComputed:
+  title: "{{ event.title }} · Events · Gene Canning"
+  description: "{{ event.summary or event.title }}"
+  ogImage: "{{ event.image | ogImageUrl }}"
+---
+<div class="wrap page-intro">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/events/">Events</a>
+    · {{ event.title }}
+  </nav>
+  <h1>{{ event.title }}</h1>
+  {% if event.when or event.location or event.link %}
+  <p class="entry-facts">
+    {% if event.when %}<span>{{ event.when }}</span>{% endif %}
+    {% if event.location %}<span>{{ event.location }}</span>{% endif %}
+    {% if event.link %}
+    <a href="{{ event.link }}" target="_blank" rel="noopener noreferrer">{{ event.linkLabel }}</a>
+    {% endif %}
+  </p>
+  {% endif %}
+  <span class="gc-knife" aria-hidden="true"></span>
+</div>
+<div class="wrap entry-page">
+  {% if event.image %}
+  <figure class="gc-photo">
+    {{ event.image | displayImg(event.imageAlt) | safe }}
+  </figure>
+  {% endif %}
+  {% if event.paragraphs.length %}
+  <div class="prose gc-prose">
+    {% for paragraph in event.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

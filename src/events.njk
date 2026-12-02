@@ -1,0 +1,50 @@
+---
+permalink: /events/index.html
+layout: base.njk
+section: events
+title: "Events · Gene Canning"
+description: "Upcoming and past events with Gene Canning."
+---
+<div class="wrap page-intro" data-gc-events>
+  <h1>Events</h1>
+  <span class="gc-knife" aria-hidden="true"></span>
+  <p class="prose entry-empty" data-gc-events-empty {% if events.all.length %}hidden{% endif %}>No events yet.</p>
+  <div class="entry-groups">
+    <section data-gc-events-group="upcoming" {% if not events.upcoming.length %}hidden{% endif %}>
+      <h2>Upcoming</h2>
+      <div class="teaser-grid" data-gc-events-list="upcoming">
+        {% for event in events.upcoming %}
+        <a class="teaser-card" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+          {% if event.image %}
+          <span class="gc-mat teaser-mat">
+            {{ event.image | thumbImg(event.imageAlt, false) | safe }}
+          </span>
+          {% endif %}
+          <span class="gc-title">{{ event.title }}</span>
+          {% if event.when or event.location %}
+          <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    <section data-gc-events-group="past" {% if not events.past.length %}hidden{% endif %}>
+      <h2>Past</h2>
+      <div class="teaser-grid" data-gc-events-list="past">
+        {% for event in events.past %}
+        <a class="teaser-card" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+          {% if event.image %}
+          <span class="gc-mat teaser-mat">
+            {{ event.image | thumbImg(event.imageAlt, false) | safe }}
+          </span>
+          {% endif %}
+          <span class="gc-title">{{ event.title }}</span>
+          {% if event.when or event.location %}
+          <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
