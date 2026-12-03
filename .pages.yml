@@ -183,869 +183,301 @@ _anchors:
     hidden: true
 
 content:
-  - name: homepage
-    label: Homepage
+  - name: updates
+    label: Updates
     type: group
-    icon: Home01
+    icon: Image01
     items:
-      - name: home_photos
-        label: Photos
-        type: file
-        path: src/_data/siteImages.json
-        format: json
+      - name: paintings
+        label: Paintings
+        type: group
         icon: Image01
-        description: The large photo at the top, and the Tom Thomson photo lower down.
-        operations:
-          delete: false
-        fields:
-          - name: homeHero
-            label: Large photo at the top
-            type: image
-          - name: homeHeroCaption
-            label: Caption
-            type: string
-            description: Shown with the top photo
-          - name: homeHeroAlt
-            label: Description of the top photo
-            type: string
-            description: For people who cannot see the photo
-          - name: thomsonTeaser
-            label: Tom Thomson photo
-            type: image
-            description: The photo beside the Tom Thomson story
-          - name: thomsonTeaserAlt
-            label: Description of the Tom Thomson photo
-            type: string
-          - name: heroTitleX
-            type: string
-            hidden: true
-          - name: heroTitleY
-            type: string
-            hidden: true
-          - name: heroTitleSize
-            type: string
-            hidden: true
-
-      - name: home_letter
-        label: Welcome letter
-        type: file
-        path: src/content/pages/home.json
-        format: json
-        icon: File01
-        description: The letter under the large photo.
-        operations:
-          delete: false
-        fields: *page-fields
-
-      - name: home_highlights
-        label: Highlights
-        type: file
-        path: src/_data/homepage.json
-        format: json
-        icon: File01
-        description: The recognition list, the Tom Thomson story, the painting cards, and the PBS story.
-        operations:
-          delete: false
-        fields:
-          - name: recognition
-            label: Recognition list
-            type: string
-            list: true
-            description: The list beside the welcome letter
-          - name: thomsonTeaser
-            label: Tom Thomson story
-            type: object
-            description: The text beside the Tom Thomson photo. The photo itself is under Photos.
-            fields:
-              - name: label
-                label: Small line above the title
-                type: string
-              - name: title
-                label: Title
-                type: string
-              - name: body
-                label: Text
-                type: text
-              - name: photoCaption
-                label: Caption under the photo
-                type: string
-              - name: cta
-                type: string
-                hidden: true
-              - name: ctaHref
-                type: string
-                hidden: true
-          - name: paintingTeasers
-            label: Painting cards
-            type: object
-            list: true
-            description: The three cards under Original paintings.
-            fields:
-              - name: title
-                label: Title
-                type: string
-              - name: meta
-                label: Short line
-                type: string
-              - name: coverSlug
-                label: Cover painting
-                type: string
-                description: The file name of the painting, without .json. It is the last part of that painting's web address.
-              - name: href
-                type: string
-                hidden: true
-          - name: pbsTeaser
-            label: PBS story
-            type: object
-            description: The text beside the video. The video itself is edited under PBS Series.
-            fields:
-              - name: label
-                label: Small line above the title
-                type: string
-              - name: title
-                label: Title
-                type: string
-              - name: body
-                label: Text
-                type: text
-              - name: cta
-                label: Button text
-                type: string
-              - name: ctaHref
-                type: string
-                hidden: true
-
-  - name: about
-    label: About Gene
-    type: file
-    path: src/content/pages/biography.json
-    format: json
-    icon: User
-    operations:
-      delete: false
-    fields: *page-fields
-
-  - name: paintings
-    label: Paintings
-    type: group
-    icon: Image01
-    items:
-      - name: paintings_intro
-        label: Intro
-        type: file
-        path: src/content/pages/paintings-home.json
-        format: json
-        description: The text at the top of the Paintings page.
-        operations:
-          delete: false
-        fields: *page-fields
-
-      - name: african_wildlife
-        label: African Wildlife
-        type: collection
-        path: src/content/artworks/african-wildlife
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the African Wildlife page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: african-wildlife
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: north_american_wildlife
-        label: North American Wildlife
-        type: collection
-        path: src/content/artworks/north-american-wildlife
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the North American Wildlife page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: north-american-wildlife
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: various_paintings
-        label: Various Paintings
-        type: collection
-        path: src/content/artworks/various-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Various Paintings page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: various-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: paintings_pages
-        label: Names and covers
-        type: group
-        icon: Settings01
-        description: Rename a page, change the short line, or pick a cover painting. To add a painting, use the list above.
         items:
-          - name: african_wildlife_page
+
+          - name: african_wildlife
             label: African Wildlife
-            type: file
-            path: src/content/galleries/african-wildlife.json
+            type: collection
+            path: src/content/artworks/african-wildlife
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the African Wildlife page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-teaser
-              - name: coverSlug
-                label: Cover painting
-                type: reference
-                description: The painting used as the card image
-                options:
-                  collection: african_wildlife
-                  value: "{fields.slug}"
-                  label: "{fields.title}"
-                  search: title
-              - *g-order
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: african-wildlife
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: north_american_wildlife_page
+          - name: north_american_wildlife
             label: North American Wildlife
-            type: file
-            path: src/content/galleries/north-american-wildlife.json
+            type: collection
+            path: src/content/artworks/north-american-wildlife
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the North American Wildlife page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-teaser
-              - name: coverSlug
-                label: Cover painting
-                type: reference
-                description: The painting used as the card image
-                options:
-                  collection: north_american_wildlife
-                  value: "{fields.slug}"
-                  label: "{fields.title}"
-                  search: title
-              - *g-order
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: north-american-wildlife
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: various_paintings_page
+          - name: various_paintings
             label: Various Paintings
-            type: file
-            path: src/content/galleries/various-paintings.json
+            type: collection
+            path: src/content/artworks/various-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Various Paintings page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-teaser
-              - name: coverSlug
-                label: Cover painting
-                type: reference
-                description: The painting used as the card image
-                options:
-                  collection: various_paintings
-                  value: "{fields.slug}"
-                  label: "{fields.title}"
-                  search: title
-              - *g-order
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
-
-  - name: thomson
-    label: Tom Thomson Project
-    type: group
-    icon: Image01
-    items:
-      - name: thomson_landing
-        label: Landing page
-        type: file
-        path: src/_data/thomsonHub.json
-        format: json
-        description: The large photo, the intro, the season row, and the cards below it.
-        operations:
-          delete: false
-        fields:
-          - name: label
-            label: Small line above the title
-            type: string
-          - name: title
-            label: Title
-            type: string
-          - name: titleHtml
-            label: Title on the large photo
-            type: text
-            description: How the title is broken into lines on the photo. <br> starts a new line.
-          - name: heroImage
-            label: Large photo
-            type: image
-          - name: heroAlt
-            label: Description of the photo
-            type: string
-          - name: fieldNote
-            label: Intro paragraphs
-            type: text
-            list: true
-            description: One box per paragraph
-          - name: cta
-            label: Button text
-            type: string
-          - name: ctaHref
-            type: string
-            hidden: true
-          - name: ledgerTitle
-            label: Side heading
-            type: string
-            description: The heading beside the intro. The lines under it stay as they are.
-          - name: seasonsTitle
-            label: Heading above the seasons
-            type: string
-          - name: seasons
-            label: Season cards
-            type: object
-            list: true
-            fields:
-              - name: label
-                label: Name
-                type: string
-              - name: coverSlug
-                label: Cover painting
-                type: string
-                description: The file name of the painting, without .json.
-              - name: href
-                type: string
-                hidden: true
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
               - name: series
                 type: string
                 hidden: true
-          - name: continueTitle
-            label: Heading above the lower cards
-            type: string
-          - name: continue
-            label: Cards below the seasons
-            type: object
-            list: true
-            fields:
-              - name: title
-                label: Title
-                type: string
-              - name: blurb
-                label: Short line
-                type: text
-              - name: image
-                label: Photo
-                type: image
-                description: Only for a card that uses its own photo
-              - name: imageAlt
-                label: Description of the photo
-                type: string
-              - name: coverSlug
-                label: Cover painting
-                type: string
-                description: Only for a card that shows a painting. The file name, without .json.
-              - name: id
-                type: string
-                hidden: true
-              - name: href
-                type: string
-                hidden: true
-              - name: kind
-                type: string
-                hidden: true
-              - name: series
-                type: string
-                hidden: true
-              - name: photoSlug
-                type: string
-                hidden: true
-          - name: craft
-            label: Frame photo
-            type: object
-            description: Shown with the seasonal paintings
-            fields:
-              - name: title
-                label: Heading
-                type: string
-              - name: images
-                label: Photos
-                type: object
-                list: true
-                fields:
-                  - name: file
-                    label: Photo
-                    type: image
-                  - name: alt
-                    label: Description
-                    type: string
-          - name: heroTitleX
-            type: string
-            hidden: true
-          - name: heroTitleY
-            type: string
-            hidden: true
-          - name: heroTitleSize
-            type: string
-            hidden: true
-          - name: heroObjectPosition
-            type: string
-            hidden: true
+                default: various-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-      - name: project_overview
-        label: Project Overview
-        type: file
-        path: src/content/pages/project-overview.json
-        format: json
-        operations:
-          delete: false
-        fields: *page-fields
-
-      - name: spring_paintings
-        label: Spring
-        type: collection
-        path: src/content/artworks/spring-season-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Spring page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: spring-season-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: summer_paintings
-        label: Summer
-        type: collection
-        path: src/content/artworks/summer-season-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Summer page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: summer-season-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: fall_paintings
-        label: Fall
-        type: collection
-        path: src/content/artworks/fall-season-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Fall page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: fall-season-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: winter_paintings
-        label: Winter
-        type: collection
-        path: src/content/artworks/winter-season-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Winter page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: winter-season-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: studio_paintings
-        label: Studio paintings
-        type: collection
-        path: src/content/artworks/studio-paintings
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Paintings on the Studio paintings page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a painting
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - name: series
-            type: string
-            hidden: true
-            default: studio-paintings
-          - *f-kind-painting
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: trail_photos
-        label: Photos from the Trail
-        type: collection
-        path: src/content/photos/photos-from-the-trail
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Photos on the Photos from the Trail page.
-        view:
-          primary: title
-          fields: [title]
-        create:
-          label: Add a trail photo
-        fields:
-          - name: image
-            label: Photo
-            type: image
-            required: true
-          - name: title
-            label: Title
-            type: string
-            required: true
-          - name: status
-            label: Status
-            type: select
-            options:
-              values:
-                - value: ""
-                  label: Visible
-                - value: archived
-                  label: Archived (hidden)
-          - name: series
-            type: string
-            hidden: true
-            default: photos-from-the-trail
-          - name: slug
-            type: string
-            hidden: true
-          - name: kind
-            type: string
-            hidden: true
-            default: photo
-          - name: sortOrder
-            type: number
-            hidden: true
-          - name: oldPath
-            type: string
-            hidden: true
-          - name: galleryPath
-            type: string
-            hidden: true
-          - name: thumb
-            type: image
-            hidden: true
-          - name: captionOriginal
-            type: text
-            hidden: true
-
-      - name: trail_videos
-        label: Videos from the Trail
-        type: file
-        path: src/content/pages/videos.json
-        format: json
-        operations:
-          delete: false
-        fields: *page-fields
-
-      - name: thomson_pages
-        label: Names and covers
+      - name: thomson_paintings
+        label: Tom Thomson paintings
         type: group
-        icon: Settings01
-        description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
+        icon: Image01
         items:
-          - name: spring_page
+          - name: spring_paintings
             label: Spring
-            type: file
-            path: src/content/galleries/spring-season-paintings.json
+            type: collection
+            path: src/content/artworks/spring-season-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Spring page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: spring-season-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: summer_page
+          - name: summer_paintings
             label: Summer
-            type: file
-            path: src/content/galleries/summer-season-paintings.json
+            type: collection
+            path: src/content/artworks/summer-season-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Summer page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: summer-season-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: fall_page
+          - name: fall_paintings
             label: Fall
-            type: file
-            path: src/content/galleries/fall-season-paintings.json
+            type: collection
+            path: src/content/artworks/fall-season-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Fall page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: fall-season-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: winter_page
+          - name: winter_paintings
             label: Winter
-            type: file
-            path: src/content/galleries/winter-season-paintings.json
+            type: collection
+            path: src/content/artworks/winter-season-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Winter page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: winter-season-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
-          - name: studio_page
+          - name: studio_paintings
             label: Studio paintings
-            type: file
-            path: src/content/galleries/studio-paintings.json
+            type: collection
+            path: src/content/artworks/studio-paintings
             format: json
-            operations:
-              delete: false
+            filename: "{primary}.json"
+            subfolders: false
+            description: Paintings on the Studio paintings page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a painting
             fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
-
-          - name: trail_photos_page
-            label: Photos from the Trail
-            type: file
-            path: src/content/galleries/photos-from-the-trail.json
-            format: json
-            operations:
-              delete: false
-            fields:
-              - *g-title
-              - *g-intro
-              - *g-order
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
-
-  - name: prints
-    label: Prints
-    type: group
-    icon: Image01
-    items:
-      - name: prints_intro
-        label: Intro
-        type: file
-        path: src/content/pages/prints-home.json
-        format: json
-        description: The text at the top of the Prints page.
-        operations:
-          delete: false
-        fields: *page-fields
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - name: series
+                type: string
+                hidden: true
+                default: studio-paintings
+              - *f-kind-painting
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
 
       - name: prints_list
         label: Prints
@@ -1086,145 +518,734 @@ content:
           - *f-caption
           - *f-parse-ok
 
-      - name: prints_page
-        label: Page name
-        type: file
-        path: src/content/galleries/prints.json
+      - name: blog
+        label: Blog
+        type: collection
+        path: src/content/blog
         format: json
-        description: The name at the top of the Prints page. The intro is edited above.
+        filename: "{primary}.json"
+        icon: News01
+        description: A post is a title, a date, an optional photo, and the writing. The web address comes from the title you first save. Changing the title later does not change the address.
         operations:
-          delete: false
+          create: true
+          delete: true
+          rename: false
+        view:
+          primary: title
+          fields: [title, date]
+        create:
+          label: Add post
         fields:
-          - *g-title
-          - *g-order
-          - name: intro
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            description: Optional
+          - name: imageAlt
+            label: Photo description
+            type: string
+          - name: paragraphs
+            label: Writing
             type: text
             list: true
-            hidden: true
-          - *g-cover-hidden
-          - *g-teaser-hidden
-          - *g-series
-          - *g-path
-          - *g-nav
-          - *g-kind
+            description: One box per paragraph
 
-  - name: pbs
-    label: PBS Series
-    type: file
-    path: src/content/pages/pbs.json
-    format: json
-    icon: Play
-    operations:
-      delete: false
-    fields: *page-fields
+      - name: events
+        label: Events
+        type: collection
+        path: src/content/events
+        format: json
+        filename: "{primary}.json"
+        icon: Calendar01
+        description: An event is a title, a date, an optional photo, and the writing, plus an optional end date, place, and link. The web address comes from the title you first save. Changing the title later does not change the address. It stays under Upcoming through the end of its last day, then moves to Past on its own.
+        operations:
+          create: true
+          delete: true
+          rename: false
+        view:
+          primary: title
+          fields: [title, date, location]
+        create:
+          label: Add event
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+            description: The day it happens, or the first day if it runs longer
+          - name: endDate
+            label: End date
+            type: date
+            description: Only if the event runs more than one day
+          - name: location
+            label: Location
+            type: string
+            description: Optional
+          - name: link
+            label: Link
+            type: string
+            description: Optional web address
+          - name: image
+            label: Photo
+            type: image
+            description: Optional
+          - name: imageAlt
+            label: Photo description
+            type: string
+          - name: paragraphs
+            label: Writing
+            type: text
+            list: true
+            description: One box per paragraph
 
-  - name: teaching
-    label: Teaching
-    type: file
-    path: src/content/pages/teaching.json
-    format: json
-    icon: BookOpen01
-    operations:
-      delete: false
-    fields: *page-fields
 
-  - name: blog
-    label: Blog
-    type: collection
-    path: src/content/blog
-    format: json
-    filename: "{primary}.json"
-    icon: News01
-    description: A post is a title, a date, an optional photo, and the writing. The web address comes from the title you first save. Changing the title later does not change the address.
-    operations:
-      create: true
-      delete: true
-      rename: false
-    view:
-      primary: title
-      fields: [title, date]
-    create:
-      label: Add post
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
-        required: true
-      - name: image
-        label: Photo
-        type: image
-        description: Optional
-      - name: imageAlt
-        label: Photo description
-        type: string
-      - name: paragraphs
-        label: Writing
-        type: text
-        list: true
-        description: One box per paragraph
+  - name: website_pages
+    label: Website pages
+    type: group
+    icon: File01
+    items:
+      - name: homepage
+        label: Homepage
+        type: group
+        icon: Home01
+        items:
+          - name: home_photos
+            label: Photos
+            type: file
+            path: src/_data/siteImages.json
+            format: json
+            icon: Image01
+            description: The large photo at the top, and the Tom Thomson photo lower down.
+            operations:
+              delete: false
+            fields:
+              - name: homeHero
+                label: Large photo at the top
+                type: image
+              - name: homeHeroCaption
+                label: Caption
+                type: string
+                description: Shown with the top photo
+              - name: homeHeroAlt
+                label: Description of the top photo
+                type: string
+                description: For people who cannot see the photo
+              - name: thomsonTeaser
+                label: Tom Thomson photo
+                type: image
+                description: The photo beside the Tom Thomson story
+              - name: thomsonTeaserAlt
+                label: Description of the Tom Thomson photo
+                type: string
+              - name: heroTitleX
+                type: string
+                hidden: true
+              - name: heroTitleY
+                type: string
+                hidden: true
+              - name: heroTitleSize
+                type: string
+                hidden: true
 
-  - name: events
-    label: Events
-    type: collection
-    path: src/content/events
-    format: json
-    filename: "{primary}.json"
-    icon: Calendar01
-    description: An event is a title, a date, an optional photo, and the writing, plus an optional end date, place, and link. The web address comes from the title you first save. Changing the title later does not change the address. It stays under Upcoming through the end of its last day, then moves to Past on its own.
-    operations:
-      create: true
-      delete: true
-      rename: false
-    view:
-      primary: title
-      fields: [title, date, location]
-    create:
-      label: Add event
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
-        required: true
-        description: The day it happens, or the first day if it runs longer
-      - name: endDate
-        label: End date
-        type: date
-        description: Only if the event runs more than one day
-      - name: location
-        label: Location
-        type: string
-        description: Optional
-      - name: link
-        label: Link
-        type: string
-        description: Optional web address
-      - name: image
-        label: Photo
-        type: image
-        description: Optional
-      - name: imageAlt
-        label: Photo description
-        type: string
-      - name: paragraphs
-        label: Writing
-        type: text
-        list: true
-        description: One box per paragraph
+          - name: home_letter
+            label: Welcome letter
+            type: file
+            path: src/content/pages/home.json
+            format: json
+            icon: File01
+            description: The letter under the large photo.
+            operations:
+              delete: false
+            fields: *page-fields
 
-  - name: contact
-    label: Contact
-    type: file
-    path: src/content/pages/contact.json
-    format: json
-    icon: Mail01
-    operations:
-      delete: false
-    fields: *page-fields
+          - name: home_highlights
+            label: Highlights
+            type: file
+            path: src/_data/homepage.json
+            format: json
+            icon: File01
+            description: The recognition list, the Tom Thomson story, the painting cards, and the PBS story.
+            operations:
+              delete: false
+            fields:
+              - name: recognition
+                label: Recognition list
+                type: string
+                list: true
+                description: The list beside the welcome letter
+              - name: thomsonTeaser
+                label: Tom Thomson story
+                type: object
+                description: The text beside the Tom Thomson photo. The photo itself is under Photos.
+                fields:
+                  - name: label
+                    label: Small line above the title
+                    type: string
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: body
+                    label: Text
+                    type: text
+                  - name: photoCaption
+                    label: Caption under the photo
+                    type: string
+                  - name: cta
+                    type: string
+                    hidden: true
+                  - name: ctaHref
+                    type: string
+                    hidden: true
+              - name: paintingTeasers
+                label: Painting cards
+                type: object
+                list: true
+                description: The three cards under Original paintings.
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: meta
+                    label: Short line
+                    type: string
+                  - name: coverSlug
+                    label: Cover painting
+                    type: string
+                    description: The file name of the painting, without .json. It is the last part of that painting's web address.
+                  - name: href
+                    type: string
+                    hidden: true
+              - name: pbsTeaser
+                label: PBS story
+                type: object
+                description: The text beside the video. The video itself is edited under PBS Series.
+                fields:
+                  - name: label
+                    label: Small line above the title
+                    type: string
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: body
+                    label: Text
+                    type: text
+                  - name: cta
+                    label: Button text
+                    type: string
+                  - name: ctaHref
+                    type: string
+                    hidden: true
+
+      - name: about
+        label: About Gene
+        type: file
+        path: src/content/pages/biography.json
+        format: json
+        icon: User
+        operations:
+          delete: false
+        fields: *page-fields
+
+      - name: paintings_text
+        label: Paintings
+        type: group
+        icon: Image01
+        items:
+          - name: paintings_intro
+            label: Intro
+            type: file
+            path: src/content/pages/paintings-home.json
+            format: json
+            description: The text at the top of the Paintings page.
+            operations:
+              delete: false
+            fields: *page-fields
+          - name: paintings_pages
+            label: Names and covers
+            type: group
+            icon: Settings01
+            description: Rename a page, change the short line, or pick a cover painting. To add a painting, use the list above.
+            items:
+              - name: african_wildlife_page
+                label: African Wildlife
+                type: file
+                path: src/content/galleries/african-wildlife.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-teaser
+                  - name: coverSlug
+                    label: Cover painting
+                    type: reference
+                    description: The painting used as the card image
+                    options:
+                      collection: african_wildlife
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - *g-order
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: north_american_wildlife_page
+                label: North American Wildlife
+                type: file
+                path: src/content/galleries/north-american-wildlife.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-teaser
+                  - name: coverSlug
+                    label: Cover painting
+                    type: reference
+                    description: The painting used as the card image
+                    options:
+                      collection: north_american_wildlife
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - *g-order
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: various_paintings_page
+                label: Various Paintings
+                type: file
+                path: src/content/galleries/various-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-teaser
+                  - name: coverSlug
+                    label: Cover painting
+                    type: reference
+                    description: The painting used as the card image
+                    options:
+                      collection: various_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - *g-order
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+      - name: thomson
+        label: Tom Thomson Project
+        type: group
+        icon: Image01
+        items:
+          - name: thomson_landing
+            label: Landing page
+            type: file
+            path: src/_data/thomsonHub.json
+            format: json
+            description: The large photo, the intro, the season row, and the cards below it.
+            operations:
+              delete: false
+            fields:
+              - name: label
+                label: Small line above the title
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: titleHtml
+                label: Title on the large photo
+                type: text
+                description: How the title is broken into lines on the photo. <br> starts a new line.
+              - name: heroImage
+                label: Large photo
+                type: image
+              - name: heroAlt
+                label: Description of the photo
+                type: string
+              - name: fieldNote
+                label: Intro paragraphs
+                type: text
+                list: true
+                description: One box per paragraph
+              - name: cta
+                label: Button text
+                type: string
+              - name: ctaHref
+                type: string
+                hidden: true
+              - name: ledgerTitle
+                label: Side heading
+                type: string
+                description: The heading beside the intro. The lines under it stay as they are.
+              - name: seasonsTitle
+                label: Heading above the seasons
+                type: string
+              - name: seasons
+                label: Season cards
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Name
+                    type: string
+                  - name: coverSlug
+                    label: Cover painting
+                    type: string
+                    description: The file name of the painting, without .json.
+                  - name: href
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+              - name: continueTitle
+                label: Heading above the lower cards
+                type: string
+              - name: continue
+                label: Cards below the seasons
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: blurb
+                    label: Short line
+                    type: text
+                  - name: image
+                    label: Photo
+                    type: image
+                    description: Only for a card that uses its own photo
+                  - name: imageAlt
+                    label: Description of the photo
+                    type: string
+                  - name: coverSlug
+                    label: Cover painting
+                    type: string
+                    description: Only for a card that shows a painting. The file name, without .json.
+                  - name: id
+                    type: string
+                    hidden: true
+                  - name: href
+                    type: string
+                    hidden: true
+                  - name: kind
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: photoSlug
+                    type: string
+                    hidden: true
+              - name: craft
+                label: Frame photo
+                type: object
+                description: Shown with the seasonal paintings
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: images
+                    label: Photos
+                    type: object
+                    list: true
+                    fields:
+                      - name: file
+                        label: Photo
+                        type: image
+                      - name: alt
+                        label: Description
+                        type: string
+              - name: heroTitleX
+                type: string
+                hidden: true
+              - name: heroTitleY
+                type: string
+                hidden: true
+              - name: heroTitleSize
+                type: string
+                hidden: true
+              - name: heroObjectPosition
+                type: string
+                hidden: true
+
+          - name: project_overview
+            label: Project Overview
+            type: file
+            path: src/content/pages/project-overview.json
+            format: json
+            operations:
+              delete: false
+            fields: *page-fields
+
+          - name: trail_photos
+            label: Photos from the Trail
+            type: collection
+            path: src/content/photos/photos-from-the-trail
+            format: json
+            filename: "{primary}.json"
+            subfolders: false
+            description: Photos on the Photos from the Trail page.
+            view:
+              primary: title
+              fields: [title]
+            create:
+              label: Add a trail photo
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: status
+                label: Status
+                type: select
+                options:
+                  values:
+                    - value: ""
+                      label: Visible
+                    - value: archived
+                      label: Archived (hidden)
+              - name: series
+                type: string
+                hidden: true
+                default: photos-from-the-trail
+              - name: slug
+                type: string
+                hidden: true
+              - name: kind
+                type: string
+                hidden: true
+                default: photo
+              - name: sortOrder
+                type: number
+                hidden: true
+              - name: oldPath
+                type: string
+                hidden: true
+              - name: galleryPath
+                type: string
+                hidden: true
+              - name: thumb
+                type: image
+                hidden: true
+              - name: captionOriginal
+                type: text
+                hidden: true
+
+          - name: trail_videos
+            label: Videos from the Trail
+            type: file
+            path: src/content/pages/videos.json
+            format: json
+            operations:
+              delete: false
+            fields: *page-fields
+
+          - name: thomson_pages
+            label: Names and covers
+            type: group
+            icon: Settings01
+            description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
+            items:
+              - name: spring_page
+                label: Spring
+                type: file
+                path: src/content/galleries/spring-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: summer_page
+                label: Summer
+                type: file
+                path: src/content/galleries/summer-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: fall_page
+                label: Fall
+                type: file
+                path: src/content/galleries/fall-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: winter_page
+                label: Winter
+                type: file
+                path: src/content/galleries/winter-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: studio_page
+                label: Studio paintings
+                type: file
+                path: src/content/galleries/studio-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: trail_photos_page
+                label: Photos from the Trail
+                type: file
+                path: src/content/galleries/photos-from-the-trail.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+      - name: prints
+        label: Prints
+        type: group
+        icon: Image01
+        items:
+          - name: prints_intro
+            label: Intro
+            type: file
+            path: src/content/pages/prints-home.json
+            format: json
+            description: The text at the top of the Prints page.
+            operations:
+              delete: false
+            fields: *page-fields
+
+          - name: prints_page
+            label: Page name
+            type: file
+            path: src/content/galleries/prints.json
+            format: json
+            description: The name at the top of the Prints page. The intro is edited above.
+            operations:
+              delete: false
+            fields:
+              - *g-title
+              - *g-order
+              - name: intro
+                type: text
+                list: true
+                hidden: true
+              - *g-cover-hidden
+              - *g-teaser-hidden
+              - *g-series
+              - *g-path
+              - *g-nav
+              - *g-kind
+
+      - name: pbs
+        label: PBS Series
+        type: file
+        path: src/content/pages/pbs.json
+        format: json
+        icon: Play
+        operations:
+          delete: false
+        fields: *page-fields
+
+      - name: teaching
+        label: Teaching
+        type: file
+        path: src/content/pages/teaching.json
+        format: json
+        icon: BookOpen01
+        operations:
+          delete: false
+        fields: *page-fields
+
+      - name: contact
+        label: Contact
+        type: file
+        path: src/content/pages/contact.json
+        format: json
+        icon: Mail01
+        operations:
+          delete: false
+        fields: *page-fields

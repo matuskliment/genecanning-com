@@ -28,19 +28,19 @@ Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com
 
 ### Editor workflow
 
-The left panel uses the same names as the website menu.
+The left panel has two sections. **Updates** is for day-to-day work. **Website pages** holds the rest, still named like the website menu.
 
 | Task | Where in CMS |
 | --- | --- |
-| Edit the homepage | **Homepage** — Photos, Welcome letter, or Highlights |
-| Add a painting | **Paintings** → African Wildlife, North American Wildlife, or Various Paintings |
-| Add a Tom Thomson painting | **Tom Thomson Project** → Spring, Summer, Fall, Winter, or Studio paintings |
-| Add a print | **Prints** |
-| Trail photos | **Tom Thomson Project** → Photos from the Trail |
-| Edit About Gene, Teaching, Contact, or PBS Series | The item with that name |
-| Blog posts and events | **Blog** or **Events** |
-| Rename a gallery or change its cover | **Names and covers** inside Paintings or Tom Thomson Project |
-| Hide a work | Status → **Archived** |
+| Add a painting | **Updates** → Paintings → African Wildlife, North American Wildlife, or Various Paintings |
+| Add a Tom Thomson painting | **Updates** → Tom Thomson paintings → Spring, Summer, Fall, Winter, or Studio paintings |
+| Add a print | **Updates** → Prints |
+| Blog posts and events | **Updates** → Blog or Events |
+| Hide a work | **Updates**, then the gallery → Status → **Archived** |
+| Edit the homepage | **Website pages** → Homepage — Photos, Welcome letter, or Highlights |
+| Trail photos | **Website pages** → Tom Thomson Project → Photos from the Trail |
+| Edit About Gene, Teaching, Contact, or PBS Series | **Website pages**, then the item with that name |
+| Rename a gallery or change its cover | **Website pages** → Names and covers inside Paintings or Tom Thomson Project |
 
 For a new painting you only need: **Photo + Title + Status** (price, medium, and size are optional). Open the gallery it belongs to, then add it there. URLs and technical ids are filled by the build.
 
