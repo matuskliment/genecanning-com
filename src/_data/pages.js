@@ -23,7 +23,6 @@ export default function () {
       videos: page.videos || [],
       signOff: page.signOff || "",
       openingLine: page.openingLine || "",
-      wordsHeading: page.wordsHeading || "",
       emailNote: page.emailNote || "",
       wordCount: page.wordCount,
       key: page.key || name.replace(/\.json$/, ""),

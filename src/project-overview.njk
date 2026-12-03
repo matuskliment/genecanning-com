@@ -18,19 +18,14 @@ eleventyComputed:
     {% endfor %}
     <div class="prose">
       {% for p in overview.paragraphs %}
-        {% if loop.index0 >= 1 and loop.index0 <= 4 %}
+        {% if p == "In Gene’s words" %}
+          <p class="trailhead-overview-words">{{ p }}</p>
+        {% elif loop.last %}
+          <p class="trailhead-overview-thanks">{{ p }}</p>
+        {% else %}
           <p>{{ p }}</p>
         {% endif %}
       {% endfor %}
     </div>
-  </div>
-  <h2 class="trailhead-overview-words">{{ overview.wordsHeading or "In Gene’s words" }}</h2>
-  <div class="prose">
-    {% for p in overview.paragraphs %}
-      {% if loop.index0 >= 5 and loop.index0 < overview.paragraphs.length - 1 %}
-        <p>{{ p }}</p>
-      {% endif %}
-    {% endfor %}
-    <p class="trailhead-overview-thanks">{{ overview.paragraphs[overview.paragraphs.length - 1] }}</p>
   </div>
 </div>

@@ -642,7 +642,6 @@ content:
                   - name: alt
                     label: Description, not shown on the page
                     type: string
-                    description: Not printed on the website. Read aloud for people who cannot see the photo.
               - name: openingLine
                 label: Opening line
                 type: string
@@ -695,7 +694,6 @@ content:
                   - name: photoAlt
                     label: Description, not shown on the page
                     type: string
-                    description: Not printed on the website. Read aloud for people who cannot see the photo.
                   - name: photoCaption
                     label: Caption under the photo
                     type: string
@@ -1128,41 +1126,7 @@ content:
             format: json
             operations:
               delete: false
-            fields:
-              - name: title
-                label: Page title
-                type: string
-                required: true
-              - name: paragraphs
-                label: Text
-                type: text
-                list: true
-                description: One box per paragraph
-              - name: wordsHeading
-                label: Heading
-                type: string
-                description: Shown between the introduction and the quoted paragraphs
-              - name: images
-                label: Photos on this page
-                type: object
-                list: true
-                fields:
-                  - name: file
-                    label: Photo
-                    type: image
-                  - name: alt
-                    label: Description
-                    type: string
-              - name: videos
-                label: YouTube embed links
-                type: string
-                list: true
-              - name: key
-                type: string
-                hidden: true
-              - name: path
-                type: string
-                hidden: true
+            fields: *page-fields
 
           - name: trail_photos
             label: Photos from the Trail
