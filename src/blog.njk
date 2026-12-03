@@ -9,16 +9,18 @@ description: "Notes from Gene Canning."
   <h1>Blog</h1>
   <span class="gc-knife" aria-hidden="true"></span>
   {% if blog.length %}
-  <div class="teaser-grid" style="margin: 28px 0 64px;">
+  <div class="entry-list">
     {% for post in blog %}
-    <a class="teaser-card" href="{{ post.url }}">
+    <a class="entry-row" href="{{ post.url }}">
+      <span class="entry-row-text">
+        <span class="gc-title">{{ post.title }}</span>
+        {% if post.when %}<span class="meta">{{ post.when }}</span>{% endif %}
+      </span>
       {% if post.image %}
-      <span class="gc-mat teaser-mat">
+      <span class="gc-mat entry-row-photo">
         {{ post.image | thumbImg(post.imageAlt, false) | safe }}
       </span>
       {% endif %}
-      <span class="gc-title">{{ post.title }}</span>
-      {% if post.when %}<span class="meta">{{ post.when }}</span>{% endif %}
     </a>
     {% endfor %}
   </div>

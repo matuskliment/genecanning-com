@@ -12,17 +12,19 @@ description: "Upcoming and past events with Gene Canning."
   <div class="entry-groups">
     <section data-gc-events-group="upcoming" {% if not events.upcoming.length %}hidden{% endif %}>
       <h2>Upcoming</h2>
-      <div class="teaser-grid" data-gc-events-list="upcoming">
+      <div class="entry-list" data-gc-events-list="upcoming">
         {% for event in events.upcoming %}
-        <a class="teaser-card" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+        <a class="entry-row" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+          <span class="entry-row-text">
+            <span class="gc-title">{{ event.title }}</span>
+            {% if event.when or event.location %}
+            <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
+            {% endif %}
+          </span>
           {% if event.image %}
-          <span class="gc-mat teaser-mat">
+          <span class="gc-mat entry-row-photo">
             {{ event.image | thumbImg(event.imageAlt, false) | safe }}
           </span>
-          {% endif %}
-          <span class="gc-title">{{ event.title }}</span>
-          {% if event.when or event.location %}
-          <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
           {% endif %}
         </a>
         {% endfor %}
@@ -30,17 +32,19 @@ description: "Upcoming and past events with Gene Canning."
     </section>
     <section data-gc-events-group="past" {% if not events.past.length %}hidden{% endif %}>
       <h2>Past</h2>
-      <div class="teaser-grid" data-gc-events-list="past">
+      <div class="entry-list" data-gc-events-list="past">
         {% for event in events.past %}
-        <a class="teaser-card" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+        <a class="entry-row" href="{{ event.url }}" data-event-start="{{ event.date }}" data-event-end="{{ event.end }}">
+          <span class="entry-row-text">
+            <span class="gc-title">{{ event.title }}</span>
+            {% if event.when or event.location %}
+            <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
+            {% endif %}
+          </span>
           {% if event.image %}
-          <span class="gc-mat teaser-mat">
+          <span class="gc-mat entry-row-photo">
             {{ event.image | thumbImg(event.imageAlt, false) | safe }}
           </span>
-          {% endif %}
-          <span class="gc-title">{{ event.title }}</span>
-          {% if event.when or event.location %}
-          <span class="meta">{{ event.when }}{% if event.when and event.location %} · {% endif %}{{ event.location }}</span>
           {% endif %}
         </a>
         {% endfor %}
