@@ -24,7 +24,7 @@ eleventyComputed:
       {% endfor %}
     </div>
   </div>
-  <h2 class="trailhead-overview-words">In Gene’s words</h2>
+  <h2 class="trailhead-overview-words">{{ overview.wordsHeading or "In Gene’s words" }}</h2>
   <div class="prose">
     {% for p in overview.paragraphs %}
       {% if loop.index0 >= 5 and loop.index0 < overview.paragraphs.length - 1 %}

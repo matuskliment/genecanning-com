@@ -18,7 +18,7 @@ eleventyComputed:
     <figure class="gc-hero-frame gc-hero-frame--home">
       {% heroPhoto heroSrc, heroAlt %}
     </figure>
-    <h1 id="welcome-h" class="gc-hero-title">Gene Canning</h1>
+    <h1 id="welcome-h" class="gc-hero-title">{{ home.openingLine or "Gene Canning" }}</h1>
   </div>
 
   <div class="gc-intro-row">
@@ -55,7 +55,7 @@ eleventyComputed:
       <h2>{{ homepage.thomsonTeaser.title }}</h2>
       <span class="gc-knife" aria-hidden="true"></span>
       <p>{{ homepage.thomsonTeaser.body }}</p>
-      <p><a class="gc-pencil" href="/on-the-trail-of-tom-thomson/">Discover more about Tom Thomson Project</a></p>
+      <p><a class="gc-pencil" href="{{ homepage.thomsonTeaser.ctaHref or "/on-the-trail-of-tom-thomson/" }}">{{ homepage.thomsonTeaser.cta or "Discover more about Tom Thomson Project" }}</a></p>
     </div>
   </section>
 
