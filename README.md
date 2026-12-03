@@ -28,16 +28,23 @@ Mirror path used by the extract script: `/Users/matuskliment/www.genecanning.com
 
 ### Editor workflow
 
+The left panel uses the same names as the website menu.
+
 | Task | Where in CMS |
 | --- | --- |
-| Add a painting or print | **Works → Paintings & prints** → Photo, Title, Section, Status, Price, Medium, Size |
-| Trail photos | Works → Trail photos |
-| Edit About / Teaching / Contact / etc. | Pages → Text pages |
-| Homepage / Thomson layout | Site (advanced) |
-| New gallery section | Works → Sections (ask Mat if unsure — needs section id + URL) |
+| Edit the homepage | **Homepage** — Photos, Welcome letter, or Highlights |
+| Add a painting | **Paintings** → African Wildlife, North American Wildlife, or Various Paintings |
+| Add a Tom Thomson painting | **Tom Thomson Project** → Spring, Summer, Fall, Winter, or Studio paintings |
+| Add a print | **Prints** |
+| Trail photos | **Tom Thomson Project** → Photos from the Trail |
+| Edit About Gene, Teaching, Contact, or PBS Series | The item with that name |
+| Blog posts and events | **Blog** or **Events** |
+| Rename a gallery or change its cover | **Names and covers** inside Paintings or Tom Thomson Project |
 | Hide a work | Status → **Archived** |
 
-For a new painting you only need: **Photo + Title + Section + Status** (price/medium/size optional). URLs and technical ids are filled by the build.
+For a new painting you only need: **Photo + Title + Status** (price, medium, and size are optional). Open the gallery it belongs to, then add it there. URLs and technical ids are filled by the build.
+
+A whole new gallery page still needs a code change — ask Mat.
 
 Image fields are stored as `/img-source/filename.jpeg` so Pages CMS can preview them. If previews break after a bulk import, run `npm run normalize:images`.
 
