@@ -620,44 +620,6 @@ content:
         type: group
         icon: Home01
         items:
-          - name: home_photos
-            label: Photos
-            type: file
-            path: src/_data/siteImages.json
-            format: json
-            icon: Image01
-            description: The large photo at the top, and the Tom Thomson photo lower down.
-            operations:
-              delete: false
-            fields:
-              - name: homeHero
-                label: Large photo at the top
-                type: image
-              - name: homeHeroCaption
-                label: Caption
-                type: string
-                description: Shown with the top photo
-              - name: homeHeroAlt
-                label: Description of the top photo
-                type: string
-                description: For people who cannot see the photo
-              - name: thomsonTeaser
-                label: Tom Thomson photo
-                type: image
-                description: The photo beside the Tom Thomson story
-              - name: thomsonTeaserAlt
-                label: Description of the Tom Thomson photo
-                type: string
-              - name: heroTitleX
-                type: string
-                hidden: true
-              - name: heroTitleY
-                type: string
-                hidden: true
-              - name: heroTitleSize
-                type: string
-                hidden: true
-
           - name: home_letter
             label: Welcome letter
             type: file
@@ -667,7 +629,41 @@ content:
             description: The letter under the large photo.
             operations:
               delete: false
-            fields: *page-fields
+            fields:
+              - name: images
+                label: Top photo
+                type: object
+                list:
+                  max: 1
+                fields:
+                  - name: file
+                    label: Photo
+                    type: image
+                  - name: alt
+                    label: Description of the photo
+                    type: string
+                    description: For people who cannot see the photo
+              - name: paragraphs
+                label: Text
+                type: text
+                list: true
+                description: One box per paragraph
+              - name: signOff
+                label: Closing line
+                type: string
+              - name: title
+                type: string
+                hidden: true
+              - name: key
+                type: string
+                hidden: true
+              - name: path
+                type: string
+                hidden: true
+              - name: videos
+                type: string
+                list: true
+                hidden: true
 
           - name: home_highlights
             label: Highlights
@@ -687,8 +683,18 @@ content:
               - name: thomsonTeaser
                 label: Tom Thomson story
                 type: object
-                description: The text beside the Tom Thomson photo. The photo itself is under Photos.
+                description: The photo and the text beside it.
                 fields:
+                  - name: photo
+                    label: Photo
+                    type: image
+                  - name: photoAlt
+                    label: Description of the photo
+                    type: string
+                    description: For people who cannot see the photo
+                  - name: photoCaption
+                    label: Caption under the photo
+                    type: string
                   - name: label
                     label: Small line above the title
                     type: string
@@ -698,9 +704,6 @@ content:
                   - name: body
                     label: Text
                     type: text
-                  - name: photoCaption
-                    label: Caption under the photo
-                    type: string
                   - name: cta
                     type: string
                     hidden: true
@@ -899,7 +902,11 @@ content:
               - name: ledgerTitle
                 label: Side heading
                 type: string
-                description: The heading beside the intro. The lines under it stay as they are.
+                description: The heading beside the intro
+              - name: ledgerItems
+                label: Lines under the side heading
+                type: string
+                list: true
               - name: seasonsTitle
                 label: Heading above the seasons
                 type: string
@@ -964,6 +971,7 @@ content:
               - name: craft
                 label: Frame photo
                 type: object
+                hidden: true
                 description: Shown with the seasonal paintings
                 fields:
                   - name: title
@@ -980,6 +988,122 @@ content:
                       - name: alt
                         label: Description
                         type: string
+              - name: heroTitleX
+                type: string
+                hidden: true
+              - name: heroTitleY
+                type: string
+                hidden: true
+              - name: heroTitleSize
+                type: string
+                hidden: true
+              - name: heroObjectPosition
+                type: string
+                hidden: true
+
+          - name: thomson_frame
+            label: Frame
+            type: file
+            path: src/_data/thomsonHub.json
+            format: json
+            description: The photo opened by See the frame on each Spring, Summer, Fall, and Winter painting.
+            operations:
+              delete: false
+            fields:
+              - name: craft
+                label: Frame photo
+                type: object
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: images
+                    label: Photos
+                    type: object
+                    list: true
+                    fields:
+                      - name: file
+                        label: Photo
+                        type: image
+                      - name: alt
+                        label: Description
+                        type: string
+              - name: label
+                type: string
+                hidden: true
+              - name: title
+                type: string
+                hidden: true
+              - name: titleHtml
+                type: text
+                hidden: true
+              - name: heroImage
+                type: image
+                hidden: true
+              - name: heroAlt
+                type: string
+                hidden: true
+              - name: fieldNote
+                type: text
+                list: true
+                hidden: true
+              - name: cta
+                type: string
+                hidden: true
+              - name: ctaHref
+                type: string
+                hidden: true
+              - name: ledgerTitle
+                type: string
+                hidden: true
+              - name: ledgerItems
+                type: string
+                list: true
+                hidden: true
+              - name: seasonsTitle
+                type: string
+                hidden: true
+              - name: seasons
+                type: object
+                list: true
+                hidden: true
+                fields:
+                  - name: label
+                    type: string
+                  - name: href
+                    type: string
+                  - name: series
+                    type: string
+                  - name: coverSlug
+                    type: string
+              - name: continueTitle
+                type: string
+                hidden: true
+              - name: continue
+                type: object
+                list: true
+                hidden: true
+                fields:
+                  - name: id
+                    type: string
+                  - name: title
+                    type: string
+                  - name: href
+                    type: string
+                  - name: blurb
+                    type: text
+                  - name: kind
+                    type: string
+                  - name: coverSlug
+                    type: string
+                  - name: series
+                    type: string
+                  - name: image
+                    type: image
+                  - name: imageAlt
+                    type: string
+                  - name: photoSlug
+                    type: string
               - name: heroTitleX
                 type: string
                 hidden: true
@@ -1248,4 +1372,38 @@ content:
         icon: Mail01
         operations:
           delete: false
-        fields: *page-fields
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            required: true
+          - name: paragraphs
+            label: Text
+            type: text
+            list: true
+            description: One box per paragraph. Shown above the form.
+          - name: emailNote
+            label: Email line
+            type: string
+            description: Shown under the form. The address becomes a link.
+          - name: images
+            label: Photos on this page
+            type: object
+            list: true
+            fields:
+              - name: file
+                label: Photo
+                type: image
+              - name: alt
+                label: Description
+                type: string
+          - name: videos
+            label: YouTube embed links
+            type: string
+            list: true
+          - name: key
+            type: string
+            hidden: true
+          - name: path
+            type: string
+            hidden: true

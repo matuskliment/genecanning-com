@@ -32,10 +32,9 @@ eleventyComputed:
       <h2 id="trail-ledger-h">{{ hub.ledgerTitle }}</h2>
       <span class="gc-knife" aria-hidden="true"></span>
       <ul>
-        <li>150 field paintings and 10 studio paintings</li>
-        <li>Record of his trip through journals and videos</li>
-        <li>Impact on Gene’s paintings style</li>
-        <li>Experience of being alone in the wilderness for extended time periods</li>
+        {% for item in hub.ledgerItems %}
+        <li>{{ item }}</li>
+        {% endfor %}
       </ul>
     </aside>
   </div>

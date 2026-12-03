@@ -37,7 +37,7 @@ The left panel has two sections. **Updates** is for day-to-day work. **Website p
 | Add a print | **Updates** → Prints |
 | Blog posts and events | **Updates** → Blog or Events |
 | Hide a work | **Updates**, then the gallery → Status → **Archived** |
-| Edit the homepage | **Website pages** → Homepage — Photos, Welcome letter, or Highlights |
+| Edit the homepage | **Website pages** → Homepage — Welcome letter or Highlights |
 | Trail photos | **Website pages** → Tom Thomson Project → Photos from the Trail |
 | Edit About Gene, Teaching, Contact, or PBS Series | **Website pages**, then the item with that name |
 | Rename a gallery or change its cover | **Website pages** → Names and covers inside Paintings or Tom Thomson Project |

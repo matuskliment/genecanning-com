@@ -25,5 +25,5 @@ eleventyComputed:
     {% set enquirePrefill = null %}
     {% include "enquiry-form.njk" %}
   </div>
-  <p class="prose">If you prefer email, write directly to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  <p class="prose">{{ pageData.emailNote | linkEmail(site.email) | safe }}</p>
 </div>

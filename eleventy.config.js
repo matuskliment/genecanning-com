@@ -226,6 +226,23 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addFilter("json", (obj) => JSON.stringify(obj));
 
+  /** Link an email address in a sentence. Uses fallbackEmail when the sentence has none. */
+  eleventyConfig.addFilter("linkEmail", (str, fallbackEmail) => {
+    const email = String(fallbackEmail || "").trim();
+    const text =
+      String(str || "").trim() ||
+      (email ? `If you prefer email, write directly to ${email}.` : "");
+    if (!text) return "";
+    const linked = text.replace(
+      /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,
+      '<a href="mailto:$1">$1</a>'
+    );
+    if (email && !linked.includes("mailto:")) {
+      return `${linked} <a href="mailto:${email}">${email}</a>`;
+    }
+    return linked;
+  });
+
   /** Link bare “contact us” phrases in gallery notes to the contact page */
   eleventyConfig.addFilter("linkContactUs", (str) => {
     if (!str) return "";

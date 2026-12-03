@@ -21,6 +21,8 @@ export default function () {
       paragraphs: page.paragraphs || [],
       images: page.images || [],
       videos: page.videos || [],
+      signOff: page.signOff || "",
+      emailNote: page.emailNote || "",
       wordCount: page.wordCount,
       key: page.key || name.replace(/\.json$/, ""),
     };

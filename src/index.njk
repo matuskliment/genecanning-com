@@ -5,26 +5,30 @@ section: home
 eleventyComputed:
   title: "Welcome · Artist Gene Canning, Painter of the natural world"
   description: "Gene Canning. Welcome to my website. Painter of the natural world — wildlife, landscapes, and On the Trail of Tom Thomson."
-  ogImage: "{{ siteImages.homeHero | ogImageUrl }}"
+  ogImage: "{{ (pages['/index.html'].images[0].file if pages['/index.html'].images and pages['/index.html'].images[0] else siteImages.homeHero) | ogImageUrl }}"
 ---
 {% set home = pages['/index.html'] %}
+{% set hero = home.images[0] if home.images and home.images[0] else null %}
+{% set heroSrc = hero.file if hero else siteImages.homeHero %}
+{% set heroAlt = hero.alt if hero and hero.alt else siteImages.homeHeroAlt %}
 
 <section class="gc-intro wrap" aria-labelledby="welcome-h">
   <div class="gc-hero"
        style="--title-x: {{ siteImages.heroTitleX }}; --title-y: {{ siteImages.heroTitleY }}; --title-size: {{ siteImages.heroTitleSize }}">
     <figure class="gc-hero-frame gc-hero-frame--home">
-      {% heroPhoto siteImages.homeHero, siteImages.homeHeroAlt or siteImages.homeHeroCaption %}
+      {% heroPhoto heroSrc, heroAlt %}
     </figure>
     <h1 id="welcome-h" class="gc-hero-title">Gene Canning</h1>
   </div>
 
   <div class="gc-intro-row">
     <div class="gc-letter">
-      {% if home.paragraphs[1] %}<p>{{ home.paragraphs[1] }}</p>{% endif %}
-      {% if home.paragraphs[2] %}<p>{{ home.paragraphs[2] }}</p>{% endif %}
-      {% if home.paragraphs[5] %}<p>{{ home.paragraphs[5] }}</p>{% endif %}
-      {% if home.paragraphs[6] %}<p>{{ home.paragraphs[6] }}</p>{% endif %}
-      <p style="font-size: 22px; font-style: italic; color: var(--gc-lake)">Enjoy the journey with me. — Gene</p>
+      {% for p in home.paragraphs %}
+        {% if p %}<p>{{ p }}</p>{% endif %}
+      {% endfor %}
+      {% if home.signOff %}
+      <p style="font-size: 22px; font-style: italic; color: var(--gc-lake)">{{ home.signOff }}</p>
+      {% endif %}
     </div>
     <div class="gc-recognition">
       <h2>Recognition</h2>
@@ -42,7 +46,7 @@ eleventyComputed:
   <section class="home-section home-section--flip">
     <div>
       <div class="gc-photo">
-        {{ siteImages.thomsonTeaser | displayImg(siteImages.thomsonTeaserAlt) | safe }}
+        {{ (homepage.thomsonTeaser.photo or siteImages.thomsonTeaser) | displayImg(homepage.thomsonTeaser.photoAlt or siteImages.thomsonTeaserAlt) | safe }}
       </div>
       <p class="caption">{{ homepage.thomsonTeaser.photoCaption }}</p>
     </div>
