@@ -16,26 +16,26 @@
     "photoAlt": "Canoe as a painting table on the trail",
     "photoCaption": "On the trail, with canoe, fly rod and paint box."
   },
-  "paintingTeasers": [
-    {
+  "paintingTeasers": {
+    "african": {
       "href": "/original-paintings/african-wildlife/",
       "title": "African Wildlife",
       "meta": "Oil, acrylic and graphite",
       "coverSlug": "leaving-the-pride-12-x-24"
     },
-    {
+    "northAmerican": {
       "href": "/original-paintings/north-american-wildlife/",
       "title": "North American Wildlife",
       "meta": "Oil and graphite",
       "coverSlug": "morning-mist-and-moose"
     },
-    {
+    "various": {
       "href": "/original-paintings/various-paintings/",
       "title": "Various Paintings",
       "meta": "Portraits, dogs, canoes, landscapes",
       "coverSlug": "evening-walk-in-the-woods"
     }
-  ],
+  },
   "pbsTeaser": {
     "label": "PBS Television Series",
     "title": "Journeys of an Artist",

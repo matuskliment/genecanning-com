@@ -14,8 +14,11 @@ title: "Original Paintings · Gene Canning"
   <div class="teaser-grid" style="margin: 40px 0 64px;">
     {% for t in navSections.paintings %}
       {% set gal = galleries | galleryBySeries(t.series) %}
-      {% set coverSlug = gal.coverSlug if gal else "" %}
-      {% set cover = artworks | findBySlug(coverSlug) if coverSlug else null %}
+      {% set cover = artworks | coverForSeries(t.series) %}
+      {% if not cover %}
+        {% set coverSlug = gal.coverSlug if gal else "" %}
+        {% set cover = artworks | findBySlug(coverSlug) if coverSlug else null %}
+      {% endif %}
       {% if not cover %}
         {% set cover = (artworks | bySeries(t.series))[0] %}
       {% endif %}

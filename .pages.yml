@@ -115,6 +115,11 @@ _anchors:
     label: Order
     type: number
     description: A smaller number appears first. Leave empty to put the picture at the end.
+  fCover: &f-cover
+    name: cover
+    label: Cover
+    type: boolean
+    description: Use this painting as the picture on the group card. One cover per group. If more than one is checked, the smaller Order number wins.
   fOldPath: &f-old-path
     name: oldPath
     type: string
@@ -205,7 +210,7 @@ content:
             description: Paintings on the African Wildlife page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -224,6 +229,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -240,7 +246,7 @@ content:
             description: Paintings on the North American Wildlife page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -259,6 +265,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -275,7 +282,7 @@ content:
             description: Paintings on the Various Paintings page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -294,6 +301,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -315,7 +323,7 @@ content:
             description: Paintings on the Spring page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -334,6 +342,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -350,7 +359,7 @@ content:
             description: Paintings on the Summer page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -369,6 +378,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -385,7 +395,7 @@ content:
             description: Paintings on the Fall page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -404,6 +414,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -420,7 +431,7 @@ content:
             description: Paintings on the Winter page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -439,6 +450,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -455,7 +467,7 @@ content:
             description: Paintings on the Studio paintings page.
             view:
               primary: title
-              fields: [title, sortOrder, status, price]
+              fields: [title, sortOrder, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -474,6 +486,7 @@ content:
               - *f-slug
               - *f-medium-key
               - *f-sort-order
+              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
@@ -716,22 +729,77 @@ content:
               - name: paintingTeasers
                 label: Painting cards
                 type: object
-                list: true
                 description: The three cards under Original paintings.
                 fields:
-                  - name: title
-                    label: Title
-                    type: string
-                  - name: meta
-                    label: Short line
-                    type: string
-                  - name: coverSlug
-                    label: Cover painting
-                    type: string
-                    description: The file name of the painting, without .json. It is the last part of that painting's web address.
-                  - name: href
-                    type: string
-                    hidden: true
+                  - name: african
+                    label: African Wildlife
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: meta
+                        label: Short line
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: african_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                  - name: northAmerican
+                    label: North American Wildlife
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: meta
+                        label: Short line
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: north_american_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                  - name: various
+                    label: Various Paintings
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: meta
+                        label: Short line
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: various_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
               - name: pbsTeaser
                 label: PBS story
                 type: object
@@ -781,7 +849,7 @@ content:
             label: Names and covers
             type: group
             icon: Settings01
-            description: Rename a page, change the short line, or pick a cover painting. To add a painting, use the list above.
+            description: Rename a page or change the short line. The cover is chosen on the painting.
             items:
               - name: african_wildlife_page
                 label: African Wildlife
@@ -797,7 +865,8 @@ content:
                   - name: coverSlug
                     label: Cover painting
                     type: reference
-                    description: The painting used as the card image
+                    readonly: true
+                    description: Chosen under Updates. This box cannot be changed here.
                     options:
                       collection: african_wildlife
                       value: "{fields.slug}"
@@ -823,7 +892,8 @@ content:
                   - name: coverSlug
                     label: Cover painting
                     type: reference
-                    description: The painting used as the card image
+                    readonly: true
+                    description: Chosen under Updates. This box cannot be changed here.
                     options:
                       collection: north_american_wildlife
                       value: "{fields.slug}"
@@ -849,7 +919,8 @@ content:
                   - name: coverSlug
                     label: Cover painting
                     type: reference
-                    description: The painting used as the card image
+                    readonly: true
+                    description: Chosen under Updates. This box cannot be changed here.
                     options:
                       collection: various_paintings
                       value: "{fields.slug}"
@@ -916,61 +987,188 @@ content:
               - name: seasons
                 label: Season cards
                 type: object
-                list: true
                 fields:
-                  - name: label
-                    label: Name
-                    type: string
-                  - name: coverSlug
-                    label: Cover painting
-                    type: string
-                    description: The file name of the painting, without .json.
-                  - name: href
-                    type: string
-                    hidden: true
-                  - name: series
-                    type: string
-                    hidden: true
+                  - name: spring
+                    label: Spring
+                    type: object
+                    fields:
+                      - name: label
+                        label: Name
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: spring_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: series
+                        type: string
+                        hidden: true
+                  - name: summer
+                    label: Summer
+                    type: object
+                    fields:
+                      - name: label
+                        label: Name
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: summer_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: series
+                        type: string
+                        hidden: true
+                  - name: fall
+                    label: Fall
+                    type: object
+                    fields:
+                      - name: label
+                        label: Name
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: fall_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: series
+                        type: string
+                        hidden: true
+                  - name: winter
+                    label: Winter
+                    type: object
+                    fields:
+                      - name: label
+                        label: Name
+                        type: string
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: winter_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: series
+                        type: string
+                        hidden: true
               - name: continueTitle
                 label: Heading above the lower cards
                 type: string
               - name: continue
                 label: Cards below the seasons
                 type: object
-                list: true
                 fields:
-                  - name: title
-                    label: Title
-                    type: string
-                  - name: blurb
-                    label: Short line
-                    type: text
-                  - name: image
-                    label: Photo
-                    type: image
-                    description: Only for a card that uses its own photo
-                  - name: imageAlt
-                    label: Description of the photo
-                    type: string
-                  - name: coverSlug
-                    label: Cover painting
-                    type: string
-                    description: Only for a card that shows a painting. The file name, without .json.
-                  - name: id
-                    type: string
-                    hidden: true
-                  - name: href
-                    type: string
-                    hidden: true
-                  - name: kind
-                    type: string
-                    hidden: true
-                  - name: series
-                    type: string
-                    hidden: true
-                  - name: photoSlug
-                    type: string
-                    hidden: true
+                  - name: studio
+                    label: Studio paintings
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: blurb
+                        label: Short line
+                        type: text
+                      - name: coverSlug
+                        label: Cover painting
+                        type: reference
+                        readonly: true
+                        description: Chosen under Updates. This box cannot be changed here.
+                        options:
+                          collection: studio_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                      - name: id
+                        type: string
+                        hidden: true
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: kind
+                        type: string
+                        hidden: true
+                      - name: series
+                        type: string
+                        hidden: true
+                  - name: photos
+                    label: Photos from the Trail
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: blurb
+                        label: Short line
+                        type: text
+                      - name: image
+                        label: Photo
+                        type: image
+                      - name: imageAlt
+                        label: Description of the photo
+                        type: string
+                      - name: id
+                        type: string
+                        hidden: true
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: kind
+                        type: string
+                        hidden: true
+                  - name: videos
+                    label: Videos from the Trail
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                      - name: blurb
+                        label: Short line
+                        type: text
+                      - name: image
+                        label: Photo
+                        type: image
+                      - name: imageAlt
+                        label: Description of the photo
+                        type: string
+                      - name: id
+                        type: string
+                        hidden: true
+                      - name: href
+                        type: string
+                        hidden: true
+                      - name: kind
+                        type: string
+                        hidden: true
               - name: craft
                 label: Frame photo
                 type: object
@@ -1068,45 +1266,110 @@ content:
                 hidden: true
               - name: seasons
                 type: object
-                list: true
                 hidden: true
                 fields:
-                  - name: label
-                    type: string
-                  - name: href
-                    type: string
-                  - name: series
-                    type: string
-                  - name: coverSlug
-                    type: string
+                  - name: spring
+                    type: object
+                    fields:
+                      - name: label
+                        type: string
+                      - name: href
+                        type: string
+                      - name: series
+                        type: string
+                      - name: coverSlug
+                        type: string
+                  - name: summer
+                    type: object
+                    fields:
+                      - name: label
+                        type: string
+                      - name: href
+                        type: string
+                      - name: series
+                        type: string
+                      - name: coverSlug
+                        type: string
+                  - name: fall
+                    type: object
+                    fields:
+                      - name: label
+                        type: string
+                      - name: href
+                        type: string
+                      - name: series
+                        type: string
+                      - name: coverSlug
+                        type: string
+                  - name: winter
+                    type: object
+                    fields:
+                      - name: label
+                        type: string
+                      - name: href
+                        type: string
+                      - name: series
+                        type: string
+                      - name: coverSlug
+                        type: string
               - name: continueTitle
                 type: string
                 hidden: true
               - name: continue
                 type: object
-                list: true
                 hidden: true
                 fields:
-                  - name: id
-                    type: string
-                  - name: title
-                    type: string
-                  - name: href
-                    type: string
-                  - name: blurb
-                    type: text
-                  - name: kind
-                    type: string
-                  - name: coverSlug
-                    type: string
-                  - name: series
-                    type: string
-                  - name: image
-                    type: image
-                  - name: imageAlt
-                    type: string
-                  - name: photoSlug
-                    type: string
+                  - name: studio
+                    type: object
+                    fields:
+                      - name: id
+                        type: string
+                      - name: title
+                        type: string
+                      - name: href
+                        type: string
+                      - name: blurb
+                        type: text
+                      - name: kind
+                        type: string
+                      - name: coverSlug
+                        type: string
+                      - name: series
+                        type: string
+                  - name: photos
+                    type: object
+                    fields:
+                      - name: id
+                        type: string
+                      - name: title
+                        type: string
+                      - name: href
+                        type: string
+                      - name: blurb
+                        type: text
+                      - name: kind
+                        type: string
+                      - name: image
+                        type: image
+                      - name: imageAlt
+                        type: string
+                  - name: videos
+                    type: object
+                    fields:
+                      - name: id
+                        type: string
+                      - name: title
+                        type: string
+                      - name: href
+                        type: string
+                      - name: blurb
+                        type: text
+                      - name: kind
+                        type: string
+                      - name: image
+                        type: image
+                      - name: imageAlt
+                        type: string
               - name: heroTitleX
                 type: string
                 hidden: true

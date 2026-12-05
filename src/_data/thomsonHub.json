@@ -22,35 +22,35 @@
     "Experience of being alone in the wilderness for extended time periods"
   ],
   "seasonsTitle": "Explore by season",
-  "seasons": [
-    {
+  "seasons": {
+    "spring": {
       "label": "Spring Studies",
       "href": "/on-the-trail-of-tom-thomson/spring-season-paintings/",
       "series": "spring-season-paintings",
       "coverSlug": "canoe-lake-early-spring-1st"
     },
-    {
+    "summer": {
       "label": "Summer Studies",
       "href": "/on-the-trail-of-tom-thomson/summer-season-paintings/",
       "series": "summer-season-paintings",
       "coverSlug": "sunset-grand-lake-on-wood"
     },
-    {
+    "fall": {
       "label": "Fall Studies",
       "href": "/on-the-trail-of-tom-thomson/fall-season-paintings/",
       "series": "fall-season-paintings",
       "coverSlug": "maple-on-fire-oil-on-wood"
     },
-    {
+    "winter": {
       "label": "Winter Studies",
       "href": "/on-the-trail-of-tom-thomson/winter-season-paintings/",
       "series": "winter-season-paintings",
       "coverSlug": "winter-road-on-wood-panel"
     }
-  ],
+  },
   "continueTitle": "Continue on the trail",
-  "continue": [
-    {
+  "continue": {
+    "studio": {
       "id": "studio",
       "title": "Studio paintings",
       "href": "/on-the-trail-of-tom-thomson/studio-paintings/",
@@ -59,7 +59,7 @@
       "coverSlug": "brigham-falls-36-x-48-oil",
       "series": "studio-paintings"
     },
-    {
+    "photos": {
       "id": "photos",
       "title": "Photos from the Trail",
       "href": "/on-the-trail-of-tom-thomson/photos-from-the-trail/",
@@ -68,7 +68,7 @@
       "image": "/img-source/my-canoe-loaded-on-big.jpeg",
       "imageAlt": "Canoe loaded for a trip on the trail"
     },
-    {
+    "videos": {
       "id": "videos",
       "title": "Videos from the Trail",
       "href": "/on-the-trail-of-tom-thomson/videos-from-the-trail/",
@@ -77,7 +77,7 @@
       "image": "/img-source/_mg_5166_med.png",
       "imageAlt": "Tour of Mowat Cemetery"
     }
-  ],
+  },
   "craft": {
     "title": "How each seasonal painting is framed",
     "images": [

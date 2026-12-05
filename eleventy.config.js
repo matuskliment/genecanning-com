@@ -132,6 +132,16 @@ export default async function (eleventyConfig) {
     (arts || []).filter((a) => a.series === series)
   );
 
+  eleventyConfig.addFilter("coverForSeries", (arts, series) => {
+    const marked = (arts || []).filter((a) => a.series === series && a.cover);
+    marked.sort(
+      (a, b) =>
+        (a.sortOrder ?? 999) - (b.sortOrder ?? 999) ||
+        (a.slug || "").localeCompare(b.slug || "")
+    );
+    return marked[0] || null;
+  });
+
   eleventyConfig.addFilter("findBySlug", (arts, slug) =>
     (arts || []).find((a) => a.slug === slug) || null
   );

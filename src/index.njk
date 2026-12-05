@@ -64,10 +64,15 @@ eleventyComputed:
       <h2>Original paintings</h2>
       <span class="gc-knife" aria-hidden="true"></span>
       <div class="teaser-grid">
-        {% for t in homepage.paintingTeasers %}
-          {% set cover = artworks | findBySlug(t.coverSlug) %}
+        {% set teasers = [homepage.paintingTeasers.african, homepage.paintingTeasers.northAmerican, homepage.paintingTeasers.various] %}
+        {% for t in teasers %}
+          {% set series = t.href.split('/')[2] %}
+          {% set cover = artworks | coverForSeries(series) %}
           {% if not cover %}
-            {% set cover = (artworks | bySeries(t.href.split('/')[2]))[0] %}
+            {% set cover = artworks | findBySlug(t.coverSlug) %}
+          {% endif %}
+          {% if not cover %}
+            {% set cover = (artworks | bySeries(series))[0] %}
           {% endif %}
           <a class="teaser-card" href="{{ t.href }}">
             <span class="gc-mat teaser-mat">

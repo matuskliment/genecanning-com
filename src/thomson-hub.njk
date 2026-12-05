@@ -44,8 +44,12 @@ eleventyComputed:
   <h2 id="trail-seasons-h">{{ hub.seasonsTitle }}</h2>
   <span class="gc-knife" aria-hidden="true"></span>
   <div class="trailhead-season-grid">
-    {% for s in hub.seasons %}
-      {% set cover = artworks | findBySlug(s.coverSlug) %}
+    {% set seasonCards = [hub.seasons.spring, hub.seasons.summer, hub.seasons.fall, hub.seasons.winter] %}
+    {% for s in seasonCards %}
+      {% set cover = artworks | coverForSeries(s.series) %}
+      {% if not cover %}
+        {% set cover = artworks | findBySlug(s.coverSlug) %}
+      {% endif %}
       {% if not cover %}
         {% set cover = (artworks | bySeries(s.series))[0] %}
       {% endif %}
@@ -67,11 +71,15 @@ eleventyComputed:
   <h2 id="trail-continue-h">{{ hub.continueTitle }}</h2>
   <span class="gc-knife" aria-hidden="true"></span>
   <ul class="trailhead-continue-list">
-    {% for item in hub.continue %}
+    {% set continueCards = [hub.continue.studio, hub.continue.photos, hub.continue.videos] %}
+    {% for item in continueCards %}
       <li>
         <a class="trailhead-continue-row" href="{{ item.href }}">
           {% if item.kind == "painting" %}
-            {% set cover = artworks | findBySlug(item.coverSlug) %}
+            {% set cover = artworks | coverForSeries(item.series) if item.series else null %}
+            {% if not cover %}
+              {% set cover = artworks | findBySlug(item.coverSlug) %}
+            {% endif %}
             {% if not cover and item.series %}
               {% set cover = (artworks | bySeries(item.series))[0] %}
             {% endif %}
