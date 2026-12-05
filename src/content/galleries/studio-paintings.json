@@ -6,38 +6,6 @@
   "navGroup": "thomson",
   "navOrder": 5,
   "kindDefault": "painting",
-  "coverSlug": "brigham-falls-36-x-48-oil",
-  "teaserMeta": "",
-  "displayOrder": [
-    {
-      "slug": "algonquin-sunset-32-x40-oil"
-    },
-    {
-      "slug": "alqonquin-alligator-28-x-40"
-    },
-    {
-      "slug": "barren-canyon-stormy-day-32"
-    },
-    {
-      "slug": "barren-canyon-petawawa"
-    },
-    {
-      "slug": "brigham-falls-36-x-48-oil"
-    },
-    {
-      "slug": "canoe-lake-48-x-48-oil-on"
-    },
-    {
-      "slug": "double-rainbow-over-joe"
-    },
-    {
-      "slug": "mowat-cemetery-and-the"
-    },
-    {
-      "slug": "my-campsite-big-trout-lake"
-    },
-    {
-      "slug": "spring-creek-48-x-48-oil-on"
-    }
-  ]
+  "coverSlug": "",
+  "teaserMeta": ""
 }
