@@ -112,8 +112,9 @@ _anchors:
     hidden: true
   fSortOrder: &f-sort-order
     name: sortOrder
+    label: Order
     type: number
-    hidden: true
+    description: A smaller number appears first. Leave empty to put the picture at the end.
   fOldPath: &f-old-path
     name: oldPath
     type: string
@@ -204,7 +205,7 @@ content:
             description: Paintings on the African Wildlife page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -239,7 +240,7 @@ content:
             description: Paintings on the North American Wildlife page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -274,7 +275,7 @@ content:
             description: Paintings on the Various Paintings page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -314,7 +315,7 @@ content:
             description: Paintings on the Spring page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -349,7 +350,7 @@ content:
             description: Paintings on the Summer page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -384,7 +385,7 @@ content:
             description: Paintings on the Fall page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -419,7 +420,7 @@ content:
             description: Paintings on the Winter page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -454,7 +455,7 @@ content:
             description: Paintings on the Studio paintings page.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
               label: Add a painting
             fields:
@@ -489,7 +490,7 @@ content:
         description: Prints on the Prints page.
         view:
           primary: title
-          fields: [title, status, price]
+          fields: [title, sortOrder, status, price]
         create:
           label: Add a print
         fields:
