@@ -114,12 +114,13 @@ _anchors:
     name: sortOrder
     label: Order
     type: number
-    hidden: true
+    readonly: true
+    description: Follows the order list. You cannot edit it here.
   fCover: &f-cover
     name: cover
     label: Cover
     type: boolean
-    hidden: true
+    description: Use this as the picture on the group card. If more than one is checked, the one earlier in the order is used.
   fOldPath: &f-old-path
     name: oldPath
     type: string
@@ -200,276 +201,757 @@ content:
         icon: Image01
         items:
 
-          - name: african_wildlife
+          - name: african_wildlife_group
             label: African Wildlife
-            type: collection
-            path: src/content/artworks/african-wildlife
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the African Wildlife page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: african-wildlife
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: african_wildlife
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/african-wildlife
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the African Wildlife page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: african-wildlife
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: north_american_wildlife
+              - name: african_wildlife_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/african-wildlife.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: african_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: north_american_wildlife_group
             label: North American Wildlife
-            type: collection
-            path: src/content/artworks/north-american-wildlife
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the North American Wildlife page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: north-american-wildlife
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: north_american_wildlife
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/north-american-wildlife
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the North American Wildlife page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: north-american-wildlife
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: various_paintings
+              - name: north_american_wildlife_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/north-american-wildlife.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: north_american_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: various_paintings_group
             label: Various Paintings
-            type: collection
-            path: src/content/artworks/various-paintings
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the Various Paintings page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: various-paintings
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: various_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/various-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Various Paintings page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: various-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-      - name: thomson_paintings
-        label: Tom Thomson paintings
-        type: group
-        icon: Image01
-        items:
-          - name: spring_paintings
+          - name: thomson_paintings
+            label: Tom Thomson paintings
+            type: group
+            icon: Image01
+            items:
+              - name: various_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/various-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: various_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: spring_paintings_group
             label: Spring
-            type: collection
-            path: src/content/artworks/spring-season-paintings
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the Spring page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: spring-season-paintings
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: spring_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/spring-season-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Spring page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: spring-season-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: summer_paintings
+              - name: spring_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/spring-season-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: spring_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: summer_paintings_group
             label: Summer
-            type: collection
-            path: src/content/artworks/summer-season-paintings
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the Summer page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: summer-season-paintings
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: summer_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/summer-season-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Summer page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: summer-season-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: fall_paintings
+              - name: summer_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/summer-season-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: summer_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: fall_paintings_group
             label: Fall
-            type: collection
-            path: src/content/artworks/fall-season-paintings
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the Fall page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: fall-season-paintings
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: fall_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/fall-season-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Fall page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: fall-season-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: winter_paintings
+              - name: fall_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/fall-season-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: fall_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: winter_paintings_group
             label: Winter
-            type: collection
-            path: src/content/artworks/winter-season-paintings
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Paintings on the Winter page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title, status, price]
-            create:
-              label: Add a painting
-            fields:
-              - *f-image
-              - *f-title
-              - *f-status
-              - *f-price
-              - *f-medium
-              - *f-height
-              - *f-width
-              - name: series
-                type: string
-                hidden: true
-                default: winter-season-paintings
-              - *f-kind-painting
-              - *f-slug
-              - *f-medium-key
-              - *f-sort-order
-              - *f-cover
-              - *f-old-path
-              - *f-gallery-path
-              - *f-thumb
-              - *f-caption
-              - *f-parse-ok
+            type: group
+            items:
+              - name: winter_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/winter-season-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Winter page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: winter-season-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
 
-          - name: studio_paintings
+              - name: winter_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/winter-season-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: winter_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+          - name: studio_paintings_group
             label: Studio paintings
+            type: group
+            items:
+              - name: studio_paintings
+                label: Manage Paintings
+                type: collection
+                path: src/content/artworks/studio-paintings
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Paintings on the Studio paintings page. Choose the cover here. Drag the order under Painting Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover, status, price]
+                create:
+                  label: Add a painting
+                fields:
+                  - *f-image
+                  - *f-title
+                  - *f-status
+                  - *f-price
+                  - *f-medium
+                  - *f-height
+                  - *f-width
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: studio-paintings
+                  - *f-kind-painting
+                  - *f-slug
+                  - *f-medium-key
+                  - *f-sort-order
+                  - *f-cover
+                  - *f-old-path
+                  - *f-gallery-path
+                  - *f-thumb
+                  - *f-caption
+                  - *f-parse-ok
+
+              - name: studio_paintings_order
+                label: Painting Order
+                type: file
+                path: src/content/galleries/studio-paintings.json
+                format: json
+                description: Drag a painting up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Painting Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: studio_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
+
+      - name: prints_list_group
+        label: Prints
+        type: group
+        items:
+          - name: prints_list
+            label: Manage Prints
             type: collection
-            path: src/content/artworks/studio-paintings
+            path: src/content/artworks/prints
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Studio paintings page. The order and the cover are set on the page under Names and covers.
+            description: Prints on the Prints page. Drag the order under Print Order.
             view:
               primary: title
-              fields: [title, status, price]
+              fields: [title, sortOrder, status, price]
             create:
-              label: Add a painting
+              label: Add a print
             fields:
               - *f-image
               - *f-title
@@ -478,59 +960,75 @@ content:
               - *f-medium
               - *f-height
               - *f-width
+              - *f-edition
               - name: series
                 type: string
                 hidden: true
-                default: studio-paintings
-              - *f-kind-painting
+                default: prints
+              - name: kind
+                type: string
+                hidden: true
+                default: print
               - *f-slug
               - *f-medium-key
               - *f-sort-order
-              - *f-cover
               - *f-old-path
               - *f-gallery-path
               - *f-thumb
               - *f-caption
               - *f-parse-ok
 
-      - name: prints_list
-        label: Prints
-        type: collection
-        path: src/content/artworks/prints
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Prints on the Prints page. Drag them into order on the page under Page name.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a print
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - *f-edition
-          - name: series
-            type: string
-            hidden: true
-            default: prints
-          - name: kind
-            type: string
-            hidden: true
-            default: print
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
+          - name: prints_list_order
+            label: Print Order
+            type: file
+            path: src/content/galleries/prints.json
+            format: json
+            description: Drag a print up or down, then save. The page follows this order. A new print shows at the end until you add it here.
+            operations:
+              delete: false
+            fields:
+              - name: displayOrder
+                label: Print Order
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Print
+                    type: reference
+                    options:
+                      collection: prints_list
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+              - name: title
+                type: string
+                hidden: true
+              - name: intro
+                type: text
+                list: true
+                hidden: true
+              - name: navOrder
+                type: number
+                hidden: true
+              - name: coverSlug
+                type: string
+                hidden: true
+              - name: teaserMeta
+                type: string
+                hidden: true
+              - name: series
+                type: string
+                hidden: true
+              - name: path
+                type: string
+                hidden: true
+              - name: navGroup
+                type: string
+                hidden: true
+              - name: kindDefault
+                type: string
+                hidden: true
 
       - name: blog
         label: Blog
@@ -742,16 +1240,8 @@ content:
                         label: Short line
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: african_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -766,16 +1256,8 @@ content:
                         label: Short line
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: north_american_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -790,16 +1272,8 @@ content:
                         label: Short line
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: various_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -852,7 +1326,7 @@ content:
             label: Names and covers
             type: group
             icon: Settings01
-            description: Rename a page, choose its cover, or drag the paintings into order.
+            description: Rename a page or change the short line.
             items:
               - name: african_wildlife_page
                 label: African Wildlife
@@ -866,31 +1340,8 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: african_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: african_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -909,31 +1360,8 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: north_american_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: north_american_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -952,31 +1380,8 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: various_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: various_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -1047,16 +1452,8 @@ content:
                         label: Name
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: spring_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -1071,16 +1468,8 @@ content:
                         label: Name
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: summer_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -1095,16 +1484,8 @@ content:
                         label: Name
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: fall_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -1119,16 +1500,8 @@ content:
                         label: Name
                         type: string
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: winter_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: href
                         type: string
                         hidden: true
@@ -1153,16 +1526,8 @@ content:
                         label: Short line
                         type: text
                       - name: coverSlug
-                        label: Cover painting
-                        type: reference
+                        type: string
                         hidden: true
-                        readonly: true
-                        description: The site uses the cover chosen on that page under Names and covers.
-                        options:
-                          collection: studio_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
                       - name: id
                         type: string
                         hidden: true
@@ -1178,7 +1543,7 @@ content:
                   - name: photos
                     label: Photos from the Trail
                     type: object
-                    description: The picture is the cover chosen on Photos from the Trail, under Names and covers.
+                    description: The picture is the cover chosen on the photo under Updates.
                     fields:
                       - name: title
                         label: Title
@@ -1338,6 +1703,7 @@ content:
                         type: string
                       - name: coverSlug
                         type: string
+                        hidden: true
                   - name: summer
                     type: object
                     fields:
@@ -1349,6 +1715,7 @@ content:
                         type: string
                       - name: coverSlug
                         type: string
+                        hidden: true
                   - name: fall
                     type: object
                     fields:
@@ -1360,6 +1727,7 @@ content:
                         type: string
                       - name: coverSlug
                         type: string
+                        hidden: true
                   - name: winter
                     type: object
                     fields:
@@ -1371,6 +1739,7 @@ content:
                         type: string
                       - name: coverSlug
                         type: string
+                        hidden: true
               - name: continueTitle
                 type: string
                 hidden: true
@@ -1393,6 +1762,7 @@ content:
                         type: string
                       - name: coverSlug
                         type: string
+                        hidden: true
                       - name: series
                         type: string
                   - name: photos
@@ -1451,64 +1821,125 @@ content:
               delete: false
             fields: *page-fields
 
-          - name: trail_photos
+          - name: trail_photos_group
             label: Photos from the Trail
-            type: collection
-            path: src/content/photos/photos-from-the-trail
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Photos on the Photos from the Trail page. The order and the cover are set on the page under Names and covers.
-            view:
-              primary: title
-              fields: [title]
-            create:
-              label: Add a trail photo
-            fields:
-              - name: image
-                label: Photo
-                type: image
-                required: true
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: status
-                label: Status
-                type: select
-                options:
-                  values:
-                    - value: ""
-                      label: Visible
-                    - value: archived
-                      label: Archived (hidden)
-              - name: series
-                type: string
-                hidden: true
-                default: photos-from-the-trail
-              - name: slug
-                type: string
-                hidden: true
-              - name: kind
-                type: string
-                hidden: true
-                default: photo
-              - name: sortOrder
-                type: number
-                hidden: true
-              - name: oldPath
-                type: string
-                hidden: true
-              - name: galleryPath
-                type: string
-                hidden: true
-              - name: thumb
-                type: image
-                hidden: true
-              - name: captionOriginal
-                type: text
-                hidden: true
+            type: group
+            items:
+              - name: trail_photos
+                label: Manage Photos
+                type: collection
+                path: src/content/photos/photos-from-the-trail
+                format: json
+                filename: "{primary}.json"
+                subfolders: false
+                description: Photos on the Photos from the Trail page. Choose the cover here. Drag the order under Photo Order.
+                view:
+                  primary: title
+                  fields: [title, sortOrder, cover]
+                create:
+                  label: Add a trail photo
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                    required: true
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: status
+                    label: Status
+                    type: select
+                    options:
+                      values:
+                        - value: ""
+                          label: Visible
+                        - value: archived
+                          label: Archived (hidden)
+                  - name: series
+                    type: string
+                    hidden: true
+                    default: photos-from-the-trail
+                  - name: slug
+                    type: string
+                    hidden: true
+                  - name: kind
+                    type: string
+                    hidden: true
+                    default: photo
+                  - name: cover
+                    label: Cover
+                    type: boolean
+                    description: Use this photo on the Photos card. If more than one is checked, the one earlier in the order is used.
+                  - name: sortOrder
+                    label: Order
+                    type: number
+                    readonly: true
+                    description: Follows Photo Order. You cannot edit it here.
+                  - name: oldPath
+                    type: string
+                    hidden: true
+                  - name: galleryPath
+                    type: string
+                    hidden: true
+                  - name: thumb
+                    type: image
+                    hidden: true
+                  - name: captionOriginal
+                    type: text
+                    hidden: true
 
+              - name: trail_photos_order
+                label: Photo Order
+                type: file
+                path: src/content/galleries/photos-from-the-trail.json
+                format: json
+                description: Drag a photo up or down, then save. The page follows this order. A new photo shows at the end until you add it here.
+                operations:
+                  delete: false
+                fields:
+                  - name: displayOrder
+                    label: Photo Order
+                    type: object
+                    list:
+                      collapsible: false
+                    fields:
+                      - name: slug
+                        label: Photo
+                        type: reference
+                        options:
+                          collection: trail_photos
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
+                  - name: title
+                    type: string
+                    hidden: true
+                  - name: intro
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: navOrder
+                    type: number
+                    hidden: true
+                  - name: coverSlug
+                    type: string
+                    hidden: true
+                  - name: teaserMeta
+                    type: string
+                    hidden: true
+                  - name: series
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: navGroup
+                    type: string
+                    hidden: true
+                  - name: kindDefault
+                    type: string
+                    hidden: true
           - name: trail_videos
             label: Videos from the Trail
             type: file
@@ -1522,7 +1953,7 @@ content:
             label: Names and covers
             type: group
             icon: Settings01
-            description: Rename a page, choose its cover, or drag the pictures into order. To add a painting or photo, use the list above.
+            description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
             items:
               - name: spring_page
                 label: Spring
@@ -1535,31 +1966,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: spring_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: spring_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1578,31 +1986,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: summer_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: summer_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1621,31 +2006,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: fall_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: fall_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1664,31 +2026,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: winter_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: winter_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1707,31 +2046,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover
-                    type: reference
-                    description: The picture on this group's card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: studio_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Painting
-                        type: reference
-                        options:
-                          collection: studio_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1750,31 +2066,8 @@ content:
                   - *g-title
                   - *g-intro
                   - name: coverSlug
-                    label: Cover photo
-                    type: reference
-                    description: The picture on the Photos card. Choosing a new one replaces the old cover.
-                    options:
-                      collection: trail_photos
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
-                  - name: displayOrder
-                    label: Order on this page
-                    type: object
-                    description: Drag a row up or down, then save. The page follows this order. A new photo shows at the end until you add it here.
-                    list:
-                      collapsible:
-                        collapsed: true
-                        summary: "{slug}"
-                    fields:
-                      - name: slug
-                        label: Photo
-                        type: reference
-                        options:
-                          collection: trail_photos
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-teaser-hidden
                   - *g-series
@@ -1807,23 +2100,6 @@ content:
               delete: false
             fields:
               - *g-title
-              - name: displayOrder
-                label: Order on this page
-                type: object
-                description: Drag a row up or down, then save. The page follows this order. A new print shows at the end until you add it here.
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{slug}"
-                fields:
-                  - name: slug
-                    label: Print
-                    type: reference
-                    options:
-                      collection: prints_list
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
               - *g-order
               - name: intro
                 type: text

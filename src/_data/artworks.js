@@ -83,8 +83,6 @@ function enrich(art, galleryBySeries) {
     }
   }
   if (art.status == null || art.status === "") art.status = "available";
-  const coverSlug = refSlug(gal?.coverSlug);
-  if (coverSlug) art.cover = art.slug === coverSlug;
   return art;
 }
 

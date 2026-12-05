@@ -62,8 +62,6 @@ export default function () {
       }
     }
     if (!photo.kind) photo.kind = "photo";
-    const coverSlug = refSlug(gal?.coverSlug);
-    if (coverSlug) photo.cover = photo.slug === coverSlug;
     return photo;
   });
   all.sort(
