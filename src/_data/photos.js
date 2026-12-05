@@ -3,6 +3,27 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import loadGalleries from "./galleries.js";
 
+function refSlug(value) {
+  if (value == null || value === "") return "";
+  if (typeof value === "object") return refSlug(value.slug ?? value.name ?? value.path ?? "");
+  const text = String(value).trim();
+  if (!text) return "";
+  return text.split("/").pop().replace(/\.json$/i, "");
+}
+
+function listSlug(item) {
+  if (item && typeof item === "object") return refSlug(item.slug ?? item);
+  return refSlug(item);
+}
+
+function orderRank(photo, gallery) {
+  const list = Array.isArray(gallery?.displayOrder) ? gallery.displayOrder : [];
+  const index = list.findIndex((item) => listSlug(item) === photo.slug);
+  if (index >= 0) return index;
+  const fallback = Number.isFinite(photo.sortOrder) ? photo.sortOrder : 999;
+  return 1000000 + fallback;
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(__dirname, "../content/photos");
 
@@ -41,11 +62,14 @@ export default function () {
       }
     }
     if (!photo.kind) photo.kind = "photo";
+    const coverSlug = refSlug(gal?.coverSlug);
+    if (coverSlug) photo.cover = photo.slug === coverSlug;
     return photo;
   });
   all.sort(
     (a, b) =>
-      (a.sortOrder ?? 999) - (b.sortOrder ?? 999) ||
+      orderRank(a, galleryBySeries.get(a.series)) -
+        orderRank(b, galleryBySeries.get(b.series)) ||
       (a.slug || "").localeCompare(b.slug || "")
   );
   return all.filter(

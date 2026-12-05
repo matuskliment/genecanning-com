@@ -114,12 +114,12 @@ _anchors:
     name: sortOrder
     label: Order
     type: number
-    description: A smaller number appears first. Leave empty to put the picture at the end.
+    hidden: true
   fCover: &f-cover
     name: cover
     label: Cover
     type: boolean
-    description: Use this painting as the picture on the group card. One cover per group. If more than one is checked, the smaller Order number wins.
+    hidden: true
   fOldPath: &f-old-path
     name: oldPath
     type: string
@@ -207,10 +207,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the African Wildlife page.
+            description: Paintings on the African Wildlife page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -243,10 +243,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the North American Wildlife page.
+            description: Paintings on the North American Wildlife page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -279,10 +279,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Various Paintings page.
+            description: Paintings on the Various Paintings page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -320,10 +320,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Spring page.
+            description: Paintings on the Spring page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -356,10 +356,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Summer page.
+            description: Paintings on the Summer page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -392,10 +392,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Fall page.
+            description: Paintings on the Fall page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -428,10 +428,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Winter page.
+            description: Paintings on the Winter page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -464,10 +464,10 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Paintings on the Studio paintings page.
+            description: Paintings on the Studio paintings page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, status, price]
             create:
               label: Add a painting
             fields:
@@ -500,10 +500,10 @@ content:
         format: json
         filename: "{primary}.json"
         subfolders: false
-        description: Prints on the Prints page.
+        description: Prints on the Prints page. Drag them into order on the page under Page name.
         view:
           primary: title
-          fields: [title, sortOrder, status, price]
+          fields: [title, status, price]
         create:
           label: Add a print
         fields:
@@ -744,8 +744,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: african_wildlife
                           value: "{fields.slug}"
@@ -767,8 +768,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: north_american_wildlife
                           value: "{fields.slug}"
@@ -790,8 +792,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: various_paintings
                           value: "{fields.slug}"
@@ -849,7 +852,7 @@ content:
             label: Names and covers
             type: group
             icon: Settings01
-            description: Rename a page or change the short line. The cover is chosen on the painting.
+            description: Rename a page, choose its cover, or drag the paintings into order.
             items:
               - name: african_wildlife_page
                 label: African Wildlife
@@ -863,15 +866,31 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover painting
+                    label: Cover
                     type: reference
-                    readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
                     options:
                       collection: african_wildlife
                       value: "{fields.slug}"
                       label: "{fields.title}"
                       search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: african_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
                   - *g-series
                   - *g-path
@@ -890,15 +909,31 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover painting
+                    label: Cover
                     type: reference
-                    readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
                     options:
                       collection: north_american_wildlife
                       value: "{fields.slug}"
                       label: "{fields.title}"
                       search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: north_american_wildlife
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
                   - *g-series
                   - *g-path
@@ -917,15 +952,31 @@ content:
                   - *g-intro
                   - *g-teaser
                   - name: coverSlug
-                    label: Cover painting
+                    label: Cover
                     type: reference
-                    readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
                     options:
                       collection: various_paintings
                       value: "{fields.slug}"
                       label: "{fields.title}"
                       search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: various_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
                   - *g-series
                   - *g-path
@@ -998,8 +1049,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: spring_paintings
                           value: "{fields.slug}"
@@ -1021,8 +1073,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: summer_paintings
                           value: "{fields.slug}"
@@ -1044,8 +1097,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: fall_paintings
                           value: "{fields.slug}"
@@ -1067,8 +1121,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: winter_paintings
                           value: "{fields.slug}"
@@ -1100,8 +1155,9 @@ content:
                       - name: coverSlug
                         label: Cover painting
                         type: reference
+                        hidden: true
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: The site uses the cover chosen on that page under Names and covers.
                         options:
                           collection: studio_paintings
                           value: "{fields.slug}"
@@ -1122,6 +1178,7 @@ content:
                   - name: photos
                     label: Photos from the Trail
                     type: object
+                    description: The picture is the cover chosen on Photos from the Trail, under Names and covers.
                     fields:
                       - name: title
                         label: Title
@@ -1132,9 +1189,11 @@ content:
                       - name: image
                         label: Photo
                         type: image
+                        hidden: true
                       - name: imageAlt
                         label: Description of the photo
                         type: string
+                        hidden: true
                       - name: id
                         type: string
                         hidden: true
@@ -1399,7 +1458,7 @@ content:
             format: json
             filename: "{primary}.json"
             subfolders: false
-            description: Photos on the Photos from the Trail page.
+            description: Photos on the Photos from the Trail page. The order and the cover are set on the page under Names and covers.
             view:
               primary: title
               fields: [title]
@@ -1463,7 +1522,7 @@ content:
             label: Names and covers
             type: group
             icon: Settings01
-            description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
+            description: Rename a page, choose its cover, or drag the pictures into order. To add a painting or photo, use the list above.
             items:
               - name: spring_page
                 label: Spring
@@ -1475,8 +1534,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover
+                    type: reference
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: spring_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: spring_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1493,8 +1577,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover
+                    type: reference
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: summer_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: summer_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1511,8 +1620,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover
+                    type: reference
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: fall_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: fall_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1529,8 +1663,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover
+                    type: reference
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: winter_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: winter_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1547,8 +1706,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover
+                    type: reference
+                    description: The picture on this group's card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: studio_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new painting shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Painting
+                        type: reference
+                        options:
+                          collection: studio_paintings
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1565,8 +1749,33 @@ content:
                 fields:
                   - *g-title
                   - *g-intro
+                  - name: coverSlug
+                    label: Cover photo
+                    type: reference
+                    description: The picture on the Photos card. Choosing a new one replaces the old cover.
+                    options:
+                      collection: trail_photos
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+                  - name: displayOrder
+                    label: Order on this page
+                    type: object
+                    description: Drag a row up or down, then save. The page follows this order. A new photo shows at the end until you add it here.
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{slug}"
+                    fields:
+                      - name: slug
+                        label: Photo
+                        type: reference
+                        options:
+                          collection: trail_photos
+                          value: "{fields.slug}"
+                          label: "{fields.title}"
+                          search: title
                   - *g-order
-                  - *g-cover-hidden
                   - *g-teaser-hidden
                   - *g-series
                   - *g-path
@@ -1598,6 +1807,23 @@ content:
               delete: false
             fields:
               - *g-title
+              - name: displayOrder
+                label: Order on this page
+                type: object
+                description: Drag a row up or down, then save. The page follows this order. A new print shows at the end until you add it here.
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{slug}"
+                fields:
+                  - name: slug
+                    label: Print
+                    type: reference
+                    options:
+                      collection: prints_list
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
               - *g-order
               - name: intro
                 type: text

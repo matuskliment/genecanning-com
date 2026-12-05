@@ -47,6 +47,27 @@ function readAllJson(dir, list = []) {
   return list;
 }
 
+function refSlug(value) {
+  if (value == null || value === "") return "";
+  if (typeof value === "object") return refSlug(value.slug ?? value.name ?? value.path ?? "");
+  const text = String(value).trim();
+  if (!text) return "";
+  return text.split("/").pop().replace(/\.json$/i, "");
+}
+
+function listSlug(item) {
+  if (item && typeof item === "object") return refSlug(item.slug ?? item);
+  return refSlug(item);
+}
+
+function orderRank(art, gallery) {
+  const list = Array.isArray(gallery?.displayOrder) ? gallery.displayOrder : [];
+  const index = list.findIndex((item) => listSlug(item) === art.slug);
+  if (index >= 0) return index;
+  const fallback = Number.isFinite(art.sortOrder) ? art.sortOrder : 999;
+  return 1000000 + fallback;
+}
+
 function enrich(art, galleryBySeries) {
   const gal = galleryBySeries.get(art.series);
   if (!art.kind) {
@@ -62,6 +83,8 @@ function enrich(art, galleryBySeries) {
     }
   }
   if (art.status == null || art.status === "") art.status = "available";
+  const coverSlug = refSlug(gal?.coverSlug);
+  if (coverSlug) art.cover = art.slug === coverSlug;
   return art;
 }
 
@@ -78,7 +101,7 @@ export default function () {
     const sb = b.series || "";
     if (sa !== sb) return sa.localeCompare(sb);
     return (
-      (a.sortOrder ?? 999) - (b.sortOrder ?? 999) ||
+      orderRank(a, galleryBySeries.get(sa)) - orderRank(b, galleryBySeries.get(sb)) ||
       (a.slug || "").localeCompare(b.slug || "")
     );
   });

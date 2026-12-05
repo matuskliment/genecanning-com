@@ -7,5 +7,82 @@
   "navOrder": 2,
   "kindDefault": "painting",
   "coverSlug": "morning-mist-and-moose",
-  "teaserMeta": "Oil and graphite"
+  "teaserMeta": "Oil and graphite",
+  "displayOrder": [
+    {
+      "slug": "flirting-18-x-24-oil-on"
+    },
+    {
+      "slug": "resting-after-a-fresh-snow"
+    },
+    {
+      "slug": "study-for-resting-after-a"
+    },
+    {
+      "slug": "the-dance-8-x-10-oil-on"
+    },
+    {
+      "slug": "morning-mist-and-moose"
+    },
+    {
+      "slug": "study-for-morning-mist-and"
+    },
+    {
+      "slug": "following-the-trail-12-x-24"
+    },
+    {
+      "slug": "lone-wolf-16-x-40-oil-on"
+    },
+    {
+      "slug": "bartlett-fox-18-x-24-oil-on"
+    },
+    {
+      "slug": "young-bull-9-x-12-oil-on"
+    },
+    {
+      "slug": "pride-14-x-30-oil-on-masoni"
+    },
+    {
+      "slug": "operation-migration-to-save"
+    },
+    {
+      "slug": "early-morning-flight-9-x-12"
+    },
+    {
+      "slug": "running-in-snow-12-x-20-oil"
+    },
+    {
+      "slug": "algonquin-chickadee-5-x7"
+    },
+    {
+      "slug": "on-the-hunt-8-x-10-oil-on"
+    },
+    {
+      "slug": "algonquin-canada-goose-6-x"
+    },
+    {
+      "slug": "walk-by-the-beaver-dam-8-x"
+    },
+    {
+      "slug": "someting-caught-his-eye-5-x"
+    },
+    {
+      "slug": "the-take-off-buffleheads-11"
+    },
+    {
+      "slug": "from-above-8-x-10-oil-on"
+    },
+    {
+      "slug": "study-for-something-caught"
+    },
+    {
+      "slug": "snowy-owl-study-5-x-7-oil"
+    },
+    {
+      "slug": "passenger-pigeon-11-x-14"
+    },
+    {
+      "slug": "stopped-to-look-18-x-24-oil"
+    }
+  ]
 }

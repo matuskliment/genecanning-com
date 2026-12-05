@@ -7,5 +7,103 @@
   "navOrder": 3,
   "kindDefault": "painting",
   "coverSlug": "evening-walk-in-the-woods",
-  "teaserMeta": "Portraits, dogs, canoes, landscapes"
+  "teaserMeta": "Portraits, dogs, canoes, landscapes",
+  "displayOrder": [
+    {
+      "slug": "evening-walk-in-the-woods"
+    },
+    {
+      "slug": "fall-in-algonquin-16-x-20"
+    },
+    {
+      "slug": "restful-evening-8-x-10-oil"
+    },
+    {
+      "slug": "clyde-pair-12-x-16-oil-on"
+    },
+    {
+      "slug": "the-heart-of-new-orleans-9"
+    },
+    {
+      "slug": "morning-fog-12-x-16-oil-on"
+    },
+    {
+      "slug": "slow-moving-water-7-x-16"
+    },
+    {
+      "slug": "the-green-light-of-evening"
+    },
+    {
+      "slug": "the-blue-light-of-evening-8"
+    },
+    {
+      "slug": "the-power-of-a-setting-sun"
+    },
+    {
+      "slug": "algonquin-gold-oil-on-mason"
+    },
+    {
+      "slug": "moonlit-rock-5-x-9-oil-on"
+    },
+    {
+      "slug": "lake-tanamakoon-11-x-14"
+    },
+    {
+      "slug": "white-rock-tanamakoon-5-x-7"
+    },
+    {
+      "slug": "lake-tanamakoon-channel-5"
+    },
+    {
+      "slug": "purple-light-8-x-10-oil-on"
+    },
+    {
+      "slug": "orange-light-6-x-8-oil-on"
+    },
+    {
+      "slug": "morning-ride-18-x-24-oil-on"
+    },
+    {
+      "slug": "night-light-8-x-16-oil-on"
+    },
+    {
+      "slug": "turtle-rock-12-x-48-oil-on"
+    },
+    {
+      "slug": "snubbed-12-x-24-oil-on"
+    },
+    {
+      "slug": "bright-light-ragged-lake-8"
+    },
+    {
+      "slug": "mist-9-x-12-oil-on-canvas"
+    },
+    {
+      "slug": "peace-in-algonquin-10x-20"
+    },
+    {
+      "slug": "isolation-10-x-48-oil-on"
+    },
+    {
+      "slug": "last-rays-of-light-9-x-12"
+    },
+    {
+      "slug": "little-falls-8-x-10-oil-on"
+    },
+    {
+      "slug": "moon-light-over-a-pine-5x-7"
+    },
+    {
+      "slug": "moonglow-8-x-10-private"
+    },
+    {
+      "slug": "moving-water-in-afternoon"
+    },
+    {
+      "slug": "solo-canoe-8-x-10-oil-on"
+    },
+    {
+      "slug": "red-light-sunset-5-x-7-oil"
+    }
+  ]
 }

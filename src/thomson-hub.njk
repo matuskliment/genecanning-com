@@ -88,6 +88,16 @@ eleventyComputed:
                 {{ cover.image | thumbImg(item.title, false) | safe }}
               {% endif %}
             </span>
+          {% elif item.id == "photos" %}
+            {% set photoGal = galleries | galleryBySeries("photos-from-the-trail") %}
+            {% set coverPhoto = photos | findBySlug(photoGal.coverSlug) if photoGal and photoGal.coverSlug else null %}
+            <span class="gc-photo trailhead-continue-photo">
+              {% if coverPhoto %}
+                {{ coverPhoto.image | thumbImg(coverPhoto.title or item.title, false) | safe }}
+              {% elif item.image %}
+                {{ item.image | thumbImg(item.imageAlt or item.title, false) | safe }}
+              {% endif %}
+            </span>
           {% elif item.photoSlug %}
             {% set photo = photos | findBySlug(item.photoSlug) %}
             <span class="gc-photo trailhead-continue-photo">
