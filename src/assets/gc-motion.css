@@ -430,13 +430,15 @@ html.gc-fs-lock { overflow: hidden; }
 .gc-ts-head h2 { margin: 0; font: 600 26px/1.2 var(--gc-serif); color: var(--gc-lake); }
 .gc-ts-switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .gc-ts-switch .gc-tool { min-height: 44px; font-size: 16px; }
-.gc-ts-wall { position: relative; background: #E7E0D2; border: 1px solid var(--gc-birch); overflow: hidden; }
-.gc-ts-floor { position: absolute; left: 0; right: 0; bottom: 0; background: #CDC2AC; }
-.gc-ts-chair { position: absolute; bottom: 0; display: block; }
+.gc-ts-scene { position: relative; overflow: hidden; border: 1px solid var(--gc-birch); }
+.gc-ts-room { display: block; width: 100%; height: auto; }
 .gc-ts-art {
-  position: absolute; display: block; object-fit: cover; background: #B7A98E;
-  box-shadow: 0 10px 24px rgba(30, 36, 32, .25), 0 2px 5px rgba(30, 36, 32, .2);
-  transition: left 450ms var(--gc-settle), bottom 450ms var(--gc-settle), width 450ms var(--gc-settle), height 450ms var(--gc-settle);
+  position: absolute; z-index: 1; display: block; background: #E7E2DC center / cover no-repeat;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #E4D3BC,
+    0 8px 16px rgba(40, 40, 40, .16);
+  transition: left 450ms var(--gc-settle), top 450ms var(--gc-settle), width 450ms var(--gc-settle), height 450ms var(--gc-settle);
 }
 .gc-ts-caption { margin: 0; font: 16px/1.5 var(--gc-sans); color: var(--gc-lichen); }
 

@@ -1,6 +1,6 @@
 /**
- * "See it at true size" — the painting drawn to scale on a wall beside an
- * armchair, so collectors understand what 48″ × 86″ means in a room.
+ * "See it at true size" — the painting drawn to scale on a bright wall
+ * beside an armchair, so collectors understand what 48″ × 86″ means in a room.
  * An optional second button swaps in a comparison size (e.g. an 8″ × 10″
  * field sketch) and the painting glides to the new size over 450ms.
  *
@@ -25,18 +25,13 @@
 
 import { reducedMotion } from './motion-utils.js';
 
-const CHAIR = { w: 34, h: 32 };     // inches
+const CHAIR = { w: 34 };            // inches, the armchair in the photograph
 const HANG_CENTRE = 57;             // gallery hanging height, inches from floor
-const CHAIR_SVG = `
-  <svg class="gc-ts-chair" aria-hidden="true" viewBox="0 0 34 32" preserveAspectRatio="xMidYMax meet">
-    <rect x="5" y="3" width="24" height="17" rx="3" fill="#9AA39B"/>
-    <rect x="0" y="12" width="7" height="14" rx="3" fill="#8A948B"/>
-    <rect x="27" y="12" width="7" height="14" rx="3" fill="#8A948B"/>
-    <rect x="5" y="18" width="24" height="8" rx="2" fill="#A7AFA7"/>
-    <rect x="2" y="26" width="2" height="6" fill="#6E776F"/>
-    <rect x="30" y="26" width="2" height="6" fill="#6E776F"/>
-  </svg>`;
-
+// The room photograph, and where the armchair and empty wall sit inside it.
+const PHOTO = { w: 626, h: 352 };
+const CHAIR_PX = 134;               // armchair width in the photograph
+const FLOOR_Y = 298;                // wall/floor line
+const WALL = { left: 312, right: 610, top: 6 };
 const num = (v) => {
   const n = parseFloat(v);
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -71,20 +66,24 @@ function setup(panel) {
   const title = d.title || 'This painting';
   const sizeLabel = d.sizeLabel || `${main.h}″ × ${main.w}″`;
 
-  // Wall big enough for the larger of the two works plus the chair.
-  const widest = Math.max(main.w, compare?.w || 0);
-  const tallest = Math.max(main.h, compare?.h || 0);
-  const wall = { w: Math.max(168, widest + CHAIR.w + 40), h: Math.max(108, tallest + 30) };
-  const chairLeft = wall.w * 0.05;
-  const free = { left: chairLeft + CHAIR.w + 8, right: wall.w - 6 };
-  const centreX = (free.left + free.right) / 2;
-
+  const pxPerIn = CHAIR_PX / CHAIR.w;
+  const pct = (px, of) => `${((px / of) * 100).toFixed(3)}%`;
   const place = ({ w, h }) => {
-    let bottom = Math.max(6, HANG_CENTRE - h / 2);
-    if (bottom + h > wall.h - 4) bottom = Math.max(2, wall.h - 4 - h);
-    const left = Math.max(free.left, centreX - w / 2);
-    const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
-    return { left: pct(left, wall.w), bottom: pct(bottom, wall.h), width: pct(w, wall.w), height: pct(h, wall.h) };
+    const widthPx = w * pxPerIn;
+    const heightPx = h * pxPerIn;
+    let top = FLOOR_Y - HANG_CENTRE * pxPerIn - heightPx / 2;
+    const maxBottom = FLOOR_Y - 8;
+    if (top < WALL.top) top = WALL.top;
+    if (top + heightPx > maxBottom) top = Math.max(WALL.top, maxBottom - heightPx);
+    let left = (WALL.left + WALL.right) / 2 - widthPx / 2;
+    if (left < WALL.left) left = WALL.left;
+    if (left + widthPx > WALL.right) left = Math.max(8, WALL.right - widthPx);
+    return {
+      left: pct(left, PHOTO.w),
+      top: pct(top, PHOTO.h),
+      width: pct(widthPx, PHOTO.w),
+      height: pct(heightPx, PHOTO.h),
+    };
   };
 
   panel.innerHTML = `
@@ -95,16 +94,11 @@ function setup(panel) {
         <button type="button" class="gc-tool" data-which="compare" aria-pressed="false">Compare · ${d.compareLabel || `${compare.h}″ × ${compare.w}″`}</button>
       </div>` : ''}
     </div>
-    <div class="gc-ts-wall" style="aspect-ratio: ${wall.w} / ${wall.h}">
-      <div class="gc-ts-floor" style="height: ${((2.5 / wall.h) * 100).toFixed(3)}%"></div>
-      ${CHAIR_SVG}
+    <div class="gc-ts-scene">
+      <img class="gc-ts-room" src="/assets/true-size-room.png" alt="" width="${PHOTO.w}" height="${PHOTO.h}">
       <div class="gc-ts-art" role="img"></div>
     </div>
     <p class="gc-ts-caption" aria-live="polite"></p>`;
-
-  const chair = panel.querySelector('.gc-ts-chair');
-  chair.style.left = `${((chairLeft / wall.w) * 100).toFixed(3)}%`;
-  chair.style.width = `${((CHAIR.w / wall.w) * 100).toFixed(3)}%`;
 
   const art = panel.querySelector('.gc-ts-art');
   const caption = panel.querySelector('.gc-ts-caption');
