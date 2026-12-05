@@ -28,10 +28,10 @@ import { reducedMotion } from './motion-utils.js';
 const CHAIR = { w: 34 };            // inches, the armchair in the photograph
 const HANG_CENTRE = 57;             // gallery hanging height, inches from floor
 // The room photograph, and where the armchair and empty wall sit inside it.
-const PHOTO = { w: 1024, h: 575 };
-const CHAIR_PX = 222;               // 34″ on this photo, measured from the loveseat
-const FLOOR_Y = 478;                // wall/floor line
-const WALL = { left: 750, right: 1016, top: 10 };
+const PHOTO = { w: 1024, h: 597 };
+const CHAIR_PX = 196;               // 34″ armchair, measured across the seat
+const FLOOR_Y = 490;                // wall/floor line
+const WALL = { left: 420, right: 1008, top: 12 };
 const num = (v) => {
   const n = parseFloat(v);
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -76,13 +76,8 @@ function setup(panel) {
     if (top < WALL.top) top = WALL.top;
     if (top + heightPx > maxBottom) top = Math.max(WALL.top, maxBottom - heightPx);
     let left = (WALL.left + WALL.right) / 2 - widthPx / 2;
-    const open = WALL.right - WALL.left;
-    if (widthPx <= open) {
-      if (left < WALL.left) left = WALL.left;
-      if (left + widthPx > WALL.right) left = WALL.right - widthPx;
-    } else {
-      left = WALL.left;
-    }
+    if (left < WALL.left) left = WALL.left;
+    if (left + widthPx > WALL.right) left = Math.max(WALL.left, WALL.right - widthPx);
     return {
       left: pct(left, PHOTO.w),
       top: pct(top, PHOTO.h),
