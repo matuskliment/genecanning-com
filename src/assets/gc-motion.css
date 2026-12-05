@@ -266,19 +266,6 @@ p.gc-filter-count { margin-left: 0; }
 .gc-knife--lake { background: var(--gc-lake); }
 .gc-knife--wide { width: 220px; height: 28px; }
 
-/* "Colours in this painting": dabs of paint sampled from the painting at
-   build time (tools/palette.mjs). Each dab is the colour, masked to a blob,
-   with a soft highlight and shadow so it reads as thick paint. */
-.gc-palette { margin: 8px 0 28px; display: flex; flex-direction: column; gap: 10px; }
-.gc-palette-title { margin: 0; font: 600 14px/1.3 var(--gc-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gc-lichen); }
-.gc-palette-dabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.gc-dab {
-  position: relative; display: block; width: 52px; height: 42px; background: var(--c, #8d7a5e);
-  -webkit-mask: url("oil-dab.svg") no-repeat center / 100% 100%; mask: url("oil-dab.svg") no-repeat center / 100% 100%;
-}
-.gc-dab::after { content: ""; position: absolute; inset: 0; background: url("oil-dab-sheen.svg") no-repeat center / 100% 100%; }
-.gc-palette-dabs li:nth-child(2n) .gc-dab { transform: rotate(-8deg) scale(.94); }
-.gc-palette-dabs li:nth-child(3n) .gc-dab { transform: rotate(6deg); }
 .gc-card:focus-visible .gc-mat { box-shadow: var(--gc-lift-shadow); border-color: #C9BFA9; }
 @media (hover: hover) and (pointer: fine) {
   .gc-card:hover .gc-mat { box-shadow: var(--gc-lift-shadow); border-color: #C9BFA9; }

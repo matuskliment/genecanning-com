@@ -15,7 +15,6 @@ eleventyComputed:
 {% set statusText = art | statusLabel %}
 {% set zoomUrl = art.image | zoomJpegUrl %}
 {% set displaySrc = art.image | fullJpegUrl %}
-{% set colours = art.palette or palettes[art.slug] %}
 {% set isThomsonField = art.series == "spring-season-paintings"
   or art.series == "summer-season-paintings"
   or art.series == "fall-season-paintings"
@@ -75,17 +74,6 @@ eleventyComputed:
         {% endif %}
       </dd>
     </dl>
-
-    {% if colours and colours.length %}
-    <figure class="gc-palette" aria-hidden="true">
-      <figcaption class="gc-palette-title">Colours in this painting</figcaption>
-      <ul class="gc-palette-dabs">
-        {% for c in colours %}
-        <li><span class="gc-dab" style="--c:{{ c }}"></span></li>
-        {% endfor %}
-      </ul>
-    </figure>
-    {% endif %}
 
     <div id="enquire" class="gc-noprint">
       <h2 style="font-size: 24px; margin-bottom: 12px;">Ask about this work</h2>
