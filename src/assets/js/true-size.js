@@ -37,6 +37,51 @@ const num = (v) => {
   return Number.isFinite(n) && n > 0 ? n : null;
 };
 
+/**
+ * Catalog inches follow the caption, which lists the shorter side first.
+ * That matches a horizontal painting (height × width) and turns a vertical
+ * one sideways. The photograph is how the work actually hangs: when its
+ * orientation disagrees with the inches, swap the two measurements so the
+ * longer side is the height. The inch values themselves stay the same.
+ */
+function alignToPhoto(dims, photoW, photoH) {
+  if (!dims || !photoW || !photoH) return dims;
+  const inchesLandscape = dims.w >= dims.h;
+  const photoLandscape = photoW >= photoH;
+  if (inchesLandscape === photoLandscape) return dims;
+  return { w: dims.h, h: dims.w };
+}
+
+/**
+ * After the orientation is corrected, a few pictures are still taller than
+ * the catalog rectangle. Cover would slice the top and bottom (My Twiga's
+ * head). Keep the height and narrow the frame to the photograph so the
+ * whole picture shows. Small differences stay on the catalog size.
+ */
+function hangSize(dims, photoW, photoH) {
+  const oriented = alignToPhoto(dims, photoW, photoH);
+  if (!photoW || !photoH || oriented === dims) return oriented;
+  const photoAspect = photoW / photoH;
+  const frameAspect = oriented.w / oriented.h;
+  const cropsTopAndBottom = photoAspect < frameAspect && frameAspect / photoAspect - 1 > 0.15;
+  if (!cropsTopAndBottom) return oriented;
+  return { w: oriented.h * photoAspect, h: oriented.h };
+}
+
+function measurePhoto(src) {
+  if (!src) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(
+      img.naturalWidth > 0 && img.naturalHeight > 0
+        ? { w: img.naturalWidth, h: img.naturalHeight }
+        : null
+    );
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 /** 86 → "7′ 2″" ; 30 → "30″" */
 function feet(inches) {
   if (inches < 36) return `${Math.round(inches)}″`;
@@ -102,20 +147,30 @@ function setup(panel) {
 
   const art = panel.querySelector('.gc-ts-art');
   const caption = panel.querySelector('.gc-ts-caption');
+  const photos = new Map();
+  let showing = 'main';
 
-  const show = (which) => {
+  const show = (which, animate) => {
+    showing = which;
     const isCompare = which === 'compare' && compare;
-    const dims = isCompare ? compare : main;
+    const raw = isCompare ? compare : main;
+    const src = (isCompare ? d.compareSrc : d.src) || '';
+    const photo = photos.get(src);
+    const dims = hangSize(raw, photo?.w, photo?.h);
+    if (!animate) art.style.transition = 'none';
     Object.assign(art.style, place(dims));
-    const src = isCompare ? d.compareSrc : d.src;
     art.style.backgroundImage = src ? `url("${src}")` : 'none';
     art.style.backgroundSize = 'cover';
     art.style.backgroundPosition = 'center';
-    const label = isCompare ? (d.compareLabel || `${compare.h}″ × ${compare.w}″`) : `${title}, ${sizeLabel}`;
+    if (!animate) {
+      void art.offsetWidth;
+      art.style.transition = '';
+    }
+    const label = isCompare ? (d.compareLabel || `${dims.h}″ × ${dims.w}″`) : `${title}, ${sizeLabel}`;
     art.setAttribute('aria-label', `${label}, shown to scale beside an armchair`);
     caption.textContent = isCompare
-      ? `${d.compareLabel || 'The comparison piece'}, at the same scale. Centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`
-      : `${title} is ${feet(main.w)} wide and ${feet(main.h)} tall. Hung at gallery height, centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`;
+      ? `${d.compareLabel || 'The comparison piece'} is ${feet(dims.w)} wide and ${feet(dims.h)} tall, at the same scale. Centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`
+      : `${title} is ${feet(dims.w)} wide and ${feet(dims.h)} tall. Hung at gallery height, centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`;
     for (const b of panel.querySelectorAll('[data-which]')) {
       b.setAttribute('aria-pressed', String(b.dataset.which === (isCompare ? 'compare' : 'main')));
     }
@@ -123,9 +178,24 @@ function setup(panel) {
 
   panel.addEventListener('click', (e) => {
     const b = e.target.closest('[data-which]');
-    if (b) show(b.dataset.which);
+    if (b) show(b.dataset.which, true);
   });
-  show('main');
+  // Keep the painting out of sight until its photo has been measured, so a
+  // vertical work never flashes sideways in the landscape catalog frame.
+  // visibility, not the hidden attribute: .gc-ts-art sets display:block,
+  // which would override [hidden].
+  if (d.src) art.style.visibility = 'hidden';
+  show('main', false);
+
+  const sources = [d.src, compare ? d.compareSrc : ''].filter(Boolean);
+  for (const src of new Set(sources)) {
+    measurePhoto(src).then((size) => {
+      photos.set(src, size);
+      const currentSrc = (showing === 'compare' && compare ? d.compareSrc : d.src) || '';
+      if (src === currentSrc) show(showing, false);
+      if (src === d.src) art.style.visibility = '';
+    });
+  }
 
   // Toggle button(s) that control this panel.
   const toggles = panel.id
