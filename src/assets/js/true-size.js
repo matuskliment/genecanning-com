@@ -82,14 +82,6 @@ function measurePhoto(src) {
   });
 }
 
-/** 86 → "7′ 2″" ; 30 → "30″" */
-function feet(inches) {
-  if (inches < 36) return `${Math.round(inches)}″`;
-  const ft = Math.floor(inches / 12);
-  const rem = Math.round(inches - ft * 12);
-  return rem ? `${ft}′ ${rem}″` : `${ft}′`;
-}
-
 export function initTrueSize() {
   for (const panel of document.querySelectorAll('[data-gc-true-size]')) {
     if (panel.dataset.gcBound) continue;
@@ -169,8 +161,8 @@ function setup(panel) {
     const label = isCompare ? (d.compareLabel || `${dims.h}″ × ${dims.w}″`) : `${title}, ${sizeLabel}`;
     art.setAttribute('aria-label', `${label}, shown to scale beside an armchair`);
     caption.textContent = isCompare
-      ? `${d.compareLabel || 'The comparison piece'} is ${feet(dims.w)} wide and ${feet(dims.h)} tall, at the same scale. Centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`
-      : `${title} is ${feet(dims.w)} wide and ${feet(dims.h)} tall. Hung at gallery height, centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`;
+      ? `${d.compareLabel || `${compare.h}″ × ${compare.w}″`}, at the same scale. Centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`
+      : `${title} is ${sizeLabel}. Hung at gallery height, centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`;
     for (const b of panel.querySelectorAll('[data-which]')) {
       b.setAttribute('aria-pressed', String(b.dataset.which === (isCompare ? 'compare' : 'main')));
     }
