@@ -219,11 +219,57 @@ h3 { font-size: 24px; margin: 0 0 0.4em; }
     display: none;
     width: 100%;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 0;
     padding-top: 8px;
   }
   .gc-nav.is-open { display: flex; }
+  /* The open menu fills the screen. The link list scrolls; the page behind does not.
+     Pinning the page with position:fixed made phones stop accepting taps. */
+  html.gc-menu-open,
+  html.gc-menu-open body { overflow: hidden; }
+  .gc-header:has(.gc-nav.is-open) {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+  .gc-header:has(.gc-nav.is-open) .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    gap: 8px 16px;
+  }
+  .gc-header:has(.gc-nav.is-open) .gc-sig {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .gc-header:has(.gc-nav.is-open) .gc-nav-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .gc-nav.is-open {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
   .gc-nav a {
     width: auto;
     border-bottom: 1px solid var(--gc-birch);

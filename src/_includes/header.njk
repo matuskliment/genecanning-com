@@ -56,28 +56,15 @@
 
     const lockScroll = (lock) => {
       const html = document.documentElement;
-      const body = document.body;
       if (lock) {
         if (scrollLocked) return;
         scrollLocked = true;
         scrollY = window.scrollY || window.pageYOffset || 0;
-        html.style.overflow = 'hidden';
-        html.style.overscrollBehavior = 'none';
-        body.style.position = 'fixed';
-        body.style.top = `-${scrollY}px`;
-        body.style.left = '0';
-        body.style.right = '0';
-        body.style.width = '100%';
+        html.classList.add('gc-menu-open');
       } else {
         if (!scrollLocked) return;
         scrollLocked = false;
-        html.style.overflow = '';
-        html.style.overscrollBehavior = '';
-        body.style.position = '';
-        body.style.top = '';
-        body.style.left = '';
-        body.style.right = '';
-        body.style.width = '';
+        html.classList.remove('gc-menu-open');
         // Instant — html { scroll-behavior: smooth } would animate from the top.
         window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
       }
