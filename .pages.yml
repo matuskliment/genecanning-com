@@ -112,14 +112,13 @@ _anchors:
     hidden: true
   fSortOrder: &f-sort-order
     name: sortOrder
-    label: Order
     type: number
-    description: A smaller number appears first. Leave empty to put the picture at the end.
+    hidden: true
   fCover: &f-cover
     name: cover
     label: Cover
     type: boolean
-    description: Use this painting as the picture on the group card. One cover per group. If more than one is checked, the smaller Order number wins.
+    description: Use this painting as the picture on the group card. Checking this replaces the current cover. Refresh the page to see the previous cover turn off.
   fOldPath: &f-old-path
     name: oldPath
     type: string
@@ -210,7 +209,7 @@ content:
             description: Paintings on the African Wildlife page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -236,6 +235,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: african_wildlife_order
+            label: Order · African Wildlife
+            type: file
+            path: src/content/order/african-wildlife.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the African Wildlife list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: african_wildlife
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: north_american_wildlife
             label: North American Wildlife
             type: collection
@@ -246,7 +270,7 @@ content:
             description: Paintings on the North American Wildlife page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -272,6 +296,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: north_american_wildlife_order
+            label: Order · North American Wildlife
+            type: file
+            path: src/content/order/north-american-wildlife.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the North American Wildlife list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: north_american_wildlife
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: various_paintings
             label: Various Paintings
             type: collection
@@ -282,7 +331,7 @@ content:
             description: Paintings on the Various Paintings page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -308,6 +357,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: various_paintings_order
+            label: Order · Various Paintings
+            type: file
+            path: src/content/order/various-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Various Paintings list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: various_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
       - name: thomson_paintings
         label: Tom Thomson paintings
         type: group
@@ -323,7 +397,7 @@ content:
             description: Paintings on the Spring page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -349,6 +423,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: spring_paintings_order
+            label: Order · Spring
+            type: file
+            path: src/content/order/spring-season-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Spring list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: spring_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: summer_paintings
             label: Summer
             type: collection
@@ -359,7 +458,7 @@ content:
             description: Paintings on the Summer page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -385,6 +484,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: summer_paintings_order
+            label: Order · Summer
+            type: file
+            path: src/content/order/summer-season-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Summer list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: summer_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: fall_paintings
             label: Fall
             type: collection
@@ -395,7 +519,7 @@ content:
             description: Paintings on the Fall page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -421,6 +545,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: fall_paintings_order
+            label: Order · Fall
+            type: file
+            path: src/content/order/fall-season-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Fall list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: fall_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: winter_paintings
             label: Winter
             type: collection
@@ -431,7 +580,7 @@ content:
             description: Paintings on the Winter page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -457,6 +606,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: winter_paintings_order
+            label: Order · Winter
+            type: file
+            path: src/content/order/winter-season-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Winter list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: winter_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
           - name: studio_paintings
             label: Studio paintings
             type: collection
@@ -467,7 +641,7 @@ content:
             description: Paintings on the Studio paintings page.
             view:
               primary: title
-              fields: [title, sortOrder, cover, status, price]
+              fields: [title, cover, status, price]
             create:
               label: Add a painting
             fields:
@@ -493,6 +667,31 @@ content:
               - *f-caption
               - *f-parse-ok
 
+          - name: studio_paintings_order
+            label: Order · Studio paintings
+            type: file
+            path: src/content/order/studio-paintings.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a painting from the website, delete it in the Studio paintings list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Paintings
+                type: object
+                list:
+                  collapsible: false
+                fields:
+                  - name: slug
+                    label: Painting
+                    type: reference
+                    readonly: true
+                    options:
+                      collection: studio_paintings
+                      value: "{fields.slug}"
+                      label: "{fields.title}"
+                      search: title
+
       - name: prints_list
         label: Prints
         type: collection
@@ -503,7 +702,7 @@ content:
         description: Prints on the Prints page.
         view:
           primary: title
-          fields: [title, sortOrder, status, price]
+          fields: [title, status, price]
         create:
           label: Add a print
         fields:
@@ -531,6 +730,31 @@ content:
           - *f-thumb
           - *f-caption
           - *f-parse-ok
+
+      - name: prints_order
+        label: Order · Prints
+        type: file
+        path: src/content/order/prints.json
+        format: json
+        description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a print from the website, delete it in the Prints list.
+        operations:
+          delete: false
+        fields:
+          - name: paintings
+            label: Prints
+            type: object
+            list:
+              collapsible: false
+            fields:
+              - name: slug
+                label: Print
+                type: reference
+                readonly: true
+                options:
+                  collection: prints_list
+                  value: "{fields.slug}"
+                  label: "{fields.title}"
+                  search: title
 
       - name: blog
         label: Blog

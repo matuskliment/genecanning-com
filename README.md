@@ -35,13 +35,15 @@ The left panel has two sections. **Updates** is for day-to-day work. **Website p
 | Add a painting | **Updates** → Paintings → African Wildlife, North American Wildlife, or Various Paintings |
 | Add a Tom Thomson painting | **Updates** → Tom Thomson paintings → Spring, Summer, Fall, Winter, or Studio paintings |
 | Add a print | **Updates** → Prints |
+| Change the order of a group | **Updates** → that group → **Order**. Drag the list. The top row appears first on the website. A new work shows up at the end of Order after a refresh. |
+| Remove a painting or print | Delete it from that group's list. The Order page does not delete works. |
 | Blog posts and events | **Updates** → Blog or Events |
 | Hide a work | **Updates**, then the gallery → Status → **Archived** |
 | Edit the homepage | **Website pages** → Homepage — Welcome letter or Highlights |
 | Trail photos | **Website pages** → Tom Thomson Project → Photos from the Trail |
 | Edit About Gene, Teaching, Contact, or PBS Series | **Website pages**, then the item with that name |
 | Rename a gallery | **Website pages** → Names and covers inside Paintings or Tom Thomson Project |
-| Choose a cover painting | **Updates** → Paintings or Tom Thomson paintings → open the painting → Cover |
+| Choose a cover painting | **Updates** → Paintings or Tom Thomson paintings → open the painting → Cover. Checking a new cover replaces the previous one. Refresh the page to see the previous cover turn off. |
 
 For a new painting you only need: **Photo + Title + Status** (price, medium, and size are optional). Open the gallery it belongs to, then add it there. URLs and technical ids are filled by the build.
 

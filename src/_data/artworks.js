@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import loadGalleries from "./galleries.js";
+import { orderIndexBySeries } from "../../scripts/lib/collection-order.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(__dirname, "../content/artworks");
@@ -73,10 +74,17 @@ export default function () {
     ])
   );
   const all = readAllJson(DIR).map((a) => enrich(a, galleryBySeries));
+  const orderBySeries = orderIndexBySeries();
   all.sort((a, b) => {
     const sa = a.series || "";
     const sb = b.series || "";
     if (sa !== sb) return sa.localeCompare(sb);
+    const order = orderBySeries.get(sa);
+    if (order) {
+      const ra = order.has(a.slug) ? order.get(a.slug) : Number.MAX_SAFE_INTEGER;
+      const rb = order.has(b.slug) ? order.get(b.slug) : Number.MAX_SAFE_INTEGER;
+      if (ra !== rb) return ra - rb;
+    }
     return (
       (a.sortOrder ?? 999) - (b.sortOrder ?? 999) ||
       (a.slug || "").localeCompare(b.slug || "")

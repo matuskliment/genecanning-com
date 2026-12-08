@@ -1,0 +1,50 @@
+name: Keep order and covers in step
+
+on:
+  push:
+    paths:
+      - "src/content/artworks/african-wildlife/**"
+      - "src/content/artworks/north-american-wildlife/**"
+      - "src/content/artworks/various-paintings/**"
+      - "src/content/artworks/spring-season-paintings/**"
+      - "src/content/artworks/summer-season-paintings/**"
+      - "src/content/artworks/fall-season-paintings/**"
+      - "src/content/artworks/winter-season-paintings/**"
+      - "src/content/artworks/studio-paintings/**"
+      - "src/content/artworks/prints/**"
+      - "src/content/order/**"
+      - "src/content/galleries/african-wildlife.json"
+      - "src/content/galleries/north-american-wildlife.json"
+      - "src/content/galleries/various-paintings.json"
+      - "src/content/galleries/spring-season-paintings.json"
+      - "src/content/galleries/summer-season-paintings.json"
+      - "src/content/galleries/fall-season-paintings.json"
+      - "src/content/galleries/winter-season-paintings.json"
+      - "src/content/galleries/studio-paintings.json"
+      - "src/content/galleries/prints.json"
+
+jobs:
+  normalize:
+    if: ${{ !startsWith(github.event.head_commit.message, 'Keep painting order and covers in step') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/normalize-covers.mjs --write
+      - name: Commit cleanup
+        run: |
+          git add src/content/order src/content/artworks src/content/galleries
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Keep painting order and covers in step [skip netlify]"
+          git push

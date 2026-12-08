@@ -7,6 +7,7 @@ import {
   resolveImageSource as resolveImageSourceFromDisk,
   imageBasename,
 } from "./scripts/image-source.mjs";
+import { pickCoverSlugForArts } from "./scripts/lib/collection-order.mjs";
 
 /** Bust long-lived /assets caches when CSS/JS change (Netlify uses immutable). */
 function assetVersion() {
@@ -134,12 +135,10 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addFilter("coverForSeries", (arts, series) => {
     const marked = (arts || []).filter((a) => a.series === series && a.cover);
-    marked.sort(
-      (a, b) =>
-        (a.sortOrder ?? 999) - (b.sortOrder ?? 999) ||
-        (a.slug || "").localeCompare(b.slug || "")
-    );
-    return marked[0] || null;
+    if (!marked.length) return null;
+    if (marked.length === 1) return marked[0];
+    const slug = pickCoverSlugForArts(series, marked);
+    return marked.find((art) => art.slug === slug) || marked[0];
   });
 
   eleventyConfig.addFilter("findBySlug", (arts, slug) =>
