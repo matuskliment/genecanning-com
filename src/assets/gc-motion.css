@@ -71,6 +71,11 @@ html, body { background: var(--gc-ground); }
 .js img[data-gc-fade] { transition: opacity var(--gc-quick) ease; }
 .js img[data-gc-fade].is-waiting { opacity: 0; }
 .js img[data-gc-fade].is-loaded { opacity: 1; }
+/* On a phone the hide runs after the picture has already painted, so it blinks.
+   Leave it visible. Desktop still fades a picture that is still downloading. */
+@media (max-width: 900px) {
+  .js img[data-gc-fade].is-waiting { opacity: 1; }
+}
 
 /* --------------------------------------------------------------------------
    Homepage hero — heading in the snow, letter card.

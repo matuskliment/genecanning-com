@@ -64,7 +64,10 @@ body {
   overflow-x: clip;
 }
 @media (max-width: 900px) {
-  body { font-size: 18px; }
+  body {
+    font-size: 18px;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 img { max-width: 100%; height: auto; }
@@ -286,6 +289,14 @@ h3 { font-size: 24px; margin: 0 0 0.4em; }
     background: transparent;
   }
   .gc-nav-menu a { padding-left: 16px; }
+  /* A tap leaves :hover stuck. Keep these rows the same dark text as the
+     other menu links instead of filling them green. */
+  .gc-nav-menu a:hover,
+  .gc-nav-menu a:focus-visible {
+    background: transparent;
+    color: var(--gc-spruce);
+    font-weight: 400;
+  }
 }
 
 /* Buttons */

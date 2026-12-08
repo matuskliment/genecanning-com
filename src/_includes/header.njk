@@ -93,7 +93,14 @@
     });
 
     nav.addEventListener('click', (e) => {
-      if (e.target.closest('a')) close({ restoreFocus: false });
+      const a = e.target.closest('a');
+      if (!a) return;
+      const newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0
+        || (a.target && a.target !== '_self');
+      // On a phone, leave the full-screen menu up until the next page replaces
+      // it. Closing first flashes the page underneath.
+      if (MQ.matches && !newTab) return;
+      close({ restoreFocus: false });
     });
 
     document.addEventListener('keydown', (e) => {
