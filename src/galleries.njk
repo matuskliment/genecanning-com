@@ -32,7 +32,7 @@ eleventyComputed:
     {% set introParas = pages[gallery.path] | galleryIntroParas %}
   {% endif %}
   {% if introParas and introParas.length %}
-  <div class="prose gallery-note gc-prose">
+  <div class="prose gc-prose{% if gallery.series != 'prints' %} gallery-note{% else %} page-copy{% endif %}">
     {% for p in introParas %}
       <p>{{ p | linkContactUs | safe }}</p>
     {% endfor %}

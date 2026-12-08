@@ -21,7 +21,9 @@ title: "Videos from the Trail · Gene Canning"
     <a href="/on-the-trail-of-tom-thomson/videos-from-the-trail/" aria-current="page">Videos</a>
   </nav>
   {% if note %}
-  <p class="gallery-note">{{ note }}</p>
+  <div class="prose gc-prose page-copy">
+    <p>{{ note }}</p>
+  </div>
   {% endif %}
 </div>
 
@@ -30,7 +32,7 @@ title: "Videos from the Trail · Gene Canning"
     {% set caption = captions[loop.index0] %}
     <article class="trail-video">
       {% if caption %}
-      <div class="prose gallery-note gc-prose">
+      <div class="prose gc-prose">
         <p>{{ caption }}</p>
       </div>
       {% endif %}
@@ -46,7 +48,7 @@ title: "Videos from the Trail · Gene Canning"
   {% endfor %}
   {% for p in captions %}
     {% if loop.index0 >= pageData.videos.length %}
-    <div class="prose gallery-note gc-prose">
+    <div class="prose gc-prose">
       <p>{{ p }}</p>
     </div>
     {% endif %}
