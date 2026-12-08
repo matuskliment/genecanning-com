@@ -40,24 +40,53 @@
   --gc-lift-shadow: 0 6px 16px rgba(30, 36, 32, .14);
 }
 
+/* The season is also set on html. The transition layer inherits from html,
+   not from body, so a Thomson page's ground colour covers any seam. */
+html:has(body[data-season="spring"]),
 body[data-season="spring"] { --gc-ground: var(--gc-spring); }
+html:has(body[data-season="summer"]),
 body[data-season="summer"] { --gc-ground: var(--gc-summer); }
+html:has(body[data-season="fall"]),
 body[data-season="fall"]   { --gc-ground: var(--gc-fall); }
+html:has(body[data-season="winter"]),
 body[data-season="winter"] { --gc-ground: var(--gc-winter); }
-body { background: var(--gc-ground); }
+html, body { background: var(--gc-ground); }
 
 /* --------------------------------------------------------------------------
    Page transitions — "catalogue page turn"
-   Same-origin navigations cross-fade in 200ms; the header stays still.
+   On a computer, the next page fades in over the one you are leaving.
+   The outgoing page stays opaque, so the fade cannot blink white.
+   The header stays still. Phones navigate instantly.
    Browsers without cross-document view transitions just navigate normally.
    -------------------------------------------------------------------------- */
 @view-transition { navigation: auto; }
+::view-transition { background: var(--gc-ground); }
 .gc-header { view-transition-name: gc-header; }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--gc-quick);
-  animation-timing-function: ease;
+
+/* The new snapshot paints above the old one. Hold the old page solid and
+   fade only the incoming page in. mix-blend-mode stays normal: the default
+   plus-lighter blend would add the two layers and blow out to white. */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: gc-fade var(--gc-hang) var(--gc-settle) both;
+}
+
+::view-transition-group(gc-header) { animation: none; }
+::view-transition-old(gc-header) { display: none; }
+::view-transition-new(gc-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  @view-transition { navigation: none; }
+}
+
+html:active-view-transition { scroll-behavior: auto; }
 
 /* --------------------------------------------------------------------------
    Images fade in from their own colours (image-fade.js)
@@ -508,7 +537,7 @@ html.gc-fs-lock { overflow: hidden; }
 .gc-print-only { display: none; }
 @media print {
   @page { margin: 15mm; }
-  body { background: #fff !important; color: #000; font-size: 12pt; }
+  html, body { background: #fff !important; color: #000; font-size: 12pt; }
   .gc-header nav, .gc-footer, .gc-tools, .gc-enquiry, .gc-ts, .gc-audio, .gc-noprint { display: none !important; }
   .gc-print-only { display: block !important; }
   .gc-mat, figure { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; }
