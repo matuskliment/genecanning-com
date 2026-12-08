@@ -40,8 +40,8 @@
   --gc-lift-shadow: 0 6px 16px rgba(30, 36, 32, .14);
 }
 
-/* The season is also set on html. The transition layer inherits from html,
-   not from body, so a Thomson page's ground colour covers any seam. */
+/* Season colour is set on html as well as body, so the page ground
+   is that colour from the first paint. */
 html:has(body[data-season="spring"]),
 body[data-season="spring"] { --gc-ground: var(--gc-spring); }
 html:has(body[data-season="summer"]),
@@ -53,45 +53,11 @@ body[data-season="winter"] { --gc-ground: var(--gc-winter); }
 html, body { background: var(--gc-ground); }
 
 /* --------------------------------------------------------------------------
-   Page transitions — "catalogue page turn"
-   On a computer, the next page fades in over the one you are leaving.
-   The outgoing page stays opaque, so the fade cannot blink white.
-   The header stays still. Phones navigate instantly.
-   Browsers without cross-document view transitions just navigate normally.
-   -------------------------------------------------------------------------- */
-@view-transition { navigation: auto; }
-::view-transition { background: var(--gc-ground); }
-.gc-header { view-transition-name: gc-header; }
-
-/* The new snapshot paints above the old one. Hold the old page solid and
-   fade only the incoming page in. mix-blend-mode stays normal: the default
-   plus-lighter blend would add the two layers and blow out to white. */
-::view-transition-old(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation: gc-fade var(--gc-hang) var(--gc-settle) both;
-}
-
-::view-transition-group(gc-header) { animation: none; }
-::view-transition-old(gc-header) { display: none; }
-::view-transition-new(gc-header) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-@media (pointer: coarse), (max-width: 900px) {
-  @view-transition { navigation: none; }
-}
-
-html:active-view-transition { scroll-behavior: auto; }
-
-/* --------------------------------------------------------------------------
    Images fade in from their own colours (image-fade.js)
    Wrapper shows a tiny blurred placeholder or average colour until the
-   real image has loaded. Without JS (no .js class) images show normally.
+   real image has loaded. A picture stays visible unless it is still
+   downloading (.is-waiting). Cached pictures are never hidden.
+   Without JS (no .js class) images show normally.
    -------------------------------------------------------------------------- */
 .gc-img {
   display: block;
@@ -102,7 +68,8 @@ html:active-view-transition { scroll-behavior: auto; }
   overflow: hidden;
 }
 .gc-img > img { display: block; width: 100%; height: auto; }
-.js img[data-gc-fade] { opacity: 0; transition: opacity var(--gc-quick) ease; }
+.js img[data-gc-fade] { transition: opacity var(--gc-quick) ease; }
+.js img[data-gc-fade].is-waiting { opacity: 0; }
 .js img[data-gc-fade].is-loaded { opacity: 1; }
 
 /* --------------------------------------------------------------------------
@@ -549,11 +516,10 @@ html.gc-fs-lock { overflow: hidden; }
    Reduced motion — everything instant
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after {
     animation-duration: 1ms !important; animation-delay: 0ms !important;
     transition-duration: 1ms !important; transition-delay: 0ms !important;
   }
-  .js img[data-gc-fade] { opacity: 1; }
+  .js img[data-gc-fade].is-waiting { opacity: 1; }
   .js .gc-route[data-gc-route] { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
