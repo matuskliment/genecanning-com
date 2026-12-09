@@ -12,7 +12,7 @@
   "slug": "leaving-the-pride-12-x-24",
   "mediumKey": "oil",
   "sortOrder": 2,
-  "cover": "yes",
+  "cover": true,
   "oldPath": "/original-paintings/african-wildlife/leaving-the-pride-12-x-24.html",
   "galleryPath": "/original-paintings/african-wildlife/index.html",
   "thumb": "/img-source/canning-moving-on-3.jpeg",

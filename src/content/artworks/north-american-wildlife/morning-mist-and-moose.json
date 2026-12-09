@@ -12,7 +12,7 @@
   "slug": "morning-mist-and-moose",
   "mediumKey": "oil",
   "sortOrder": 5,
-  "cover": "yes",
+  "cover": true,
   "oldPath": "/original-paintings/north-american-wildlife/morning-mist-and-moose.html",
   "galleryPath": "/original-paintings/north-american-wildlife/index.html",
   "thumb": "/img-source/morning-mist-and-moose-2.jpeg",

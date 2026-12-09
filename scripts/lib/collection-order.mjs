@@ -66,8 +66,7 @@ export function readWorks(series, root = ROOT) {
       title: data.title || "",
       file,
       sortOrder: data.sortOrder ?? 999,
-      cover: data.cover === true || data.cover === "yes",
-      coverValue: data.cover,
+      cover: data.cover === true,
       hasCover: Object.prototype.hasOwnProperty.call(data, "cover"),
     });
   }
@@ -134,18 +133,16 @@ export function syncedOrderSlugs(series, root = ROOT) {
   return syncedOrderItems(series, root).map((item) => item.slug);
 }
 
-const COVER_ON = /"cover"\s*:\s*(?:true|"yes")/;
-
 function coverTurnedOn(diff) {
   if (!diff) return false;
-  let added = false;
-  let removed = false;
+  let addedTrue = false;
+  let removedTrue = false;
   for (const line of diff.split("\n")) {
     if (line.startsWith("+++") || line.startsWith("---")) continue;
-    if (line.startsWith("+") && COVER_ON.test(line)) added = true;
-    if (line.startsWith("-") && COVER_ON.test(line)) removed = true;
+    if (line.startsWith("+") && /"cover"\s*:\s*true\b/.test(line)) addedTrue = true;
+    if (line.startsWith("-") && /"cover"\s*:\s*true\b/.test(line)) removedTrue = true;
   }
-  return added && !removed;
+  return addedTrue && !removedTrue;
 }
 
 function diffFor(root, rel, range) {
@@ -229,39 +226,18 @@ function writeOrderFile(series, items, root) {
   return true;
 }
 
-const COVER_VALUE = /(?:"cover"\s*:\s*)(?:true|false|"(?:yes)?")/;
-
 function clearCover(file) {
   const raw = fs.readFileSync(file, "utf8");
   const data = JSON.parse(raw);
   if (!Object.prototype.hasOwnProperty.call(data, "cover")) return false;
-  let next = raw.replace(/\r?\n[ \t]*"cover"\s*:\s*(?:true|false|"(?:yes)?"),?[ \t]*/, "");
+  let next = raw.replace(/\r?\n[ \t]*"cover"\s*:\s*(?:true|false),?[ \t]*/, "");
   next = next.replace(/,(\s*\r?\n\s*})/g, "$1");
-  const parsed = JSON.parse(next);
-  if (Object.prototype.hasOwnProperty.call(parsed, "cover")) {
-    throw new Error(`Could not remove cover in ${file}`);
-  }
+  JSON.parse(next);
   if (!next.endsWith("\n")) next += "\n";
   if (next === raw) {
     throw new Error(`Could not remove cover in ${file}`);
   }
   fs.writeFileSync(file, next);
-  return true;
-}
-
-function setCoverYes(file) {
-  const raw = fs.readFileSync(file, "utf8");
-  const data = JSON.parse(raw);
-  if (data.cover === "yes") return false;
-  if (!COVER_VALUE.test(raw)) {
-    throw new Error(`Could not set cover in ${file}`);
-  }
-  const next = raw.replace(COVER_VALUE, '"cover": "yes"');
-  const parsed = JSON.parse(next);
-  if (parsed.cover !== "yes" || next === raw) {
-    throw new Error(`Could not set cover in ${file}`);
-  }
-  fs.writeFileSync(file, next.endsWith("\n") ? next : `${next}\n`);
   return true;
 }
 
@@ -303,14 +279,7 @@ export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
   const works = readWorks(series, root);
   const winner = pickCoverSlug(series, works, root);
   for (const work of works) {
-    if (work.slug === winner) {
-      if (work.coverValue !== "yes") {
-        if (write) setCoverYes(work.file);
-        changed.push(relPath(root, work.file));
-      }
-      continue;
-    }
-    if (!work.hasCover) continue;
+    if (work.slug === winner || !work.hasCover) continue;
     if (write) clearCover(work.file);
     changed.push(relPath(root, work.file));
   }
