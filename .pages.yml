@@ -117,8 +117,14 @@ _anchors:
   fCover: &f-cover
     name: cover
     label: Cover
-    type: boolean
-    description: Use this painting as the picture on the group card. Checking this replaces the current cover. Refresh the page to see the previous cover turn off.
+    type: select
+    options:
+      values:
+        - value: ""
+          label: ""
+        - value: "yes"
+          label: Yes
+    description: Checking Yes replaces the current cover. Wait a few seconds, then refresh once. The previous Yes will clear.
   fOldPath: &f-old-path
     name: oldPath
     type: string
