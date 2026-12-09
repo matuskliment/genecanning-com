@@ -1,56 +1,56 @@
 {
   "paintings": [
     {
-      "slug": "treetop-leopard-48-x-86-oil",
-      "title": "Treetop Leopard"
+      "title": "Leaving the Pride",
+      "slug": "leaving-the-pride-12-x-24"
     },
     {
-      "slug": "leaving-the-pride-12-x-24",
-      "title": "Leaving the Pride"
+      "title": "Treetop Leopard",
+      "slug": "treetop-leopard-48-x-86-oil"
     },
     {
-      "slug": "great-kudu-18-x-24-oil-on",
-      "title": "Great Kudu"
+      "title": "Great Kudu",
+      "slug": "great-kudu-18-x-24-oil-on"
     },
     {
-      "slug": "rafiki-13-34-x-13-34-oil-on",
-      "title": "Rafiki"
+      "title": "Rafiki",
+      "slug": "rafiki-13-34-x-13-34-oil-on"
     },
     {
-      "slug": "following-mom-16-20-oil-on",
-      "title": "Following Mom"
+      "title": "Following Mom",
+      "slug": "following-mom-16-20-oil-on"
     },
     {
-      "slug": "after-the-rain-serengetti",
-      "title": "After the Rain, Serengetti Giraffe"
+      "title": "After the Rain, Serengetti Giraffe",
+      "slug": "after-the-rain-serengetti"
     },
     {
-      "slug": "mbogo-staredown-24-x-48",
-      "title": "M'Bogo Staredown"
+      "title": "M'Bogo Staredown",
+      "slug": "mbogo-staredown-24-x-48"
     },
     {
-      "slug": "memories-of-zanzibar-10-x",
-      "title": "Memories of Zanzibar"
+      "title": "Memories of Zanzibar",
+      "slug": "memories-of-zanzibar-10-x"
     },
     {
-      "slug": "mid-day-rest-24-x-36-acryli",
-      "title": "Mid Day Rest"
+      "title": "Mid Day Rest",
+      "slug": "mid-day-rest-24-x-36-acryli"
     },
     {
-      "slug": "tanzania-lioness-9-x-12",
-      "title": "Tanzania Lioness"
+      "title": "Tanzania Lioness",
+      "slug": "tanzania-lioness-9-x-12"
     },
     {
-      "slug": "an-eye-on-you-3-12-x-5-oil",
-      "title": "An Eye on You"
+      "title": "An Eye on You",
+      "slug": "an-eye-on-you-3-12-x-5-oil"
     },
     {
-      "slug": "moonlit-leopard-5-x-7-graph",
-      "title": "Moonlit Leopard"
+      "title": "Moonlit Leopard",
+      "slug": "moonlit-leopard-5-x-7-graph"
     },
     {
-      "slug": "mid-air-9-x-12-graphite-on",
-      "title": "Mid Air"
+      "title": "Mid Air",
+      "slug": "mid-air-9-x-12-graphite-on"
     }
   ]
 }
