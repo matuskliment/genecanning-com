@@ -1,43 +1,56 @@
 {
   "paintings": [
     {
-      "slug": "treetop-leopard-48-x-86-oil"
+      "slug": "treetop-leopard-48-x-86-oil",
+      "title": "Treetop Leopard"
     },
     {
-      "slug": "leaving-the-pride-12-x-24"
+      "slug": "leaving-the-pride-12-x-24",
+      "title": "Leaving the Pride"
     },
     {
-      "slug": "great-kudu-18-x-24-oil-on"
+      "slug": "great-kudu-18-x-24-oil-on",
+      "title": "Great Kudu"
     },
     {
-      "slug": "rafiki-13-34-x-13-34-oil-on"
+      "slug": "rafiki-13-34-x-13-34-oil-on",
+      "title": "Rafiki"
     },
     {
-      "slug": "following-mom-16-20-oil-on"
+      "slug": "following-mom-16-20-oil-on",
+      "title": "Following Mom"
     },
     {
-      "slug": "after-the-rain-serengetti"
+      "slug": "after-the-rain-serengetti",
+      "title": "After the Rain, Serengetti Giraffe"
     },
     {
-      "slug": "mbogo-staredown-24-x-48"
+      "slug": "mbogo-staredown-24-x-48",
+      "title": "M'Bogo Staredown"
     },
     {
-      "slug": "memories-of-zanzibar-10-x"
+      "slug": "memories-of-zanzibar-10-x",
+      "title": "Memories of Zanzibar"
     },
     {
-      "slug": "mid-day-rest-24-x-36-acryli"
+      "slug": "mid-day-rest-24-x-36-acryli",
+      "title": "Mid Day Rest"
     },
     {
-      "slug": "tanzania-lioness-9-x-12"
+      "slug": "tanzania-lioness-9-x-12",
+      "title": "Tanzania Lioness"
     },
     {
-      "slug": "an-eye-on-you-3-12-x-5-oil"
+      "slug": "an-eye-on-you-3-12-x-5-oil",
+      "title": "An Eye on You"
     },
     {
-      "slug": "moonlit-leopard-5-x-7-graph"
+      "slug": "moonlit-leopard-5-x-7-graph",
+      "title": "Moonlit Leopard"
     },
     {
-      "slug": "mid-air-9-x-12-graphite-on"
+      "slug": "mid-air-9-x-12-graphite-on",
+      "title": "Mid Air"
     }
   ]
 }

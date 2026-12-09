@@ -63,6 +63,7 @@ export function readWorks(series, root = ROOT) {
     const data = readJson(file);
     works.push({
       slug: data.slug || name.replace(/\.json$/i, ""),
+      title: data.title || "",
       file,
       sortOrder: data.sortOrder ?? 999,
       cover: data.cover === true,
@@ -71,19 +72,25 @@ export function readWorks(series, root = ROOT) {
   return works;
 }
 
-export function readOrderSlugs(series, root = ROOT) {
+export function readOrderItems(series, root = ROOT) {
   const file = orderPath(series, root);
   if (!fs.existsSync(file)) return null;
   const data = readJson(file);
-  const slugs = [];
+  const items = [];
   const seen = new Set();
   for (const item of data.paintings || []) {
     const slug = item && item.slug;
     if (!slug || seen.has(slug)) continue;
     seen.add(slug);
-    slugs.push(slug);
+    items.push({ slug, title: (item && item.title) || "" });
   }
-  return slugs;
+  return items;
+}
+
+export function readOrderSlugs(series, root = ROOT) {
+  const items = readOrderItems(series, root);
+  if (!items) return null;
+  return items.map((item) => item.slug);
 }
 
 export function orderIndexBySeries(root = ROOT) {
@@ -104,20 +111,25 @@ function bySortThenSlug(a, b) {
   return (a.sortOrder ?? 999) - (b.sortOrder ?? 999) || a.slug.localeCompare(b.slug);
 }
 
-export function syncedOrderSlugs(series, root = ROOT) {
+export function syncedOrderItems(series, root = ROOT) {
   const works = readWorks(series, root);
   const known = new Map(works.map((work) => [work.slug, work]));
   const current = readOrderSlugs(series, root) || [];
-  const slugs = [];
+  const items = [];
   const seen = new Set();
   for (const slug of current) {
-    if (!known.has(slug) || seen.has(slug)) continue;
+    const work = known.get(slug);
+    if (!work || seen.has(slug)) continue;
     seen.add(slug);
-    slugs.push(slug);
+    items.push({ slug: work.slug, title: work.title || "" });
   }
   const missing = works.filter((work) => !seen.has(work.slug)).sort(bySortThenSlug);
-  for (const work of missing) slugs.push(work.slug);
-  return slugs;
+  for (const work of missing) items.push({ slug: work.slug, title: work.title || "" });
+  return items;
+}
+
+export function syncedOrderSlugs(series, root = ROOT) {
+  return syncedOrderItems(series, root).map((item) => item.slug);
 }
 
 function coverTurnedOn(diff) {
@@ -203,9 +215,9 @@ export function pickCoverSlugForArts(series, arts, root = ROOT) {
   return pickCoverSlug(series, works.filter((work) => work.file), root);
 }
 
-function writeOrderFile(series, slugs, root) {
+function writeOrderFile(series, items, root) {
   const file = orderPath(series, root);
-  const next = `${JSON.stringify({ paintings: slugs.map((slug) => ({ slug })) }, null, 2)}\n`;
+  const next = `${JSON.stringify({ paintings: items }, null, 2)}\n`;
   const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
   if (current === next) return false;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -246,14 +258,16 @@ function writeCoverSlug(series, slug, root) {
 
 export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
   const changed = [];
-  const slugs = syncedOrderSlugs(series, root);
-  const current = readOrderSlugs(series, root);
+  const items = syncedOrderItems(series, root);
+  const current = readOrderItems(series, root);
   const orderSame =
     current &&
-    current.length === slugs.length &&
-    current.every((slug, i) => slug === slugs[i]);
+    current.length === items.length &&
+    current.every(
+      (item, i) => item.slug === items[i].slug && item.title === items[i].title
+    );
   if (!orderSame) {
-    if (write) writeOrderFile(series, slugs, root);
+    if (write) writeOrderFile(series, items, root);
     changed.push(relPath(root, orderPath(series, root)));
   }
 

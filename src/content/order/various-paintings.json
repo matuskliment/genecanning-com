@@ -1,100 +1,132 @@
 {
   "paintings": [
     {
-      "slug": "evening-walk-in-the-woods"
+      "slug": "evening-walk-in-the-woods",
+      "title": "Evening Walk in the Woods"
     },
     {
-      "slug": "fall-in-algonquin-16-x-20"
+      "slug": "fall-in-algonquin-16-x-20",
+      "title": "Fall in Algonquin"
     },
     {
-      "slug": "restful-evening-8-x-10-oil"
+      "slug": "restful-evening-8-x-10-oil",
+      "title": "Restful Evening"
     },
     {
-      "slug": "clyde-pair-12-x-16-oil-on"
+      "slug": "clyde-pair-12-x-16-oil-on",
+      "title": "Clyde Pair"
     },
     {
-      "slug": "the-heart-of-new-orleans-9"
+      "slug": "the-heart-of-new-orleans-9",
+      "title": "The Heart of New Orleans"
     },
     {
-      "slug": "morning-fog-12-x-16-oil-on"
+      "slug": "morning-fog-12-x-16-oil-on",
+      "title": "Morning Fog"
     },
     {
-      "slug": "slow-moving-water-7-x-16"
+      "slug": "slow-moving-water-7-x-16",
+      "title": "Slow Moving Water"
     },
     {
-      "slug": "the-green-light-of-evening"
+      "slug": "the-green-light-of-evening",
+      "title": "The Green Light of Evening"
     },
     {
-      "slug": "the-blue-light-of-evening-8"
+      "slug": "the-blue-light-of-evening-8",
+      "title": "The Blue Light of Evening"
     },
     {
-      "slug": "the-power-of-a-setting-sun"
+      "slug": "the-power-of-a-setting-sun",
+      "title": "The Power of a Setting Sun Final"
     },
     {
-      "slug": "algonquin-gold-oil-on-mason"
+      "slug": "algonquin-gold-oil-on-mason",
+      "title": "Algonquin Gold"
     },
     {
-      "slug": "moonlit-rock-5-x-9-oil-on"
+      "slug": "moonlit-rock-5-x-9-oil-on",
+      "title": "Moonlit Rock"
     },
     {
-      "slug": "lake-tanamakoon-11-x-14"
+      "slug": "lake-tanamakoon-11-x-14",
+      "title": "Lake Tanamakoon"
     },
     {
-      "slug": "white-rock-tanamakoon-5-x-7"
+      "slug": "white-rock-tanamakoon-5-x-7",
+      "title": "White Rock, Tanamakoon"
     },
     {
-      "slug": "lake-tanamakoon-channel-5"
+      "slug": "lake-tanamakoon-channel-5",
+      "title": "Lake Tanamakoon Channel"
     },
     {
-      "slug": "purple-light-8-x-10-oil-on"
+      "slug": "purple-light-8-x-10-oil-on",
+      "title": "Purple Light"
     },
     {
-      "slug": "orange-light-6-x-8-oil-on"
+      "slug": "orange-light-6-x-8-oil-on",
+      "title": "Orange Light"
     },
     {
-      "slug": "morning-ride-18-x-24-oil-on"
+      "slug": "morning-ride-18-x-24-oil-on",
+      "title": "Morning Ride"
     },
     {
-      "slug": "night-light-8-x-16-oil-on"
+      "slug": "night-light-8-x-16-oil-on",
+      "title": "Night Light"
     },
     {
-      "slug": "turtle-rock-12-x-48-oil-on"
+      "slug": "turtle-rock-12-x-48-oil-on",
+      "title": "Turtle Rock"
     },
     {
-      "slug": "snubbed-12-x-24-oil-on"
+      "slug": "snubbed-12-x-24-oil-on",
+      "title": "Snubbed"
     },
     {
-      "slug": "bright-light-ragged-lake-8"
+      "slug": "bright-light-ragged-lake-8",
+      "title": "Bright Light, Ragged Lake"
     },
     {
-      "slug": "mist-9-x-12-oil-on-canvas"
+      "slug": "mist-9-x-12-oil-on-canvas",
+      "title": "Mist"
     },
     {
-      "slug": "peace-in-algonquin-10x-20"
+      "slug": "peace-in-algonquin-10x-20",
+      "title": "Peace in Algonquin"
     },
     {
-      "slug": "isolation-10-x-48-oil-on"
+      "slug": "isolation-10-x-48-oil-on",
+      "title": "Isolation"
     },
     {
-      "slug": "last-rays-of-light-9-x-12"
+      "slug": "last-rays-of-light-9-x-12",
+      "title": "Last Rays of Light"
     },
     {
-      "slug": "little-falls-8-x-10-oil-on"
+      "slug": "little-falls-8-x-10-oil-on",
+      "title": "Little Falls"
     },
     {
-      "slug": "moon-light-over-a-pine-5x-7"
+      "slug": "moon-light-over-a-pine-5x-7",
+      "title": "Moon Light over a Pine"
     },
     {
-      "slug": "moonglow-8-x-10-private"
+      "slug": "moonglow-8-x-10-private",
+      "title": "Moonglow"
     },
     {
-      "slug": "moving-water-in-afternoon"
+      "slug": "moving-water-in-afternoon",
+      "title": "Moving Water in Afternoon Light"
     },
     {
-      "slug": "solo-canoe-8-x-10-oil-on"
+      "slug": "solo-canoe-8-x-10-oil-on",
+      "title": "Solo Canoe"
     },
     {
-      "slug": "red-light-sunset-5-x-7-oil"
+      "slug": "red-light-sunset-5-x-7-oil",
+      "title": "Red Light Sunset"
     }
   ]
 }

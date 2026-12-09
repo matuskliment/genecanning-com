@@ -1,55 +1,72 @@
 {
   "paintings": [
     {
-      "slug": "barren-canyon-petawawa"
+      "slug": "barren-canyon-petawawa",
+      "title": "Barren Canyon Petawawa Gorges"
     },
     {
-      "slug": "barrren-canyon-stormy-day"
+      "slug": "barrren-canyon-stormy-day",
+      "title": "Barrren Canyon Stormy Day"
     },
     {
-      "slug": "brigham-falls-on-canvas"
+      "slug": "brigham-falls-on-canvas",
+      "title": "Brigham Falls"
     },
     {
-      "slug": "potter-creek-on-wood-panel"
+      "slug": "potter-creek-on-wood-panel",
+      "title": "Potter Creek"
     },
     {
-      "slug": "tamaracks-in-fall-on-wood"
+      "slug": "tamaracks-in-fall-on-wood",
+      "title": "Tamaracks in Fall"
     },
     {
-      "slug": "maple-on-fire-oil-on-wood"
+      "slug": "maple-on-fire-oil-on-wood",
+      "title": "Maple on Fire"
     },
     {
-      "slug": "island-pine-windy-day-oil"
+      "slug": "island-pine-windy-day-oil",
+      "title": "Island Pine, Windy Day"
     },
     {
-      "slug": "red-marsh-grasses-oil-on"
+      "slug": "red-marsh-grasses-oil-on",
+      "title": "Red Marsh Grasses"
     },
     {
-      "slug": "strong-light-on-the-marsh"
+      "slug": "strong-light-on-the-marsh",
+      "title": "Strong Light on the Marsh"
     },
     {
-      "slug": "double-rainbow-over-joe"
+      "slug": "double-rainbow-over-joe",
+      "title": "Double Rainbow Over Joe Lake"
     },
     {
-      "slug": "maple-leaves-oil-on-board"
+      "slug": "maple-leaves-oil-on-board",
+      "title": "Maple Leaves"
     },
     {
-      "slug": "tamarack-shoreline-oil-on"
+      "slug": "tamarack-shoreline-oil-on",
+      "title": "Tamarack Shoreline"
     },
     {
-      "slug": "intense-red-oil-on-canvas"
+      "slug": "intense-red-oil-on-canvas",
+      "title": "Intense Red"
     },
     {
-      "slug": "leaf-covered-rock-oil-on"
+      "slug": "leaf-covered-rock-oil-on",
+      "title": "Leaf Covered Rock"
     },
     {
-      "slug": "little-red-maple-oil-on"
+      "slug": "little-red-maple-oil-on",
+      "title": "Little Red Maple"
     },
     {
-      "slug": "reflections-on-a-pond-oil"
+      "slug": "reflections-on-a-pond-oil",
+      "title": "Reflections on a Pond"
     },
     {
-      "slug": "tt-ranger-cabin-grand-lake"
+      "slug": "tt-ranger-cabin-grand-lake",
+      "title": "TT Ranger Cabin Grand Lake Sunset"
     }
   ]
 }

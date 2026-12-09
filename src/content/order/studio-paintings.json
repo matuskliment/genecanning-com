@@ -1,34 +1,44 @@
 {
   "paintings": [
     {
-      "slug": "algonquin-sunset-32-x40-oil"
+      "slug": "algonquin-sunset-32-x40-oil",
+      "title": "Algonquin Sunset"
     },
     {
-      "slug": "alqonquin-alligator-28-x-40"
+      "slug": "alqonquin-alligator-28-x-40",
+      "title": "Alqonquin Alligator"
     },
     {
-      "slug": "barren-canyon-stormy-day-32"
+      "slug": "barren-canyon-stormy-day-32",
+      "title": "Barren Canyon Stormy Day"
     },
     {
-      "slug": "barren-canyon-petawawa"
+      "slug": "barren-canyon-petawawa",
+      "title": "Barren Canyon, Petawawa Gorges"
     },
     {
-      "slug": "brigham-falls-36-x-48-oil"
+      "slug": "brigham-falls-36-x-48-oil",
+      "title": "Brigham Falls"
     },
     {
-      "slug": "canoe-lake-48-x-48-oil-on"
+      "slug": "canoe-lake-48-x-48-oil-on",
+      "title": "Canoe Lake"
     },
     {
-      "slug": "double-rainbow-over-joe"
+      "slug": "double-rainbow-over-joe",
+      "title": "Double Rainbow over Joe Lake"
     },
     {
-      "slug": "mowat-cemetery-and-the"
+      "slug": "mowat-cemetery-and-the",
+      "title": "Mowat Cemetery and the Keeper of Secrets . On permanent loan Ontario Parks and The Friends of Algonquin Park"
     },
     {
-      "slug": "my-campsite-big-trout-lake"
+      "slug": "my-campsite-big-trout-lake",
+      "title": "My Campsite Big Trout Lake"
     },
     {
-      "slug": "spring-creek-48-x-48-oil-on"
+      "slug": "spring-creek-48-x-48-oil-on",
+      "title": "Spring Creek"
     }
   ]
 }

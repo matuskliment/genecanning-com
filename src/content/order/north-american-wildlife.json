@@ -1,79 +1,104 @@
 {
   "paintings": [
     {
-      "slug": "flirting-18-x-24-oil-on"
+      "slug": "flirting-18-x-24-oil-on",
+      "title": "Flirting"
     },
     {
-      "slug": "resting-after-a-fresh-snow"
+      "slug": "resting-after-a-fresh-snow",
+      "title": "Resting After a Fresh Snow Final"
     },
     {
-      "slug": "study-for-resting-after-a"
+      "slug": "study-for-resting-after-a",
+      "title": "Study for Resting After a Fresh Snow"
     },
     {
-      "slug": "the-dance-8-x-10-oil-on"
+      "slug": "the-dance-8-x-10-oil-on",
+      "title": "The Dance"
     },
     {
-      "slug": "morning-mist-and-moose"
+      "slug": "morning-mist-and-moose",
+      "title": "Morning Mist and Moose Family"
     },
     {
-      "slug": "study-for-morning-mist-and"
+      "slug": "study-for-morning-mist-and",
+      "title": "Study for Morning Mist and Moose Family"
     },
     {
-      "slug": "following-the-trail-12-x-24"
+      "slug": "following-the-trail-12-x-24",
+      "title": "Following the Trail"
     },
     {
-      "slug": "lone-wolf-16-x-40-oil-on"
+      "slug": "lone-wolf-16-x-40-oil-on",
+      "title": "Lone Wolf"
     },
     {
-      "slug": "bartlett-fox-18-x-24-oil-on"
+      "slug": "bartlett-fox-18-x-24-oil-on",
+      "title": "Bartlett Fox"
     },
     {
-      "slug": "young-bull-9-x-12-oil-on"
+      "slug": "young-bull-9-x-12-oil-on",
+      "title": "Taking Time for a Snack"
     },
     {
-      "slug": "pride-14-x-30-oil-on-masoni"
+      "slug": "pride-14-x-30-oil-on-masoni",
+      "title": "Pride"
     },
     {
-      "slug": "operation-migration-to-save"
+      "slug": "operation-migration-to-save",
+      "title": "Operation Migration to Save a Species"
     },
     {
-      "slug": "early-morning-flight-9-x-12"
+      "slug": "early-morning-flight-9-x-12",
+      "title": "Early Morning Flight"
     },
     {
-      "slug": "running-in-snow-12-x-20-oil"
+      "slug": "running-in-snow-12-x-20-oil",
+      "title": "Running in Snow"
     },
     {
-      "slug": "algonquin-chickadee-5-x7"
+      "slug": "algonquin-chickadee-5-x7",
+      "title": "Algonquin Chickadee"
     },
     {
-      "slug": "on-the-hunt-8-x-10-oil-on"
+      "slug": "on-the-hunt-8-x-10-oil-on",
+      "title": "On the Hunt"
     },
     {
-      "slug": "algonquin-canada-goose-6-x"
+      "slug": "algonquin-canada-goose-6-x",
+      "title": "Algonquin Canada Goose"
     },
     {
-      "slug": "walk-by-the-beaver-dam-8-x"
+      "slug": "walk-by-the-beaver-dam-8-x",
+      "title": "Walk By the Beaver Dam"
     },
     {
-      "slug": "someting-caught-his-eye-5-x"
+      "slug": "someting-caught-his-eye-5-x",
+      "title": "Someting Caught His Eye"
     },
     {
-      "slug": "the-take-off-buffleheads-11"
+      "slug": "the-take-off-buffleheads-11",
+      "title": "The Take Off, Buffleheads"
     },
     {
-      "slug": "from-above-8-x-10-oil-on"
+      "slug": "from-above-8-x-10-oil-on",
+      "title": "From Above"
     },
     {
-      "slug": "study-for-something-caught"
+      "slug": "study-for-something-caught",
+      "title": "Study for Something Caught his Eye"
     },
     {
-      "slug": "snowy-owl-study-5-x-7-oil"
+      "slug": "snowy-owl-study-5-x-7-oil",
+      "title": "Snowy Owl Study"
     },
     {
-      "slug": "passenger-pigeon-11-x-14"
+      "slug": "passenger-pigeon-11-x-14",
+      "title": "Passenger Pigeon"
     },
     {
-      "slug": "stopped-to-look-18-x-24-oil"
+      "slug": "stopped-to-look-18-x-24-oil",
+      "title": "Stopped to Look"
     }
   ]
 }

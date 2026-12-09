@@ -1,49 +1,64 @@
 {
   "paintings": [
     {
-      "slug": "washday-edition-of-500-19"
+      "slug": "washday-edition-of-500-19",
+      "title": "Washday"
     },
     {
-      "slug": "last-look-edition-of-199-15"
+      "slug": "last-look-edition-of-199-15",
+      "title": "Last Look"
     },
     {
-      "slug": "the-chessie-james-gang"
+      "slug": "the-chessie-james-gang",
+      "title": "The Chessie James Gang"
     },
     {
-      "slug": "mittschief-edition-of-199"
+      "slug": "mittschief-edition-of-199",
+      "title": "Mittschief"
     },
     {
-      "slug": "first-taste-of-spring-editi"
+      "slug": "first-taste-of-spring-editi",
+      "title": "First Taste of Spring"
     },
     {
-      "slug": "have-nose-will-travel-ediit"
+      "slug": "have-nose-will-travel-ediit",
+      "title": "Have Nose Will Travel. Ediiton of 750"
     },
     {
-      "slug": "no-load-too-big-edition-of"
+      "slug": "no-load-too-big-edition-of",
+      "title": "No Load Too Big"
     },
     {
-      "slug": "along-the-fence-line-open"
+      "slug": "along-the-fence-line-open",
+      "title": "Along the Fence Line"
     },
     {
-      "slug": "barred-owl-study-open-editi"
+      "slug": "barred-owl-study-open-editi",
+      "title": "Barred Owl Study"
     },
     {
-      "slug": "young-blood-edition-of-99"
+      "slug": "young-blood-edition-of-99",
+      "title": "Young Blood"
     },
     {
-      "slug": "my-twiga-edition-of-39-36-x"
+      "slug": "my-twiga-edition-of-39-36-x",
+      "title": "My Twiga"
     },
     {
-      "slug": "anticipation-open-edition-7"
+      "slug": "anticipation-open-edition-7",
+      "title": "Anticipation"
     },
     {
-      "slug": "through-the-window-edition"
+      "slug": "through-the-window-edition",
+      "title": "Through the Window"
     },
     {
-      "slug": "orchard-chickadee-edition"
+      "slug": "orchard-chickadee-edition",
+      "title": "Orchard Chickadee"
     },
     {
-      "slug": "off-balance-ediiton-of-470"
+      "slug": "off-balance-ediiton-of-470",
+      "title": "Off Balance. Ediiton of 470"
     }
   ]
 }

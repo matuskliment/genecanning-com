@@ -1,64 +1,84 @@
 {
   "paintings": [
     {
-      "slug": "canoe-lake-early-spring-1st"
+      "slug": "canoe-lake-early-spring-1st",
+      "title": "Canoe Lake Early Spring 1st Painting"
     },
     {
-      "slug": "mowat-cemetery-on-canvas"
+      "slug": "mowat-cemetery-on-canvas",
+      "title": "Mowat Cemetery"
     },
     {
-      "slug": "purple-cloud-on-canvas"
+      "slug": "purple-cloud-on-canvas",
+      "title": "Purple Cloud"
     },
     {
-      "slug": "shoreline-joe-lake-on-canva"
+      "slug": "shoreline-joe-lake-on-canva",
+      "title": "Shoreline Joe Lake"
     },
     {
-      "slug": "dancing-cloud-oil-on-canvas"
+      "slug": "dancing-cloud-oil-on-canvas",
+      "title": "Dancing Cloud"
     },
     {
-      "slug": "distant-rain-oil-on-linen"
+      "slug": "distant-rain-oil-on-linen",
+      "title": "Distant Rain"
     },
     {
-      "slug": "mixed-weather-day-oil-on"
+      "slug": "mixed-weather-day-oil-on",
+      "title": "Mixed Weather Day"
     },
     {
-      "slug": "shoreline-canoe-oil-on"
+      "slug": "shoreline-canoe-oil-on",
+      "title": "Shoreline Canoe"
     },
     {
-      "slug": "star-lit-night-oil-on-canva"
+      "slug": "star-lit-night-oil-on-canva",
+      "title": "Star Lit Night"
     },
     {
-      "slug": "tea-lake-dam-oil-on-canvas"
+      "slug": "tea-lake-dam-oil-on-canvas",
+      "title": "Tea Lake Dam"
     },
     {
-      "slug": "my-chestnut-oil-on-canvas"
+      "slug": "my-chestnut-oil-on-canvas",
+      "title": "My Chestnut"
     },
     {
-      "slug": "canoe-lake-spring-oil-on"
+      "slug": "canoe-lake-spring-oil-on",
+      "title": "Canoe Lake Spring"
     },
     {
-      "slug": "close-to-the-narrows-oil-on"
+      "slug": "close-to-the-narrows-oil-on",
+      "title": "Close to the Narrows"
     },
     {
-      "slug": "from-molly-island-oil-on"
+      "slug": "from-molly-island-oil-on",
+      "title": "From Molly Island"
     },
     {
-      "slug": "from-the-days-of-logging"
+      "slug": "from-the-days-of-logging",
+      "title": "From the Days of Logging"
     },
     {
-      "slug": "windy-day-oil-on-canvas"
+      "slug": "windy-day-oil-on-canvas",
+      "title": "Windy Day"
     },
     {
-      "slug": "hole-of-blue-oil-on-board"
+      "slug": "hole-of-blue-oil-on-board",
+      "title": "Hole of Blue"
     },
     {
-      "slug": "islands-canoe-lake-oil-on"
+      "slug": "islands-canoe-lake-oil-on",
+      "title": "Islands Canoe Lake"
     },
     {
-      "slug": "islands-stormy-day-oil-on"
+      "slug": "islands-stormy-day-oil-on",
+      "title": "Islands Stormy Day"
     },
     {
-      "slug": "rainy-day-my-tent-oil-on"
+      "slug": "rainy-day-my-tent-oil-on",
+      "title": "Rainy Day My Tent"
     }
   ]
 }

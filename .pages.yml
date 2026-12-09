@@ -248,17 +248,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: african_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the African Wildlife list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: north_american_wildlife
             label: North American Wildlife
@@ -309,17 +309,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: north_american_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the North American Wildlife list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: various_paintings
             label: Various Paintings
@@ -370,17 +370,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: various_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Various Paintings list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
       - name: thomson_paintings
         label: Tom Thomson paintings
@@ -436,17 +436,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: spring_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Spring list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: summer_paintings
             label: Summer
@@ -497,17 +497,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: summer_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Summer list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: fall_paintings
             label: Fall
@@ -558,17 +558,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: fall_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Fall list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: winter_paintings
             label: Winter
@@ -619,17 +619,17 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: winter_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Winter list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
           - name: studio_paintings
             label: Studio paintings
@@ -680,81 +680,86 @@ content:
                 label: Paintings
                 type: object
                 list:
-                  collapsible: false
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
                 fields:
-                  - name: slug
+                  - name: title
                     label: Painting
-                    type: reference
-                    readonly: true
-                    options:
-                      collection: studio_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                    type: string
+                    description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Studio paintings list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
-      - name: prints_list
+      - name: prints_updates
         label: Prints
-        type: collection
-        path: src/content/artworks/prints
-        format: json
-        filename: "{primary}.json"
-        subfolders: false
-        description: Prints on the Prints page.
-        view:
-          primary: title
-          fields: [title, status, price]
-        create:
-          label: Add a print
-        fields:
-          - *f-image
-          - *f-title
-          - *f-status
-          - *f-price
-          - *f-medium
-          - *f-height
-          - *f-width
-          - *f-edition
-          - name: series
-            type: string
-            hidden: true
-            default: prints
-          - name: kind
-            type: string
-            hidden: true
-            default: print
-          - *f-slug
-          - *f-medium-key
-          - *f-sort-order
-          - *f-old-path
-          - *f-gallery-path
-          - *f-thumb
-          - *f-caption
-          - *f-parse-ok
-
-      - name: prints_order
-        label: Order · Prints
-        type: file
-        path: src/content/order/prints.json
-        format: json
-        description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a print from the website, delete it in the Prints list.
-        operations:
-          delete: false
-        fields:
-          - name: paintings
+        type: group
+        icon: Image01
+        items:
+          - name: prints_list
             label: Prints
-            type: object
-            list:
-              collapsible: false
+            type: collection
+            path: src/content/artworks/prints
+            format: json
+            filename: "{primary}.json"
+            subfolders: false
+            description: Prints on the Prints page.
+            view:
+              primary: title
+              fields: [title, status, price]
+            create:
+              label: Add a print
             fields:
-              - name: slug
-                label: Print
-                type: reference
-                readonly: true
-                options:
-                  collection: prints_list
-                  value: "{fields.slug}"
-                  label: "{fields.title}"
-                  search: title
+              - *f-image
+              - *f-title
+              - *f-status
+              - *f-price
+              - *f-medium
+              - *f-height
+              - *f-width
+              - *f-edition
+              - name: series
+                type: string
+                hidden: true
+                default: prints
+              - name: kind
+                type: string
+                hidden: true
+                default: print
+              - *f-slug
+              - *f-medium-key
+              - *f-sort-order
+              - *f-old-path
+              - *f-gallery-path
+              - *f-thumb
+              - *f-caption
+              - *f-parse-ok
+
+          - name: prints_order
+            label: Order
+            type: file
+            path: src/content/order/prints.json
+            format: json
+            description: Drag into the order they should appear on the page. The top one appears first. This page only sets the order. To remove a print from the website, delete it in the Prints list.
+            operations:
+              delete: false
+            fields:
+              - name: paintings
+                label: Prints
+                type: object
+                list:
+                  collapsible:
+                    collapsed: false
+                    summary: "{index}"
+                fields:
+                  - name: title
+                    label: Print
+                    type: string
+                    description: Removing this row does not delete the print. It comes back at the end after you refresh. To remove it from the website, delete it in the Prints list.
+                  - name: slug
+                    type: string
+                    hidden: true
 
       - name: blog
         label: Blog

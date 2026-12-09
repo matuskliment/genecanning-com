@@ -1,118 +1,156 @@
 {
   "paintings": [
     {
-      "slug": "after-the-rain-on-wood"
+      "slug": "after-the-rain-on-wood",
+      "title": "After the Rain"
     },
     {
-      "slug": "algonquin-aligator-on-wood"
+      "slug": "algonquin-aligator-on-wood",
+      "title": "Algonquin Aligator"
     },
     {
-      "slug": "greens-of-midday-on-masonit"
+      "slug": "greens-of-midday-on-masonit",
+      "title": "Greens of Midday Board"
     },
     {
-      "slug": "midsummer-day-on-wood-panel"
+      "slug": "midsummer-day-on-wood-panel",
+      "title": "Midsummer Day"
     },
     {
-      "slug": "summer-creek-on-wood-panel-"
+      "slug": "summer-creek-on-wood-panel-",
+      "title": "Summer Creek"
     },
     {
-      "slug": "sunset-grand-lake-on-wood"
+      "slug": "sunset-grand-lake-on-wood",
+      "title": "Sunset Grand Lake"
     },
     {
-      "slug": "sunset-lake-cauchon-on-wood"
+      "slug": "sunset-lake-cauchon-on-wood",
+      "title": "Sunset Lake Cauchon"
     },
     {
-      "slug": "yellow-light-on-wood-panel"
+      "slug": "yellow-light-on-wood-panel",
+      "title": "Yellow Light"
     },
     {
-      "slug": "beaver-dam-oil-on-wood"
+      "slug": "beaver-dam-oil-on-wood",
+      "title": "Beaver Dam"
     },
     {
-      "slug": "blue-on-the-trail-to-mowat"
+      "slug": "blue-on-the-trail-to-mowat",
+      "title": "Blue on the Trail to Mowat"
     },
     {
-      "slug": "my-campsite-big-trout-lake"
+      "slug": "my-campsite-big-trout-lake",
+      "title": "My Campsite Big Trout Lake"
     },
     {
-      "slug": "natural-bouquet-oil-on-wood"
+      "slug": "natural-bouquet-oil-on-wood",
+      "title": "Natural Bouquet"
     },
     {
-      "slug": "pickeral-weed-oil-on-linen"
+      "slug": "pickeral-weed-oil-on-linen",
+      "title": "Pickeral Weed"
     },
     {
-      "slug": "pine-and-rock-big-trout"
+      "slug": "pine-and-rock-big-trout",
+      "title": "Pine and Rock Big Trout Lake"
     },
     {
-      "slug": "tt-pine-and-rock-oil-on"
+      "slug": "tt-pine-and-rock-oil-on",
+      "title": "TT Pine and Rock"
     },
     {
-      "slug": "twilight-oil-on-canvas-sold"
+      "slug": "twilight-oil-on-canvas-sold",
+      "title": "Twilight"
     },
     {
-      "slug": "anchored-aligator-oil-on"
+      "slug": "anchored-aligator-oil-on",
+      "title": "Anchored Aligator"
     },
     {
-      "slug": "pine-stump-oil-on-canvas"
+      "slug": "pine-stump-oil-on-canvas",
+      "title": "Pine Stump"
     },
     {
-      "slug": "pink-clouds-oil-on-canvas"
+      "slug": "pink-clouds-oil-on-canvas",
+      "title": "Pink Clouds"
     },
     {
-      "slug": "pink-sky-over-lake-oil-on"
+      "slug": "pink-sky-over-lake-oil-on",
+      "title": "Pink Sky Over Lake"
     },
     {
-      "slug": "summer-on-the-lake-oil-on"
+      "slug": "summer-on-the-lake-oil-on",
+      "title": "Summer on the Lake"
     },
     {
-      "slug": "the-colour-of-rock-oil-on"
+      "slug": "the-colour-of-rock-oil-on",
+      "title": "The Colour of Rock"
     },
     {
-      "slug": "twin-falls-oil-on-canvas"
+      "slug": "twin-falls-oil-on-canvas",
+      "title": "Twin Falls"
     },
     {
-      "slug": "the-soft-light-of-sunset"
+      "slug": "the-soft-light-of-sunset",
+      "title": "The Soft Light of Sunset"
     },
     {
-      "slug": "two-pine-and-a-rock-oil-on"
+      "slug": "two-pine-and-a-rock-oil-on",
+      "title": "Two Pine and a Rock"
     },
     {
-      "slug": "crocodile-rock-oil-on-panel"
+      "slug": "crocodile-rock-oil-on-panel",
+      "title": "Crocodile Rock"
     },
     {
-      "slug": "dead-tree-in-shadow-oil-on"
+      "slug": "dead-tree-in-shadow-oil-on",
+      "title": "Dead Tree in Shadow"
     },
     {
-      "slug": "fire-red-sunset-lake-caucho"
+      "slug": "fire-red-sunset-lake-caucho",
+      "title": "Fire Red Sunset Lake Cauchon"
     },
     {
-      "slug": "bridge-to-tanamakoon-oil-on"
+      "slug": "bridge-to-tanamakoon-oil-on",
+      "title": "Bridge to Tanamakoon"
     },
     {
-      "slug": "intense-sun-oil-on-canvas"
+      "slug": "intense-sun-oil-on-canvas",
+      "title": "Intense Sun"
     },
     {
-      "slug": "misty-morning-joe-lake-oil"
+      "slug": "misty-morning-joe-lake-oil",
+      "title": "Misty Morning Joe Lake"
     },
     {
-      "slug": "over-hanging-branches-oil"
+      "slug": "over-hanging-branches-oil",
+      "title": "Over Hanging Branches"
     },
     {
-      "slug": "red-berries-oil-on-canvas"
+      "slug": "red-berries-oil-on-canvas",
+      "title": "Red Berries"
     },
     {
-      "slug": "rock-point-oil-on-panel"
+      "slug": "rock-point-oil-on-panel",
+      "title": "Rock Point"
     },
     {
-      "slug": "round-hill-oil-on-board"
+      "slug": "round-hill-oil-on-board",
+      "title": "Round Hill"
     },
     {
-      "slug": "shoreline-ragged-lake-oil"
+      "slug": "shoreline-ragged-lake-oil",
+      "title": "Shoreline Ragged Lake"
     },
     {
-      "slug": "small-bay-algonquin-oil-on"
+      "slug": "small-bay-algonquin-oil-on",
+      "title": "Small Bay Algonquin"
     },
     {
-      "slug": "soft-light-joe-lake-oil-on"
+      "slug": "soft-light-joe-lake-oil-on",
+      "title": "Soft Light Joe Lake"
     }
   ]
 }

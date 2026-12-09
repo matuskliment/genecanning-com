@@ -1,67 +1,88 @@
 {
   "paintings": [
     {
-      "slug": "forest-spotlight-on-masonit"
+      "slug": "forest-spotlight-on-masonit",
+      "title": "Forest Spotlight Board"
     },
     {
-      "slug": "winter-road-on-wood-panel"
+      "slug": "winter-road-on-wood-panel",
+      "title": "Winter Road"
     },
     {
-      "slug": "winter-rock-on-wood-panel"
+      "slug": "winter-rock-on-wood-panel",
+      "title": "Winter Rock"
     },
     {
-      "slug": "frozen-lake-oil-on-canvas"
+      "slug": "frozen-lake-oil-on-canvas",
+      "title": "Frozen Lake"
     },
     {
-      "slug": "spring-creek-oil-on-wood"
+      "slug": "spring-creek-oil-on-wood",
+      "title": "Spring Creek"
     },
     {
-      "slug": "sunlit-creek-in-winter-oil"
+      "slug": "sunlit-creek-in-winter-oil",
+      "title": "Sunlit Creek in Winter"
     },
     {
-      "slug": "winter-creek-oil-on-board"
+      "slug": "winter-creek-oil-on-board",
+      "title": "Winter Creek"
     },
     {
-      "slug": "winter-hillside-oil-on"
+      "slug": "winter-hillside-oil-on",
+      "title": "Winter Hillside"
     },
     {
-      "slug": "midnight-in-march-oil-on"
+      "slug": "midnight-in-march-oil-on",
+      "title": "Midnight in March"
     },
     {
-      "slug": "strips-of-shadow-oil-on"
+      "slug": "strips-of-shadow-oil-on",
+      "title": "Strips of Shadow"
     },
     {
-      "slug": "winter-light-smoke-lake-oil"
+      "slug": "winter-light-smoke-lake-oil",
+      "title": "Winter Light Smoke Lake"
     },
     {
-      "slug": "beaver-dam-arowhon-road-oil"
+      "slug": "beaver-dam-arowhon-road-oil",
+      "title": "Beaver Dam Arowhon Road"
     },
     {
-      "slug": "cache-lake-framed-oil-on"
+      "slug": "cache-lake-framed-oil-on",
+      "title": "Cache Lake Framed"
     },
     {
-      "slug": "cold-day-winter-oil-on"
+      "slug": "cold-day-winter-oil-on",
+      "title": "Cold Day Winter"
     },
     {
-      "slug": "early-spring-oil-on-panel"
+      "slug": "early-spring-oil-on-panel",
+      "title": "Early Spring"
     },
     {
-      "slug": "early-spring-soft-light-oil"
+      "slug": "early-spring-soft-light-oil",
+      "title": "Early Spring Soft Light"
     },
     {
-      "slug": "fog-on-a-snowy-day-oil-on"
+      "slug": "fog-on-a-snowy-day-oil-on",
+      "title": "Fog on a Snowy Day"
     },
     {
-      "slug": "ice-flow-oil-on-canvas"
+      "slug": "ice-flow-oil-on-canvas",
+      "title": "Ice Flow"
     },
     {
-      "slug": "melting-creek-oil-on-panel"
+      "slug": "melting-creek-oil-on-panel",
+      "title": "Melting Creek"
     },
     {
-      "slug": "slow-moving-water-oil-on"
+      "slug": "slow-moving-water-oil-on",
+      "title": "Slow Moving Water"
     },
     {
-      "slug": "spring-melt-oil-on-panel"
+      "slug": "spring-melt-oil-on-panel",
+      "title": "Spring Melt"
     }
   ]
 }
