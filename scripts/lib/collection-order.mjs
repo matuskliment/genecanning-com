@@ -67,6 +67,7 @@ export function readWorks(series, root = ROOT) {
       file,
       sortOrder: data.sortOrder ?? 999,
       cover: data.cover === true,
+      hasCover: Object.prototype.hasOwnProperty.call(data, "cover"),
     });
   }
   return works;
@@ -225,14 +226,16 @@ function writeOrderFile(series, items, root) {
   return true;
 }
 
-function writeCoverFlag(file, value) {
+function clearCover(file) {
   const raw = fs.readFileSync(file, "utf8");
   const data = JSON.parse(raw);
-  if ((data.cover === true) === value) return false;
   if (!Object.prototype.hasOwnProperty.call(data, "cover")) return false;
-  const next = raw.replace(/("cover"\s*:\s*)(true|false)/, `$1${value}`);
+  let next = raw.replace(/\r?\n[ \t]*"cover"\s*:\s*(?:true|false),?[ \t]*/, "");
+  next = next.replace(/,(\s*\r?\n\s*})/g, "$1");
+  JSON.parse(next);
+  if (!next.endsWith("\n")) next += "\n";
   if (next === raw) {
-    throw new Error(`Could not update cover in ${file}`);
+    throw new Error(`Could not remove cover in ${file}`);
   }
   fs.writeFileSync(file, next);
   return true;
@@ -276,8 +279,8 @@ export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
   const works = readWorks(series, root);
   const winner = pickCoverSlug(series, works, root);
   for (const work of works) {
-    if (!work.cover || work.slug === winner) continue;
-    if (write) writeCoverFlag(work.file, false);
+    if (work.slug === winner || !work.hasCover) continue;
+    if (write) clearCover(work.file);
     changed.push(relPath(root, work.file));
   }
   const galleryFile = galleryPath(series, root);

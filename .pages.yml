@@ -255,6 +255,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the African Wildlife list.
                   - name: slug
                     type: string
@@ -316,6 +317,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the North American Wildlife list.
                   - name: slug
                     type: string
@@ -377,6 +379,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Various Paintings list.
                   - name: slug
                     type: string
@@ -443,6 +446,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Spring list.
                   - name: slug
                     type: string
@@ -504,6 +508,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Summer list.
                   - name: slug
                     type: string
@@ -565,6 +570,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Fall list.
                   - name: slug
                     type: string
@@ -626,6 +632,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Winter list.
                   - name: slug
                     type: string
@@ -687,6 +694,7 @@ content:
                   - name: title
                     label: Painting
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the painting. It comes back at the end after you refresh. To remove it from the website, delete it in the Studio paintings list.
                   - name: slug
                     type: string
@@ -756,6 +764,7 @@ content:
                   - name: title
                     label: Print
                     type: string
+                    readonly: true
                     description: Removing this row does not delete the print. It comes back at the end after you refresh. To remove it from the website, delete it in the Prints list.
                   - name: slug
                     type: string
