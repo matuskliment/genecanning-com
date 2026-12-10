@@ -69,9 +69,6 @@ eleventyComputed:
           {% set series = t.href.split('/')[2] %}
           {% set cover = artworks | coverForSeries(series) %}
           {% if not cover %}
-            {% set cover = artworks | findBySlug(t.coverSlug) %}
-          {% endif %}
-          {% if not cover %}
             {% set cover = (artworks | bySeries(series))[0] %}
           {% endif %}
           <a class="teaser-card" href="{{ t.href }}">

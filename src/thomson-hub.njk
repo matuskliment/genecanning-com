@@ -48,9 +48,6 @@ eleventyComputed:
     {% for s in seasonCards %}
       {% set cover = artworks | coverForSeries(s.series) %}
       {% if not cover %}
-        {% set cover = artworks | findBySlug(s.coverSlug) %}
-      {% endif %}
-      {% if not cover %}
         {% set cover = (artworks | bySeries(s.series))[0] %}
       {% endif %}
       {% set seasonArts = artworks | bySeries(s.series) %}
@@ -77,9 +74,6 @@ eleventyComputed:
         <a class="trailhead-continue-row" href="{{ item.href }}">
           {% if item.kind == "painting" %}
             {% set cover = artworks | coverForSeries(item.series) if item.series else null %}
-            {% if not cover %}
-              {% set cover = artworks | findBySlug(item.coverSlug) %}
-            {% endif %}
             {% if not cover and item.series %}
               {% set cover = (artworks | bySeries(item.series))[0] %}
             {% endif %}

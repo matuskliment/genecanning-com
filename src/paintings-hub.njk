@@ -16,10 +16,6 @@ title: "Original Paintings · Gene Canning"
       {% set gal = galleries | galleryBySeries(t.series) %}
       {% set cover = artworks | coverForSeries(t.series) %}
       {% if not cover %}
-        {% set coverSlug = gal.coverSlug if gal else "" %}
-        {% set cover = artworks | findBySlug(coverSlug) if coverSlug else null %}
-      {% endif %}
-      {% if not cover %}
         {% set cover = (artworks | bySeries(t.series))[0] %}
       {% endif %}
       <a class="teaser-card" href="{{ t.href }}">
