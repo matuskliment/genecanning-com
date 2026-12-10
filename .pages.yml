@@ -1197,7 +1197,7 @@ content:
                 label: Large photo
                 type: image
               - name: heroAlt
-                label: Description of the photo
+                label: Description of the photo, not shown on the page
                 type: string
               - name: fieldNote
                 label: Intro paragraphs
@@ -1362,7 +1362,7 @@ content:
                         label: Photo
                         type: image
                       - name: imageAlt
-                        label: Description of the photo
+                        label: Description of the photo, not shown on the page
                         type: string
                       - name: id
                         type: string
@@ -1387,7 +1387,7 @@ content:
                         label: Photo
                         type: image
                       - name: imageAlt
-                        label: Description of the photo
+                        label: Description of the photo, not shown on the page
                         type: string
                       - name: id
                         type: string
@@ -1438,7 +1438,37 @@ content:
             format: json
             operations:
               delete: false
-            fields: *page-fields
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: paragraphs
+                label: Text
+                type: text
+                list: true
+                description: One box per paragraph
+              - name: images
+                label: Photos on this page
+                type: object
+                list: true
+                fields:
+                  - name: file
+                    label: Photo
+                    type: image
+                  - name: alt
+                    label: Description of the photo, not shown on the page
+                    type: string
+              - name: videos
+                label: YouTube embed links
+                type: string
+                list: true
+              - name: key
+                type: string
+                hidden: true
+              - name: path
+                type: string
+                hidden: true
 
           - name: trail_photos
             label: Photos from the Trail
