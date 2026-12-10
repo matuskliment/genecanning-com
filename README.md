@@ -43,7 +43,7 @@ The left panel has two sections. **Updates** is for day-to-day work. **Website p
 | Trail photos | **Website pages** → Tom Thomson Project → Photos from the Trail |
 | Edit About Gene, Teaching, Contact, or PBS Series | **Website pages**, then the item with that name |
 | Rename a gallery | **Website pages** → Names and covers inside Paintings or Tom Thomson Project |
-| Choose a cover painting | **Updates** → Paintings or Tom Thomson paintings → open the painting → Cover. Checking a new cover replaces the previous one. Refresh the page to see the previous cover turn off. |
+| Choose a cover painting | **Updates** → Paintings or Tom Thomson paintings → open the painting → Cover. Checking this replaces the current cover. Wait a few seconds, then refresh once. The previous Yes will clear and that row will be empty. |
 
 For a new painting you only need: **Photo + Title + Status** (price, medium, and size are optional). Open the gallery it belongs to, then add it there. URLs and technical ids are filled by the build.
 
