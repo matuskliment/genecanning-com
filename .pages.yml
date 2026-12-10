@@ -189,12 +189,12 @@ _anchors:
 
 content:
   - name: updates
-    label: Updates
+    label: Manage Paintings & Prints
     type: group
     icon: Image01
     items:
       - name: paintings
-        label: Paintings
+        label: Original Paintings
         type: group
         icon: Image01
         items:
@@ -386,7 +386,7 @@ content:
                     hidden: true
 
       - name: thomson_paintings
-        label: Tom Thomson paintings
+        label: Tom Thomson Paintings
         type: group
         icon: Image01
         items:
@@ -770,6 +770,11 @@ content:
                     type: string
                     hidden: true
 
+  - name: manage_blog_events
+    label: Manage Blog & Events
+    type: group
+    icon: News01
+    items:
       - name: blog
         label: Blog
         type: collection
@@ -863,7 +868,7 @@ content:
 
 
   - name: website_pages
-    label: Website pages
+    label: Manage Other Pages
     type: group
     icon: File01
     items:
