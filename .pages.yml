@@ -986,14 +986,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: african_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1009,14 +1004,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: north_american_wildlife
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1032,14 +1022,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: various_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1089,7 +1074,7 @@ content:
               delete: false
             fields: *page-fields
           - name: paintings_pages
-            label: Names and covers
+            label: Cover Names
             type: group
             icon: Settings01
             description: Rename a page or change the short line. The cover is chosen on the painting.
@@ -1109,7 +1094,7 @@ content:
                     label: Cover painting
                     type: reference
                     readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                     options:
                       collection: african_wildlife
                       value: "{fields.slug}"
@@ -1136,7 +1121,7 @@ content:
                     label: Cover painting
                     type: reference
                     readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                     options:
                       collection: north_american_wildlife
                       value: "{fields.slug}"
@@ -1163,7 +1148,7 @@ content:
                     label: Cover painting
                     type: reference
                     readonly: true
-                    description: Chosen under Updates. This box cannot be changed here.
+                    description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                     options:
                       collection: various_paintings
                       value: "{fields.slug}"
@@ -1240,14 +1225,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: spring_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1263,14 +1243,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: summer_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1286,14 +1261,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: fall_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1309,14 +1279,9 @@ content:
                         type: string
                       - name: coverSlug
                         label: Cover painting
-                        type: reference
+                        type: string
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
-                        options:
-                          collection: winter_paintings
-                          value: "{fields.slug}"
-                          label: "{fields.title}"
-                          search: title
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                       - name: href
                         type: string
                         hidden: true
@@ -1344,7 +1309,7 @@ content:
                         label: Cover painting
                         type: reference
                         readonly: true
-                        description: Chosen under Updates. This box cannot be changed here.
+                        description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
                         options:
                           collection: studio_paintings
                           value: "{fields.slug}"
@@ -1444,6 +1409,235 @@ content:
               - name: heroObjectPosition
                 type: string
                 hidden: true
+
+          - name: project_overview
+            label: Project Overview
+            type: file
+            path: src/content/pages/project-overview.json
+            format: json
+            operations:
+              delete: false
+            fields: *page-fields
+
+          - name: trail_photos
+            label: Photos from the Trail
+            type: collection
+            path: src/content/photos/photos-from-the-trail
+            format: json
+            filename: "{primary}.json"
+            subfolders: false
+            description: Photos on the Photos from the Trail page.
+            view:
+              primary: title
+              fields: [title]
+            create:
+              label: Add a trail photo
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: status
+                label: Status
+                type: select
+                options:
+                  values:
+                    - value: ""
+                      label: Visible
+                    - value: archived
+                      label: Archived (hidden)
+              - name: series
+                type: string
+                hidden: true
+                default: photos-from-the-trail
+              - name: slug
+                type: string
+                hidden: true
+              - name: kind
+                type: string
+                hidden: true
+                default: photo
+              - name: sortOrder
+                type: number
+                hidden: true
+              - name: oldPath
+                type: string
+                hidden: true
+              - name: galleryPath
+                type: string
+                hidden: true
+              - name: thumb
+                type: image
+                hidden: true
+              - name: captionOriginal
+                type: text
+                hidden: true
+
+          - name: trail_videos
+            label: Videos from the Trail
+            type: file
+            path: src/content/pages/videos.json
+            format: json
+            operations:
+              delete: false
+            fields: *page-fields
+
+          - name: thomson_pages
+            label: Cover Names
+            type: group
+            icon: Settings01
+            description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
+            items:
+              - name: spring_page
+                label: Spring
+                type: file
+                path: src/content/galleries/spring-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: summer_page
+                label: Summer
+                type: file
+                path: src/content/galleries/summer-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: fall_page
+                label: Fall
+                type: file
+                path: src/content/galleries/fall-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: winter_page
+                label: Winter
+                type: file
+                path: src/content/galleries/winter-season-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: studio_page
+                label: Studio paintings
+                type: file
+                path: src/content/galleries/studio-paintings.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: trail_photos_page
+                label: Photos from the Trail
+                type: file
+                path: src/content/galleries/photos-from-the-trail.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - *g-title
+                  - *g-intro
+                  - *g-order
+                  - *g-cover-hidden
+                  - *g-teaser-hidden
+                  - *g-series
+                  - *g-path
+                  - *g-nav
+                  - *g-kind
+
+              - name: trail_videos_page
+                label: Videos from the Trail
+                type: file
+                path: src/content/pages/videos.json
+                format: json
+                operations:
+                  delete: false
+                fields:
+                  - name: title
+                    label: Name
+                    type: string
+                    required: true
+                    description: The title at the top of the Videos page
+                  - name: key
+                    type: string
+                    hidden: true
+                  - name: path
+                    type: string
+                    hidden: true
+                  - name: paragraphs
+                    type: text
+                    list: true
+                    hidden: true
+                  - name: images
+                    type: object
+                    list: true
+                    hidden: true
+                    fields:
+                      - name: file
+                        type: image
+                        hidden: true
+                      - name: alt
+                        type: string
+                        hidden: true
+                  - name: videos
+                    type: string
+                    list: true
+                    hidden: true
 
           - name: thomson_frame
             label: Frame
@@ -1626,196 +1820,6 @@ content:
                 type: string
                 hidden: true
 
-          - name: project_overview
-            label: Project Overview
-            type: file
-            path: src/content/pages/project-overview.json
-            format: json
-            operations:
-              delete: false
-            fields: *page-fields
-
-          - name: trail_photos
-            label: Photos from the Trail
-            type: collection
-            path: src/content/photos/photos-from-the-trail
-            format: json
-            filename: "{primary}.json"
-            subfolders: false
-            description: Photos on the Photos from the Trail page.
-            view:
-              primary: title
-              fields: [title]
-            create:
-              label: Add a trail photo
-            fields:
-              - name: image
-                label: Photo
-                type: image
-                required: true
-              - name: title
-                label: Title
-                type: string
-                required: true
-              - name: status
-                label: Status
-                type: select
-                options:
-                  values:
-                    - value: ""
-                      label: Visible
-                    - value: archived
-                      label: Archived (hidden)
-              - name: series
-                type: string
-                hidden: true
-                default: photos-from-the-trail
-              - name: slug
-                type: string
-                hidden: true
-              - name: kind
-                type: string
-                hidden: true
-                default: photo
-              - name: sortOrder
-                type: number
-                hidden: true
-              - name: oldPath
-                type: string
-                hidden: true
-              - name: galleryPath
-                type: string
-                hidden: true
-              - name: thumb
-                type: image
-                hidden: true
-              - name: captionOriginal
-                type: text
-                hidden: true
-
-          - name: trail_videos
-            label: Videos from the Trail
-            type: file
-            path: src/content/pages/videos.json
-            format: json
-            operations:
-              delete: false
-            fields: *page-fields
-
-          - name: thomson_pages
-            label: Names and covers
-            type: group
-            icon: Settings01
-            description: Rename these pages or edit the intro at the top. To add a painting or photo, use the list above.
-            items:
-              - name: spring_page
-                label: Spring
-                type: file
-                path: src/content/galleries/spring-season-paintings.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
-              - name: summer_page
-                label: Summer
-                type: file
-                path: src/content/galleries/summer-season-paintings.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
-              - name: fall_page
-                label: Fall
-                type: file
-                path: src/content/galleries/fall-season-paintings.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
-              - name: winter_page
-                label: Winter
-                type: file
-                path: src/content/galleries/winter-season-paintings.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
-              - name: studio_page
-                label: Studio paintings
-                type: file
-                path: src/content/galleries/studio-paintings.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
-              - name: trail_photos_page
-                label: Photos from the Trail
-                type: file
-                path: src/content/galleries/photos-from-the-trail.json
-                format: json
-                operations:
-                  delete: false
-                fields:
-                  - *g-title
-                  - *g-intro
-                  - *g-order
-                  - *g-cover-hidden
-                  - *g-teaser-hidden
-                  - *g-series
-                  - *g-path
-                  - *g-nav
-                  - *g-kind
-
       - name: prints
         label: Prints
         type: group
@@ -1829,29 +1833,37 @@ content:
             description: The text at the top of the Prints page.
             operations:
               delete: false
-            fields: *page-fields
-
-          - name: prints_page
-            label: Page name
-            type: file
-            path: src/content/galleries/prints.json
-            format: json
-            description: The name at the top of the Prints page. The intro is edited above.
-            operations:
-              delete: false
             fields:
-              - *g-title
-              - *g-order
-              - name: intro
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: paragraphs
+                label: Text
                 type: text
                 list: true
+                description: One box per paragraph
+              - name: images
+                type: object
+                list: true
                 hidden: true
-              - *g-cover-hidden
-              - *g-teaser-hidden
-              - *g-series
-              - *g-path
-              - *g-nav
-              - *g-kind
+                fields:
+                  - name: file
+                    type: image
+                    hidden: true
+                  - name: alt
+                    type: string
+                    hidden: true
+              - name: videos
+                type: string
+                list: true
+                hidden: true
+              - name: key
+                type: string
+                hidden: true
+              - name: path
+                type: string
+                hidden: true
 
       - name: pbs
         label: PBS Series

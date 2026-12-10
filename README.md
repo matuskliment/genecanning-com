@@ -42,7 +42,7 @@ The left panel has three sections. **Manage Paintings & Prints** is for day-to-d
 | Edit the homepage | **Manage Other Pages** → Homepage — Welcome letter or Highlights |
 | Trail photos | **Manage Other Pages** → Tom Thomson Project → Photos from the Trail |
 | Edit About Gene, Teaching, Contact, or PBS Series | **Manage Other Pages**, then the item with that name |
-| Rename a gallery | **Manage Other Pages** → Names and covers inside Paintings or Tom Thomson Project |
+| Rename a gallery | **Manage Other Pages** → Cover Names inside Paintings or Tom Thomson Project |
 | Choose a cover painting | **Manage Paintings & Prints** → Original Paintings or Tom Thomson Paintings → open the painting → Cover. Checking this replaces the current cover. Wait a few seconds, then refresh once. The previous Yes will clear and that row will be empty. |
 
 For a new painting you only need: **Photo + Title + Status** (price, medium, and size are optional). Open the gallery it belongs to, then add it there. URLs and technical ids are filled by the build.
