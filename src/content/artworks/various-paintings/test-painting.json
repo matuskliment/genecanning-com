@@ -1,0 +1,13 @@
+{
+  "image": "/img-source/test-image-1280x720.png",
+  "title": "TEST PAINTING",
+  "status": "available",
+  "price": 100,
+  "medium": "test",
+  "heightIn": 99,
+  "widthIn": 99,
+  "series": "various-paintings",
+  "kind": "painting",
+  "cover": false,
+  "parseOk": true
+}
