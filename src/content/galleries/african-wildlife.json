@@ -1,12 +1,12 @@
 {
-  "series": "african-wildlife",
-  "title": "African Wildlife",
-  "path": "/original-paintings/african-wildlife/index.html",
+  "title": "TEST African Wildlife",
   "intro": [],
-  "navGroup": "paintings",
-  "navOrder": 1,
-  "kindDefault": "painting",
-  "coverSlug": "leaving-the-pride-12-x-24",
+  "teaserMeta": "Oil, acrylic and graphite",
   "coverTitle": "Leaving the Pride",
-  "teaserMeta": "Oil, acrylic and graphite"
+  "coverSlug": "leaving-the-pride-12-x-24",
+  "navOrder": 1,
+  "series": "african-wildlife",
+  "path": "/original-paintings/african-wildlife/index.html",
+  "navGroup": "paintings",
+  "kindDefault": "painting"
 }
