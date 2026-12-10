@@ -21,19 +21,22 @@
       "href": "/original-paintings/african-wildlife/",
       "title": "African Wildlife",
       "meta": "Oil, acrylic and graphite",
-      "coverSlug": "leaving-the-pride-12-x-24"
+      "coverSlug": "leaving-the-pride-12-x-24",
+      "coverTitle": "Leaving the Pride"
     },
     "northAmerican": {
       "href": "/original-paintings/north-american-wildlife/",
       "title": "North American Wildlife",
       "meta": "Oil and graphite",
-      "coverSlug": "morning-mist-and-moose"
+      "coverSlug": "morning-mist-and-moose",
+      "coverTitle": "Morning Mist and Moose Family"
     },
     "various": {
       "href": "/original-paintings/various-paintings/",
       "title": "Various Paintings",
       "meta": "Portraits, dogs, canoes, landscapes",
-      "coverSlug": "evening-walk-in-the-woods"
+      "coverSlug": "evening-walk-in-the-woods",
+      "coverTitle": "Evening Walk in the Woods"
     }
   },
   "pbsTeaser": {

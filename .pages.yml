@@ -981,14 +981,19 @@ content:
                       - name: title
                         label: Title
                         type: string
+                        readonly: true
                       - name: meta
                         label: Short line
                         type: string
-                      - name: coverSlug
+                        readonly: true
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -999,14 +1004,19 @@ content:
                       - name: title
                         label: Title
                         type: string
+                        readonly: true
                       - name: meta
                         label: Short line
                         type: string
-                      - name: coverSlug
+                        readonly: true
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1017,14 +1027,19 @@ content:
                       - name: title
                         label: Title
                         type: string
+                        readonly: true
                       - name: meta
                         label: Short line
                         type: string
-                      - name: coverSlug
+                        readonly: true
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1090,16 +1105,14 @@ content:
                   - *g-title
                   - *g-intro
                   - *g-teaser
-                  - name: coverSlug
+                  - name: coverTitle
                     label: Cover painting
-                    type: reference
+                    type: string
                     readonly: true
                     description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
-                    options:
-                      collection: african_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                  - name: coverSlug
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -1117,16 +1130,14 @@ content:
                   - *g-title
                   - *g-intro
                   - *g-teaser
-                  - name: coverSlug
+                  - name: coverTitle
                     label: Cover painting
-                    type: reference
+                    type: string
                     readonly: true
                     description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
-                    options:
-                      collection: north_american_wildlife
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                  - name: coverSlug
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -1144,16 +1155,14 @@ content:
                   - *g-title
                   - *g-intro
                   - *g-teaser
-                  - name: coverSlug
+                  - name: coverTitle
                     label: Cover painting
-                    type: reference
+                    type: string
                     readonly: true
                     description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
-                    options:
-                      collection: various_paintings
-                      value: "{fields.slug}"
-                      label: "{fields.title}"
-                      search: title
+                  - name: coverSlug
+                    type: string
+                    hidden: true
                   - *g-order
                   - *g-series
                   - *g-path
@@ -1223,11 +1232,14 @@ content:
                       - name: label
                         label: Name
                         type: string
-                      - name: coverSlug
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1241,11 +1253,14 @@ content:
                       - name: label
                         label: Name
                         type: string
-                      - name: coverSlug
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1259,11 +1274,14 @@ content:
                       - name: label
                         label: Name
                         type: string
-                      - name: coverSlug
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1277,11 +1295,14 @@ content:
                       - name: label
                         label: Name
                         type: string
-                      - name: coverSlug
+                      - name: coverTitle
                         label: Cover painting
                         type: string
                         readonly: true
                         description: Chosen under Manage Paintings & Prints. This box cannot be changed here.
+                      - name: coverSlug
+                        type: string
+                        hidden: true
                       - name: href
                         type: string
                         hidden: true
@@ -1608,11 +1629,9 @@ content:
                 operations:
                   delete: false
                 fields:
-                  - name: title
-                    label: Name
-                    type: string
-                    required: true
-                    description: The title at the top of the Videos page
+                  - *g-title
+                  - *g-intro
+                  - *g-order
                   - name: key
                     type: string
                     hidden: true

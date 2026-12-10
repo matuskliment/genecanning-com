@@ -241,22 +241,112 @@ function clearCover(file) {
   return true;
 }
 
-function writeCoverSlug(series, slug, root) {
+const PAINTING_TEASERS = {
+  "african-wildlife": "african",
+  "north-american-wildlife": "northAmerican",
+  "various-paintings": "various",
+};
+
+const SEASON_CARDS = {
+  "spring-season-paintings": "spring",
+  "summer-season-paintings": "summer",
+  "fall-season-paintings": "fall",
+  "winter-season-paintings": "winter",
+};
+
+function writeGalleryCover(series, slug, title, root) {
   const file = galleryPath(series, root);
   if (!fs.existsSync(file)) return false;
   const raw = fs.readFileSync(file, "utf8");
   const data = JSON.parse(raw);
   const nextSlug = slug || "";
-  if ((data.coverSlug || "") === nextSlug) return false;
-  const next = raw.replace(
+  const nextTitle = title || "";
+  if ((data.coverSlug || "") === nextSlug && (data.coverTitle || "") === nextTitle) return false;
+  let next = raw.replace(
     /("coverSlug"\s*:\s*)"(?:[^"\\]|\\.)*"/,
     `$1${JSON.stringify(nextSlug)}`
   );
-  if (next === raw) {
-    throw new Error(`Could not update coverSlug in ${file}`);
+  if (/"coverTitle"\s*:/.test(next)) {
+    next = next.replace(
+      /("coverTitle"\s*:\s*)"(?:[^"\\]|\\.)*"/,
+      `$1${JSON.stringify(nextTitle)}`
+    );
+  } else {
+    next = next.replace(
+      /("coverSlug"\s*:\s*"(?:[^"\\]|\\.)*")/,
+      `$1,\n  "coverTitle": ${JSON.stringify(nextTitle)}`
+    );
   }
+  if (next === raw) {
+    throw new Error(`Could not update cover in ${file}`);
+  }
+  JSON.parse(next);
   fs.writeFileSync(file, next);
   return true;
+}
+
+function writeDataFile(file, data) {
+  const next = `${JSON.stringify(data, null, 2)}\n`;
+  const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  if (current === next) return false;
+  fs.writeFileSync(file, next);
+  return true;
+}
+
+function syncCoverMirrors(series, cover, { write, root }) {
+  const galleryFile = galleryPath(series, root);
+  if (!fs.existsSync(galleryFile)) return [];
+  const gallery = readJson(galleryFile);
+  const changed = [];
+  const teaserKey = PAINTING_TEASERS[series];
+  if (teaserKey) {
+    const file = path.join(root, "src/_data/homepage.json");
+    const data = readJson(file);
+    const teaser = data.paintingTeasers && data.paintingTeasers[teaserKey];
+    if (teaser) {
+      const nextTitle = gallery.title || "";
+      const nextMeta = gallery.teaserMeta || "";
+      const nextSlug = cover.slug || "";
+      const nextCoverTitle = cover.title || "";
+      const same =
+        teaser.title === nextTitle &&
+        (teaser.meta || "") === nextMeta &&
+        (teaser.coverSlug || "") === nextSlug &&
+        (teaser.coverTitle || "") === nextCoverTitle;
+      if (!same) {
+        if (write) {
+          teaser.title = nextTitle;
+          teaser.meta = nextMeta;
+          teaser.coverSlug = nextSlug;
+          teaser.coverTitle = nextCoverTitle;
+          writeDataFile(file, data);
+        }
+        changed.push(relPath(root, file));
+      }
+    }
+  }
+  const seasonKey = SEASON_CARDS[series];
+  if (seasonKey) {
+    const file = path.join(root, "src/_data/thomsonHub.json");
+    const data = readJson(file);
+    const season = data.seasons && data.seasons[seasonKey];
+    if (season) {
+      const nextSlug = cover.slug || "";
+      const nextCoverTitle = cover.title || "";
+      const same =
+        (season.coverSlug || "") === nextSlug &&
+        (season.coverTitle || "") === nextCoverTitle;
+      if (!same) {
+        if (write) {
+          season.coverSlug = nextSlug;
+          season.coverTitle = nextCoverTitle;
+          writeDataFile(file, data);
+        }
+        changed.push(relPath(root, file));
+      }
+    }
+  }
+  return changed;
 }
 
 export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
@@ -278,6 +368,7 @@ export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
 
   const works = readWorks(series, root);
   const winner = pickCoverSlug(series, works, root);
+  const winnerTitle = works.find((work) => work.slug === winner)?.title || "";
   for (const work of works) {
     if (work.slug === winner || !work.hasCover) continue;
     if (write) clearCover(work.file);
@@ -286,10 +377,19 @@ export function normalizeSeries(series, { write = false, root = ROOT } = {}) {
   const galleryFile = galleryPath(series, root);
   if (fs.existsSync(galleryFile)) {
     const gallery = readJson(galleryFile);
-    if ((gallery.coverSlug || "") !== (winner || "")) {
-      if (write) writeCoverSlug(series, winner, root);
+    const slugChanged = (gallery.coverSlug || "") !== (winner || "");
+    const titleChanged = (gallery.coverTitle || "") !== winnerTitle;
+    if (slugChanged || titleChanged) {
+      if (write) writeGalleryCover(series, winner, winnerTitle, root);
       changed.push(relPath(root, galleryFile));
     }
+    changed.push(
+      ...syncCoverMirrors(
+        series,
+        { slug: winner || "", title: winnerTitle },
+        { write, root }
+      )
+    );
   }
   return changed;
 }

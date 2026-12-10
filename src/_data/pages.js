@@ -18,6 +18,7 @@ export default function () {
     if (!page.path) continue;
     out[page.path] = {
       title: page.title || "",
+      intro: page.intro || [],
       paragraphs: page.paragraphs || [],
       images: page.images || [],
       videos: page.videos || [],

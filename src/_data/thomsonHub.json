@@ -27,25 +27,29 @@
       "label": "Spring Studies",
       "href": "/on-the-trail-of-tom-thomson/spring-season-paintings/",
       "series": "spring-season-paintings",
-      "coverSlug": "canoe-lake-early-spring-1st"
+      "coverSlug": "canoe-lake-early-spring-1st",
+      "coverTitle": "Canoe Lake Early Spring 1st Painting"
     },
     "summer": {
       "label": "Summer Studies",
       "href": "/on-the-trail-of-tom-thomson/summer-season-paintings/",
       "series": "summer-season-paintings",
-      "coverSlug": "sunset-grand-lake-on-wood"
+      "coverSlug": "sunset-grand-lake-on-wood",
+      "coverTitle": "Sunset Grand Lake"
     },
     "fall": {
       "label": "Fall Studies",
       "href": "/on-the-trail-of-tom-thomson/fall-season-paintings/",
       "series": "fall-season-paintings",
-      "coverSlug": "maple-on-fire-oil-on-wood"
+      "coverSlug": "maple-on-fire-oil-on-wood",
+      "coverTitle": "Maple on Fire"
     },
     "winter": {
       "label": "Winter Studies",
       "href": "/on-the-trail-of-tom-thomson/winter-season-paintings/",
       "series": "winter-season-paintings",
-      "coverSlug": "winter-road-on-wood-panel"
+      "coverSlug": "winter-road-on-wood-panel",
+      "coverTitle": "Winter Road"
     }
   },
   "continueTitle": "Continue on the trail",
