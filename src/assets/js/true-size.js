@@ -134,11 +134,9 @@ function setup(panel) {
     <div class="gc-ts-scene">
       <img class="gc-ts-room" src="/assets/true-size-room.png" alt="" width="${PHOTO.w}" height="${PHOTO.h}">
       <div class="gc-ts-art" role="img"></div>
-    </div>
-    <p class="gc-ts-caption" aria-live="polite"></p>`;
+    </div>`;
 
   const art = panel.querySelector('.gc-ts-art');
-  const caption = panel.querySelector('.gc-ts-caption');
   const photos = new Map();
   let showing = 'main';
 
@@ -160,9 +158,6 @@ function setup(panel) {
     }
     const label = isCompare ? (d.compareLabel || `${dims.h}″ × ${dims.w}″`) : `${title}, ${sizeLabel}`;
     art.setAttribute('aria-label', `${label}, shown to scale beside an armchair`);
-    caption.textContent = isCompare
-      ? `${d.compareLabel || `${compare.h}″ × ${compare.w}″`}, at the same scale. Centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`
-      : `${title} is ${sizeLabel}. Hung at gallery height, centred ${HANG_CENTRE}″ from the floor, beside an armchair about ${CHAIR.w}″ wide.`;
     for (const b of panel.querySelectorAll('[data-which]')) {
       b.setAttribute('aria-pressed', String(b.dataset.which === (isCompare ? 'compare' : 'main')));
     }
